@@ -225,7 +225,7 @@ class PaymentController extends ResponseController
 
             // If user has NOT used trial yet, first deduction happens after 7 days
             if ($isTrial) {
-                $subPayload['start_at'] = now()->addDays(7)->timestamp;
+                $subPayload['start_at'] = now()->addMinutes(15)->timestamp; // TODO: revert to addDays(7) after testing
             }
 
             $subscription = $this->paymentGateway->createSubscription($subPayload);
@@ -275,10 +275,25 @@ class PaymentController extends ResponseController
             return ResponseHelper::send(400, 'Subscription authorization verification failed.');
         }
 
-        $isTrial = ! $user->has_used_trial;
+        // Fetch subscription details from Razorpay to accurately verify trial status
+        $subData = $this->paymentGateway->fetchSubscription($request->razorpay_subscription_id);
+
+        $isTrial = false;
+        if (! empty($subData['notes']['is_trial'])) {
+            $isTrial = $subData['notes']['is_trial'] === 'true' || $subData['notes']['is_trial'] === true;
+        } elseif (! empty($subData['start_at']) && $subData['start_at'] > time()) {
+            $isTrial = true;
+        } elseif ($user->subscription_status === 'trial') {
+            $isTrial = true;
+        } elseif (! $user->has_used_trial) {
+            $isTrial = true;
+        }
 
         if ($isTrial) {
-            $trialEndsAt = now()->addDays(7);
+            $trialEndsAt = ! empty($subData['start_at'])
+                ? \Carbon\Carbon::createFromTimestamp($subData['start_at'], config('app.timezone'))
+                : now()->addDays(7);
+
             $user->update([
                 'is_pro' => true,
                 'subscription_status' => 'trial',
@@ -288,7 +303,7 @@ class PaymentController extends ResponseController
                 'razorpay_subscription_id' => $request->razorpay_subscription_id,
             ]);
 
-            $message = '🎉 15-minute free trial activated! Daily Missions and Goal Tracking are now unlocked.';
+            $message = '🎉 7-day free trial activated! Daily Missions and Goal Tracking are now unlocked.';
         } else {
             $currentExpiry = $user->pro_expires_at && $user->pro_expires_at->isFuture()
                 ? $user->pro_expires_at
@@ -307,18 +322,22 @@ class PaymentController extends ResponseController
 
         $planData = $this->getActivePlan();
 
-        // Save payment record
-        Payment::create([
-            'user_id' => $user->id,
-            'razorpay_order_id' => $request->razorpay_order_id ?? null,
-            'razorpay_subscription_id' => $request->razorpay_subscription_id,
-            'razorpay_payment_id' => $request->razorpay_payment_id,
-            'razorpay_signature' => $request->razorpay_signature,
-            'amount' => $planData['amount'],
-            'currency' => $planData['currency'],
-            'status' => 'paid',
-            'plan' => 'pro_monthly',
-        ]);
+        // Save payment record (trial = auth-only ₹0, no real charge yet)
+        Payment::firstOrCreate(
+            [
+                'razorpay_subscription_id' => $request->razorpay_subscription_id,
+                'razorpay_payment_id' => $request->razorpay_payment_id,
+            ],
+            [
+                'user_id' => $user->id,
+                'razorpay_order_id' => $request->razorpay_order_id ?? null,
+                'razorpay_signature' => $request->razorpay_signature,
+                'amount' => $isTrial ? 0 : $planData['amount'],
+                'currency' => $planData['currency'],
+                'status' => $isTrial ? 'authorized' : 'paid',
+                'plan' => 'pro_monthly',
+            ]
+        );
 
         return ResponseHelper::send(200, $message, $this->get_user_data());
     }
@@ -390,17 +409,27 @@ class PaymentController extends ResponseController
      */
     public function handleWebhook(Request $request)
     {
+        Log::info('🔔 Razorpay webhook received', [
+            'ip' => $request->ip(),
+            'content_length' => strlen($request->getContent()),
+            'event' => $request->input('event', 'unknown'),
+            'subscription_id' => $request->input('payload.subscription.entity.id', 'N/A'),
+        ]);
+
         $signature = $request->header('X-Razorpay-Signature');
 
         if (! $signature || ! $this->paymentGateway->verifyWebhookSignature($request->getContent(), $signature)) {
-            Log::warning('Razorpay webhook signature verification failed or signature header missing.');
+            Log::warning('❌ Razorpay webhook signature verification failed or signature header missing.');
             return response()->json(['error' => 'Invalid signature'], 400);
         }
 
         $payload = $request->all();
         $event = $payload['event'] ?? '';
 
-        Log::info('Razorpay webhook event: ' . $event, ['event' => $event]);
+        Log::info("✅ Razorpay webhook verified — event: {$event}", [
+            'event' => $event,
+            'subscription_id' => $payload['payload']['subscription']['entity']['id'] ?? 'N/A',
+        ]);
 
         if ($event === 'subscription.charged') {
             $subEntity = $payload['payload']['subscription']['entity'] ?? null;
@@ -417,6 +446,8 @@ class PaymentController extends ResponseController
                 }
 
                 if ($user) {
+                    $previousStatus = $user->subscription_status;
+
                     $user->update([
                         'is_pro' => true,
                         'subscription_status' => 'active',
@@ -428,20 +459,26 @@ class PaymentController extends ResponseController
                     $amount = $subEntity['plan']['item']['amount'] ?? $planData['amount'];
                     $currency = $subEntity['plan']['item']['currency'] ?? $planData['currency'];
 
-                    Payment::create([
-                        'user_id' => $user->id,
-                        'razorpay_order_id' => $payload['payload']['payment']['entity']['order_id'] ?? null,
-                        'razorpay_subscription_id' => $subEntity['id'],
-                        'razorpay_payment_id' => $payload['payload']['payment']['entity']['id'] ?? null,
-                        'amount' => $amount,
-                        'currency' => $currency,
-                        'status' => 'paid',
-                        'plan' => 'pro_monthly',
-                    ]);
+                    Payment::firstOrCreate(
+                        [
+                            'razorpay_payment_id' => $payload['payload']['payment']['entity']['id'] ?? null,
+                        ],
+                        [
+                            'user_id' => $user->id,
+                            'razorpay_order_id' => $payload['payload']['payment']['entity']['order_id'] ?? null,
+                            'razorpay_subscription_id' => $subEntity['id'],
+                            'amount' => $amount,
+                            'currency' => $currency,
+                            'status' => 'paid',
+                            'plan' => 'pro_monthly',
+                        ]
+                    );
 
-                    Log::info("Razorpay webhook: User #{$user->id} upgraded to Pro active via subscription.charged.");
+                    Log::info("💰 subscription.charged: User #{$user->id} upgraded from '{$previousStatus}' → 'active'. Amount: {$amount} {$currency}. Pro expires: " . now()->addDays(30)->toDateTimeString());
                 } else {
-                    Log::warning('Razorpay webhook subscription.charged: User not found for subscription: ' . $subEntity['id']);
+                    Log::warning("⚠️ subscription.charged: No user found for subscription {$subEntity['id']}", [
+                        'notes' => $subEntity['notes'] ?? [],
+                    ]);
                 }
             }
         } elseif ($event === 'subscription.authenticated' || $event === 'subscription.activated') {
@@ -458,7 +495,10 @@ class PaymentController extends ResponseController
                 }
 
                 if ($user) {
-                    $trialEndsAt = now()->addDays(7);
+                    $trialEndsAt = ! empty($subEntity['start_at'])
+                        ? \Carbon\Carbon::createFromTimestamp($subEntity['start_at'], config('app.timezone'))
+                        : now()->addDays(7);
+
                     $user->update([
                         'is_pro' => true,
                         'subscription_status' => 'trial',
@@ -468,7 +508,11 @@ class PaymentController extends ResponseController
                         'razorpay_subscription_id' => $subEntity['id'],
                     ]);
 
-                    Log::info("Razorpay webhook: User #{$user->id} activated trial via {$event}.");
+                    Log::info("🆓 {$event}: User #{$user->id} trial activated. Trial ends at: {$trialEndsAt->toDateTimeString()}");
+                } else {
+                    Log::warning("⚠️ {$event}: No user found for subscription {$subEntity['id']}", [
+                        'notes' => $subEntity['notes'] ?? [],
+                    ]);
                 }
             }
         } elseif ($event === 'subscription.cancelled' || $event === 'subscription.halted') {
@@ -486,9 +530,13 @@ class PaymentController extends ResponseController
                         'subscription_status' => 'cancelled',
                     ]);
 
-                    Log::info("Razorpay webhook: User #{$user->id} subscription cancelled via {$event}.");
+                    Log::info("🚫 {$event}: User #{$user->id} subscription cancelled.");
+                } else {
+                    Log::warning("⚠️ {$event}: No user found for subscription {$subEntity['id']}");
                 }
             }
+        } else {
+            Log::info("ℹ️ Razorpay webhook: Unhandled event '{$event}' — ignored.");
         }
 
         return response()->json(['status' => 'ok']);

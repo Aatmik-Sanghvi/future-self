@@ -134,6 +134,23 @@ class RazorpayGateway implements PaymentGatewayInterface
     }
 
     /**
+     * Fetch subscription details from Razorpay.
+     *
+     * @param string $subscriptionId
+     * @return array
+     */
+    public function fetchSubscription(string $subscriptionId): array
+    {
+        try {
+            $subscription = $this->api->subscription->fetch($subscriptionId);
+            return $subscription->toArray();
+        } catch (Exception $e) {
+            Log::error('Razorpay fetch subscription error: ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    /**
      * Fetch plan details from Razorpay (cached for 24 hours).
      *
      * @param string $planId

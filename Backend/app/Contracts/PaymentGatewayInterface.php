@@ -16,5 +16,7 @@ interface PaymentGatewayInterface
 
     public function getPlan(string $planId): array;
 
+    public function fetchSubscription(string $subscriptionId): array;
+
     public function verifyWebhookSignature(string $payload, string $signature): bool;
 }
