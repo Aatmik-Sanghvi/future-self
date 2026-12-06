@@ -77,6 +77,8 @@ Route::prefix('V1')->group(function () {
                 Route::post('generate', [DailyMissionController::class, 'generate']);
                 Route::post('{id}/complete', [DailyMissionController::class, 'complete']);
                 Route::get('history', [DailyMissionController::class, 'history']);
+                Route::delete('{id}', [DailyMissionController::class, 'destroy']);
+                Route::post('bulk-delete', [DailyMissionController::class, 'bulkDestroy']);
                 Route::get('reminder-settings', [DailyMissionController::class, 'getReminderSettings']);
                 Route::post('reminder-settings', [DailyMissionController::class, 'updateReminderSettings']);
             });

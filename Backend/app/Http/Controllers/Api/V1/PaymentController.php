@@ -8,8 +8,10 @@ use App\Http\Controllers\Api\ResponseController;
 use App\Models\Payment;
 use App\Models\User;
 use App\Services\ValidationService;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PaymentController extends ResponseController
@@ -23,6 +25,17 @@ class PaymentController extends ResponseController
             'duration_days' => 30,
         ],
     ];
+
+    // TODO: revert to addDays(7) after testing
+    protected const TRIAL_MINUTES = 15;
+
+    /**
+     * Calculate when a newly started trial ends.
+     */
+    protected function trialEndsAt(): Carbon
+    {
+        return now()->addMinutes(self::TRIAL_MINUTES);
+    }
 
     /**
      * Get active plan details dynamically from Razorpay (cached).
@@ -223,9 +236,9 @@ class PaymentController extends ResponseController
                 ],
             ];
 
-            // If user has NOT used trial yet, first deduction happens after 7 days
+            // If user has NOT used trial yet, first deduction happens after trial period
             if ($isTrial) {
-                $subPayload['start_at'] = now()->addMinutes(15)->timestamp; // TODO: revert to addDays(7) after testing
+                $subPayload['start_at'] = $this->trialEndsAt()->timestamp; // TODO: revert to addDays(7) after testing
             }
 
             $subscription = $this->paymentGateway->createSubscription($subPayload);
@@ -275,69 +288,95 @@ class PaymentController extends ResponseController
             return ResponseHelper::send(400, 'Subscription authorization verification failed.');
         }
 
-        // Fetch subscription details from Razorpay to accurately verify trial status
+        // Fetch subscription details from Razorpay to accurately verify ownership & trial status
         $subData = $this->paymentGateway->fetchSubscription($request->razorpay_subscription_id);
 
-        $isTrial = false;
-        if (! empty($subData['notes']['is_trial'])) {
-            $isTrial = $subData['notes']['is_trial'] === 'true' || $subData['notes']['is_trial'] === true;
+        if (! empty($subData['notes']['user_id']) && (int) $subData['notes']['user_id'] !== (int) $user->id) {
+            return ResponseHelper::send(403, 'This subscription does not belong to your account.');
+        }
+
+        if (isset($subData['notes']['is_trial'])) {
+            $isTrial = filter_var($subData['notes']['is_trial'], FILTER_VALIDATE_BOOLEAN);
         } elseif (! empty($subData['start_at']) && $subData['start_at'] > time()) {
             $isTrial = true;
         } elseif ($user->subscription_status === 'trial') {
             $isTrial = true;
-        } elseif (! $user->has_used_trial) {
-            $isTrial = true;
-        }
-
-        if ($isTrial) {
-            $trialEndsAt = ! empty($subData['start_at'])
-                ? \Carbon\Carbon::createFromTimestamp($subData['start_at'], config('app.timezone'))
-                : now()->addDays(7);
-
-            $user->update([
-                'is_pro' => true,
-                'subscription_status' => 'trial',
-                'trial_ends_at' => $trialEndsAt,
-                'pro_expires_at' => $trialEndsAt,
-                'has_used_trial' => true,
-                'razorpay_subscription_id' => $request->razorpay_subscription_id,
-            ]);
-
-            $message = '🎉 7-day free trial activated! Daily Missions and Goal Tracking are now unlocked.';
         } else {
-            $currentExpiry = $user->pro_expires_at && $user->pro_expires_at->isFuture()
-                ? $user->pro_expires_at
-                : now();
-
-            $user->update([
-                'is_pro' => true,
-                'subscription_status' => 'active',
-                'pro_expires_at' => $currentExpiry->addDays(30),
-                'has_used_trial' => true,
-                'razorpay_subscription_id' => $request->razorpay_subscription_id,
-            ]);
-
-            $message = '🎉 Welcome to FutureSelf Pro! Your subscription is now active.';
+            $isTrial = ! $user->has_used_trial;
         }
 
         $planData = $this->getActivePlan();
+        $alreadyRecorded = Payment::where('razorpay_payment_id', $request->razorpay_payment_id)->exists();
 
-        // Save payment record (trial = auth-only ₹0, no real charge yet)
-        Payment::firstOrCreate(
-            [
-                'razorpay_subscription_id' => $request->razorpay_subscription_id,
-                'razorpay_payment_id' => $request->razorpay_payment_id,
-            ],
-            [
-                'user_id' => $user->id,
-                'razorpay_order_id' => $request->razorpay_order_id ?? null,
-                'razorpay_signature' => $request->razorpay_signature,
-                'amount' => $isTrial ? 0 : $planData['amount'],
-                'currency' => $planData['currency'],
-                'status' => $isTrial ? 'authorized' : 'paid',
-                'plan' => 'pro_monthly',
-            ]
-        );
+        if ($isTrial) {
+            $trialEndsAt = ! empty($subData['start_at'])
+                ? Carbon::createFromTimestamp($subData['start_at'], config('app.timezone'))
+                : $this->trialEndsAt();
+
+            DB::transaction(function () use ($user, $request, $trialEndsAt, $planData) {
+                $user->update([
+                    'is_pro' => true,
+                    'subscription_status' => 'trial',
+                    'trial_ends_at' => $trialEndsAt,
+                    'pro_expires_at' => $trialEndsAt,
+                    'has_used_trial' => true,
+                    'razorpay_subscription_id' => $request->razorpay_subscription_id,
+                ]);
+
+                // Save payment record (trial = auth-only ₹0, no real charge yet)
+                Payment::firstOrCreate(
+                    [
+                        'razorpay_subscription_id' => $request->razorpay_subscription_id,
+                        'razorpay_payment_id' => $request->razorpay_payment_id,
+                    ],
+                    [
+                        'user_id' => $user->id,
+                        'razorpay_order_id' => $request->razorpay_order_id ?? null,
+                        'razorpay_signature' => $request->razorpay_signature,
+                        'amount' => 0,
+                        'currency' => $planData['currency'],
+                        'status' => 'authorized',
+                        'plan' => 'pro_monthly',
+                    ]
+                );
+            });
+
+            $message = '🎉 7-day free trial activated! Daily Missions and Goal Tracking are now unlocked.';
+        } else {
+            DB::transaction(function () use ($user, $request, $planData, $alreadyRecorded) {
+                if (! $alreadyRecorded) {
+                    $currentExpiry = $user->pro_expires_at && $user->pro_expires_at->isFuture()
+                        ? $user->pro_expires_at
+                        : now();
+
+                    $user->update([
+                        'is_pro' => true,
+                        'subscription_status' => 'active',
+                        'pro_expires_at' => $currentExpiry->copy()->addDays(30),
+                        'has_used_trial' => true,
+                        'razorpay_subscription_id' => $request->razorpay_subscription_id,
+                    ]);
+                }
+
+                Payment::firstOrCreate(
+                    [
+                        'razorpay_subscription_id' => $request->razorpay_subscription_id,
+                        'razorpay_payment_id' => $request->razorpay_payment_id,
+                    ],
+                    [
+                        'user_id' => $user->id,
+                        'razorpay_order_id' => $request->razorpay_order_id ?? null,
+                        'razorpay_signature' => $request->razorpay_signature,
+                        'amount' => $planData['amount'],
+                        'currency' => $planData['currency'],
+                        'status' => 'paid',
+                        'plan' => 'pro_monthly',
+                    ]
+                );
+            });
+
+            $message = '🎉 Welcome to FutureSelf Pro! Your subscription is now active.';
+        }
 
         return ResponseHelper::send(200, $message, $this->get_user_data());
     }
@@ -382,13 +421,16 @@ class PaymentController extends ResponseController
     {
         $user = auth()->user();
 
-        if (! $user->hasActivePro() && $user->subscription_status !== 'trial' && $user->subscription_status !== 'active') {
+        if (! $user->hasActivePro() && ! in_array($user->subscription_status, ['trial', 'active', 'pending'], true)) {
             return ResponseHelper::send(400, 'You do not have an active plan or trial to cancel.');
         }
 
-        // Cancel on Razorpay if subscription ID exists
+        // Cancel on Razorpay if subscription ID exists; abort local cancel if gateway fails
         if (! empty($user->razorpay_subscription_id)) {
-            $this->paymentGateway->cancelSubscription($user->razorpay_subscription_id);
+            $cancelled = $this->paymentGateway->cancelSubscription($user->razorpay_subscription_id);
+            if (! $cancelled) {
+                return ResponseHelper::send(502, 'Unable to cancel subscription with payment provider. Please try again.');
+            }
         }
 
         $user->update([
@@ -431,50 +473,52 @@ class PaymentController extends ResponseController
             'subscription_id' => $payload['payload']['subscription']['entity']['id'] ?? 'N/A',
         ]);
 
+        $subEntity = $payload['payload']['subscription']['entity'] ?? null;
+
         if ($event === 'subscription.charged') {
-            $subEntity = $payload['payload']['subscription']['entity'] ?? null;
             if ($subEntity && ! empty($subEntity['id'])) {
-                // Find user by razorpay_subscription_id or fallback to notes (user_id / user_email)
-                $user = User::where('razorpay_subscription_id', $subEntity['id'])->first();
-
-                if (! $user && ! empty($subEntity['notes']['user_id'])) {
-                    $user = User::find($subEntity['notes']['user_id']);
-                }
-
-                if (! $user && ! empty($subEntity['notes']['user_email'])) {
-                    $user = User::where('email', $subEntity['notes']['user_email'])->first();
-                }
+                $user = $this->findUserFromSubscriptionEntity($subEntity);
 
                 if ($user) {
                     $previousStatus = $user->subscription_status;
-
-                    $user->update([
-                        'is_pro' => true,
-                        'subscription_status' => 'active',
-                        'pro_expires_at' => now()->addDays(30),
-                        'razorpay_subscription_id' => $subEntity['id'],
-                    ]);
+                    $proExpiresAt = ! empty($subEntity['current_end'])
+                        ? Carbon::createFromTimestamp($subEntity['current_end'], config('app.timezone'))
+                        : now()->addDays(30);
 
                     $planData = $this->getActivePlan();
                     $amount = $subEntity['plan']['item']['amount'] ?? $planData['amount'];
                     $currency = $subEntity['plan']['item']['currency'] ?? $planData['currency'];
+                    $paymentId = $payload['payload']['payment']['entity']['id'] ?? null;
+                    $orderId = $payload['payload']['payment']['entity']['order_id'] ?? null;
 
-                    Payment::firstOrCreate(
-                        [
-                            'razorpay_payment_id' => $payload['payload']['payment']['entity']['id'] ?? null,
-                        ],
-                        [
-                            'user_id' => $user->id,
-                            'razorpay_order_id' => $payload['payload']['payment']['entity']['order_id'] ?? null,
+                    DB::transaction(function () use ($user, $subEntity, $proExpiresAt, $paymentId, $orderId, $amount, $currency) {
+                        $user->update([
+                            'is_pro' => true,
+                            'subscription_status' => 'active',
+                            'has_used_trial' => true,
+                            'pro_expires_at' => $proExpiresAt,
                             'razorpay_subscription_id' => $subEntity['id'],
+                        ]);
+
+                        $paymentAttributes = [
+                            'user_id' => $user->id,
+                            'razorpay_order_id' => $orderId,
+                            'razorpay_subscription_id' => $subEntity['id'],
+                            'razorpay_payment_id' => $paymentId,
                             'amount' => $amount,
                             'currency' => $currency,
                             'status' => 'paid',
                             'plan' => 'pro_monthly',
-                        ]
-                    );
+                        ];
 
-                    Log::info("💰 subscription.charged: User #{$user->id} upgraded from '{$previousStatus}' → 'active'. Amount: {$amount} {$currency}. Pro expires: " . now()->addDays(30)->toDateTimeString());
+                        if (! empty($paymentId)) {
+                            Payment::firstOrCreate(['razorpay_payment_id' => $paymentId], $paymentAttributes);
+                        } else {
+                            Payment::create($paymentAttributes);
+                        }
+                    });
+
+                    Log::info("💰 subscription.charged: User #{$user->id} upgraded from '{$previousStatus}' → 'active'. Amount: {$amount} {$currency}. Pro expires: {$proExpiresAt->toDateTimeString()}");
                 } else {
                     Log::warning("⚠️ subscription.charged: No user found for subscription {$subEntity['id']}", [
                         'notes' => $subEntity['notes'] ?? [],
@@ -482,57 +526,75 @@ class PaymentController extends ResponseController
                 }
             }
         } elseif ($event === 'subscription.authenticated' || $event === 'subscription.activated') {
-            $subEntity = $payload['payload']['subscription']['entity'] ?? null;
             if ($subEntity && ! empty($subEntity['id'])) {
-                $user = User::where('razorpay_subscription_id', $subEntity['id'])->first();
-
-                if (! $user && ! empty($subEntity['notes']['user_id'])) {
-                    $user = User::find($subEntity['notes']['user_id']);
-                }
-
-                if (! $user && ! empty($subEntity['notes']['user_email'])) {
-                    $user = User::where('email', $subEntity['notes']['user_email'])->first();
-                }
+                $user = $this->findUserFromSubscriptionEntity($subEntity);
 
                 if ($user) {
-                    $trialEndsAt = ! empty($subEntity['start_at'])
-                        ? \Carbon\Carbon::createFromTimestamp($subEntity['start_at'], config('app.timezone'))
-                        : now()->addDays(7);
+                    $isTrialSub = isset($subEntity['notes']['is_trial'])
+                        ? filter_var($subEntity['notes']['is_trial'], FILTER_VALIDATE_BOOLEAN)
+                        : (! empty($subEntity['start_at']) && $subEntity['start_at'] > time());
 
-                    $user->update([
-                        'is_pro' => true,
-                        'subscription_status' => 'trial',
-                        'trial_ends_at' => $trialEndsAt,
-                        'pro_expires_at' => $trialEndsAt,
-                        'has_used_trial' => true,
-                        'razorpay_subscription_id' => $subEntity['id'],
-                    ]);
+                    if (! $isTrialSub || $user->subscription_status === 'active' || ! $this->isCurrentOrUnassignedSubscription($user, $subEntity['id'])) {
+                        Log::info("ℹ️ {$event}: Skipping trial activation for User #{$user->id} (status: {$user->subscription_status}, isTrialSub: " . ($isTrialSub ? 'true' : 'false') . ')');
+                    } else {
+                        $trialEndsAt = ! empty($subEntity['start_at'])
+                            ? Carbon::createFromTimestamp($subEntity['start_at'], config('app.timezone'))
+                            : $this->trialEndsAt();
 
-                    Log::info("🆓 {$event}: User #{$user->id} trial activated. Trial ends at: {$trialEndsAt->toDateTimeString()}");
+                        $user->update([
+                            'is_pro' => true,
+                            'subscription_status' => 'trial',
+                            'trial_ends_at' => $trialEndsAt,
+                            'pro_expires_at' => $trialEndsAt,
+                            'has_used_trial' => true,
+                            'razorpay_subscription_id' => $subEntity['id'],
+                        ]);
+
+                        Log::info("🆓 {$event}: User #{$user->id} trial activated. Trial ends at: {$trialEndsAt->toDateTimeString()}");
+                    }
                 } else {
                     Log::warning("⚠️ {$event}: No user found for subscription {$subEntity['id']}", [
                         'notes' => $subEntity['notes'] ?? [],
                     ]);
                 }
             }
-        } elseif ($event === 'subscription.cancelled' || $event === 'subscription.halted') {
-            $subEntity = $payload['payload']['subscription']['entity'] ?? null;
+        } elseif ($event === 'subscription.pending') {
             if ($subEntity && ! empty($subEntity['id'])) {
-                $user = User::where('razorpay_subscription_id', $subEntity['id'])->first();
+                $user = $this->findUserFromSubscriptionEntity($subEntity);
 
-                if (! $user && ! empty($subEntity['notes']['user_id'])) {
-                    $user = User::find($subEntity['notes']['user_id']);
-                }
+                if ($user && $this->isCurrentOrUnassignedSubscription($user, $subEntity['id'])) {
+                    $graceExpiry = $user->pro_expires_at && $user->pro_expires_at->isFuture()
+                        ? $user->pro_expires_at
+                        : now()->addDay();
 
-                if ($user) {
                     $user->update([
-                        'is_pro' => false,
-                        'subscription_status' => 'cancelled',
+                        'is_pro' => true,
+                        'subscription_status' => 'pending',
+                        'pro_expires_at' => $graceExpiry,
                     ]);
 
-                    Log::info("🚫 {$event}: User #{$user->id} subscription cancelled.");
+                    Log::warning("⏳ subscription.pending: User #{$user->id} auto-charge retrying; grace until {$graceExpiry->toDateTimeString()}");
+                }
+            }
+        } elseif ($event === 'subscription.cancelled' || $event === 'subscription.halted') {
+            if ($subEntity && ! empty($subEntity['id'])) {
+                $user = $this->findUserFromSubscriptionEntity($subEntity);
+
+                if ($user) {
+                    if ($this->isCurrentOrUnassignedSubscription($user, $subEntity['id'])) {
+                        $user->update([
+                            'is_pro' => false,
+                            'subscription_status' => 'cancelled',
+                        ]);
+
+                        Log::info("🚫 {$event}: User #{$user->id} subscription cancelled.");
+                    } else {
+                        Log::info("ℹ️ {$event}: Ignored stale subscription {$subEntity['id']} for User #{$user->id} (active: {$user->razorpay_subscription_id}).");
+                    }
                 } else {
-                    Log::warning("⚠️ {$event}: No user found for subscription {$subEntity['id']}");
+                    Log::warning("⚠️ {$event}: No user found for subscription {$subEntity['id']}", [
+                        'notes' => $subEntity['notes'] ?? [],
+                    ]);
                 }
             }
         } else {
@@ -540,6 +602,32 @@ class PaymentController extends ResponseController
         }
 
         return response()->json(['status' => 'ok']);
+    }
+
+    /**
+     * Resolve a User from a Razorpay subscription webhook entity.
+     */
+    protected function findUserFromSubscriptionEntity(array $subEntity): ?User
+    {
+        $user = User::where('razorpay_subscription_id', $subEntity['id'])->first();
+
+        if (! $user && ! empty($subEntity['notes']['user_id'])) {
+            $user = User::find($subEntity['notes']['user_id']);
+        }
+
+        if (! $user && ! empty($subEntity['notes']['user_email'])) {
+            $user = User::where('email', $subEntity['notes']['user_email'])->first();
+        }
+
+        return $user;
+    }
+
+    /**
+     * Ensure a webhook subscription ID matches the user's current subscription (or none is set yet).
+     */
+    protected function isCurrentOrUnassignedSubscription(User $user, string $subscriptionId): bool
+    {
+        return empty($user->razorpay_subscription_id) || $user->razorpay_subscription_id === $subscriptionId;
     }
 
     /**

@@ -30,6 +30,22 @@ class MissionService {
   }
 
   /**
+   * Archive (soft-skip) a single previous pending daily mission
+   */
+  deleteMission(missionId, reason = null) {
+    return api.delete(`/daily-mission/${missionId}`, {
+      data: reason ? { reason } : {},
+    })
+  }
+
+  /**
+   * Bulk archive (soft-skip) previous pending daily missions
+   */
+  bulkDeleteMissions(ids, reason = null) {
+    return api.post('/daily-mission/bulk-delete', reason ? { ids, reason } : { ids })
+  }
+
+  /**
    * Get user's mission email and reminder preferences
    */
   getReminderSettings() {

@@ -125,6 +125,9 @@ class RazorpayGateway implements PaymentGatewayInterface
     {
         try {
             $subscription = $this->api->subscription->fetch($subscriptionId);
+            if (in_array($subscription->status ?? '', ['cancelled', 'completed', 'expired'], true)) {
+                return true;
+            }
             $subscription->cancel(['cancel_at_cycle_end' => 0]);
             return true;
         } catch (Exception $e) {

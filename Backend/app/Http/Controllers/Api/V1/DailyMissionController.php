@@ -136,6 +136,9 @@ class DailyMissionController extends Controller
 
         if ($status && in_array($status, ['completed', 'pending', 'skipped'])) {
             $query->where('status', $status);
+        } else {
+            // Hide skipped/archived missions from the default All view for a clean slate
+            $query->where('status', '!=', 'skipped');
         }
 
         if ($category) {
@@ -147,6 +150,83 @@ class DailyMissionController extends Controller
 
         return ResponseHelper::send(200, 'Mission history retrieved successfully.', [
             'missions' => $missions,
+            'stats' => $stats,
+        ]);
+    }
+
+    /**
+     * Soft-skip (archive) a previous pending daily mission older than 48 hours.
+     * Keeps the mission in total stats so completion_rate stays honest for rewards.
+     */
+    public function destroy(Request $request, $id): JsonResponse
+    {
+        $request->validate([
+            'reason' => 'nullable|string|max:255',
+        ]);
+
+        $user = auth()->user();
+        $mission = DailyMission::where('user_id', $user->id)->find($id);
+
+        if (! $mission) {
+            return ResponseHelper::send(404, 'Mission not found.');
+        }
+
+        if ($mission->status !== 'pending') {
+            return ResponseHelper::send(400, 'Only pending missions can be cleared.');
+        }
+
+        $cutoff = today()->subDay();
+        if ($mission->mission_date && $mission->mission_date->greaterThanOrEqualTo($cutoff)) {
+            return ResponseHelper::send(400, 'Missions from today and yesterday stay active so you have 48 hours to complete them.');
+        }
+
+        $updateData = ['status' => 'skipped'];
+        if ($request->filled('reason')) {
+            $updateData['reflection'] = $request->input('reason');
+        }
+
+        $mission->update($updateData);
+        $stats = $this->getUserMissionStats($user->id);
+
+        return ResponseHelper::send(200, 'Mission archived. Focus on today\'s step to keep your progress honest!', [
+            'deleted_id' => (int) $id,
+            'stats' => $stats,
+        ]);
+    }
+
+    /**
+     * Bulk soft-skip (archive) previous pending daily missions older than 48 hours.
+     */
+    public function bulkDestroy(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer',
+            'reason' => 'nullable|string|max:255',
+        ]);
+
+        $user = auth()->user();
+        $cutoffDate = today()->subDay()->toDateString();
+
+        $updateData = ['status' => 'skipped'];
+        if (! empty($validated['reason'])) {
+            $updateData['reflection'] = $validated['reason'];
+        }
+
+        $skippedCount = DailyMission::where('user_id', $user->id)
+            ->whereIn('id', $validated['ids'])
+            ->where('status', 'pending')
+            ->whereDate('mission_date', '<', $cutoffDate)
+            ->update($updateData);
+
+        if ($skippedCount === 0) {
+            return ResponseHelper::send(400, 'Only pending missions older than 48 hours can be cleared.');
+        }
+
+        $stats = $this->getUserMissionStats($user->id);
+
+        return ResponseHelper::send(200, "{$skippedCount} older " . ($skippedCount === 1 ? 'mission' : 'missions') . ' archived. Keep building real momentum today!', [
+            'deleted_count' => $skippedCount,
             'stats' => $stats,
         ]);
     }
@@ -281,8 +361,10 @@ class DailyMissionController extends Controller
         $total = DailyMission::where('user_id', $userId)->count();
         $completed = DailyMission::where('user_id', $userId)->where('status', 'completed')->count();
         $pending = DailyMission::where('user_id', $userId)->where('status', 'pending')->count();
+        $skipped = DailyMission::where('user_id', $userId)->where('status', 'skipped')->count();
         $totalMinutes = DailyMission::where('user_id', $userId)->where('status', 'completed')->sum('estimated_minutes');
 
+        // Keep skipped missions in denominator so completion_rate stays honest for rewards/offers
         $completionRate = $total > 0 ? round(($completed / $total) * 100) : 0;
 
         $user = User::find($userId);
@@ -290,8 +372,10 @@ class DailyMissionController extends Controller
 
         return [
             'total_missions' => $total,
+            'visible_missions' => $completed + $pending,
             'completed_missions' => $completed,
             'pending_missions' => $pending,
+            'skipped_missions' => $skipped,
             'completion_rate' => $completionRate,
             'total_minutes_invested' => (int) $totalMinutes,
             'daily_streak' => $streak,
