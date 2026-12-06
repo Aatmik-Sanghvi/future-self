@@ -238,7 +238,7 @@ router.beforeEach(async (to) => {
 
   // Pro-restricted pages - redirect to pricing if not active Pro
   if (to.meta.requiresPro && !auth.isPro) {
-    auth.toastMessage('⚡ Daily Missions and Goal Tracking require an active Pro subscription or 7-day free trial.', 'info')
+    auth.toastMessage('Daily Missions and Goal Tracking require an active Pro subscription or 7-day free trial.', 'info')
     return {
       name: 'Dashboard',
       hash: '#pricing'

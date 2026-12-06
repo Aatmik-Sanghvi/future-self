@@ -971,7 +971,7 @@ async function confirmCancelSubscription() {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .profile-btn-cancel-plan:hover:not(:disabled) {

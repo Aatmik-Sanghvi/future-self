@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { Compass, AlertTriangle } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
@@ -65,9 +66,9 @@ onMounted(async () => {
     <div class="auth-card text-center flex-col items-center justify-center py-12">
       <div class="auth-brand mb-6">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon"><Compass :size="16" :stroke-width="1.5" /></div>
           <div class="auth-brand__text">
-            <div class="auth-brand__name">Future Self</div>
+            <div class="auth-brand__name">FutureSelf</div>
             <div class="auth-brand__tagline">Connecting your account...</div>
           </div>
         </router-link>
@@ -75,7 +76,7 @@ onMounted(async () => {
 
       <div class="spinner-container my-6">
         <div v-if="!isError" class="auth-spinner"></div>
-        <div v-else class="text-red-400 text-3xl">⚠️</div>
+        <div v-else class="text-red-400 flex justify-center"><AlertTriangle :size="24" :stroke-width="1.5" /></div>
       </div>
 
       <p class="text-lg text-slate-300 mt-4">{{ statusMessage }}</p>

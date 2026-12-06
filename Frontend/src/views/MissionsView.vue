@@ -735,7 +735,7 @@ onMounted(() => {
 
 .missions-hero-title {
   font-size: 2.3rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
   margin: 0 0 12px;
@@ -770,7 +770,7 @@ onMounted(() => {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition: all 0.25s ease;
+  transition: color, background-color, border-color, opacity, transform 0.25s ease;
 }
 
 .stat-card:hover {
@@ -801,7 +801,7 @@ onMounted(() => {
 
 .stat-number {
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
   line-height: 1.1;
 }
@@ -810,7 +810,7 @@ onMounted(() => {
   font-size: 0.75rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.04em;
   margin-top: 2px;
 }
@@ -843,7 +843,7 @@ onMounted(() => {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-mood-checkin-link:hover {
@@ -907,7 +907,7 @@ onMounted(() => {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.03em;
 }
 
@@ -944,7 +944,7 @@ onMounted(() => {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-config-reminder:hover {
@@ -1027,7 +1027,7 @@ onMounted(() => {
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
-  transition: all 0.15s ease;
+  transition: color, background-color, border-color, opacity, transform 0.15s ease;
 }
 
 .btn-modal-close:hover {
@@ -1184,7 +1184,7 @@ input:checked + .slider:before {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   text-align: center;
 }
 
@@ -1194,7 +1194,7 @@ input:checked + .slider:before {
 }
 
 .time-pill-btn.active {
-  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #a855f7 0%, #d99b43 100%);
   border-color: #c084fc;
   color: #ffffff;
   font-weight: 700;
@@ -1229,7 +1229,7 @@ input:checked + .slider:before {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color, background-color, border-color, opacity, transform 0.15s ease;
 }
 
 .btn-cancel:hover {
@@ -1249,7 +1249,7 @@ input:checked + .slider:before {
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
 }
 
@@ -1292,7 +1292,7 @@ input:checked + .slider:before {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .filter-pill:hover {
@@ -1322,7 +1322,7 @@ input:checked + .slider:before {
   border-radius: 18px;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .history-card:hover {
@@ -1414,7 +1414,7 @@ input:checked + .slider:before {
 .reflection-tag {
   font-size: 0.7rem;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   color: #4ade80;
   display: block;
 }
@@ -1450,7 +1450,7 @@ input:checked + .slider:before {
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-history-complete:hover {
@@ -1499,7 +1499,7 @@ input:checked + .slider:before {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pagination-btn:hover:not(:disabled) {
@@ -1528,7 +1528,7 @@ input:checked + .slider:before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pagination-page-btn:hover:not(.active) {

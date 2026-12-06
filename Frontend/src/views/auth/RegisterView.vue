@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { Compass } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
 import CountryFlag from 'vue-country-flag-next'
 import countryTelephoneData from 'country-telephone-data'
@@ -450,10 +451,10 @@ const goBackToForm = () => {
       <!-- Brand -->
       <div class="auth-brand">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon"><Compass :size="16" :stroke-width="1.5" /></div>
           <div class="auth-brand__text">
-            <div class="auth-brand__name">Future Self</div>
-            <div class="auth-brand__tagline">Begin your transformation</div>
+            <div class="auth-brand__name">FutureSelf</div>
+            <div class="auth-brand__tagline">Create your account</div>
           </div>
         </router-link>
       </div>

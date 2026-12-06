@@ -67,7 +67,7 @@
                   <span class="badge" :class="goal.tf === 'short-term' ? 'badge-short' : 'badge-long'">
                     {{ goal.tf === 'short-term' ? 'short-term' : 'long-term' }}
                   </span>
-                  <span v-if="goal.cat" class="badge" style="background: rgba(167, 139, 250, 0.12); color: #a78bfa">
+                  <span v-if="goal.cat" class="badge" style="background: rgba(239, 233, 222, 0.12); color: #e4aa56">
                     {{ goal.cat }}
                   </span>
                 </div>
@@ -160,7 +160,7 @@
             class="btn-continue"
             :class="goals.length ? 'btn-v' : 'btn-dim'"
             :disabled="!goals.length"
-            :style="{ boxShadow: goals.length ? '0 8px 32px rgba(124,58,237,.35)' : 'none' }"
+            :style="{ boxShadow: goals.length ? '0 8px 32px rgba(217, 155, 67,.35)' : 'none' }"
             @click="goNext()"
           >
             Continue →
@@ -389,7 +389,7 @@
             class="btn-continue"
             :class="selectedTone ? 'btn-v' : 'btn-dim'"
             :disabled="!selectedTone"
-            :style="{ boxShadow: selectedTone ? '0 8px 32px rgba(124,58,237,.4)' : 'none' }"
+            :style="{ boxShadow: selectedTone ? '0 8px 32px rgba(217, 155, 67,.4)' : 'none' }"
             @click="startLoading()"
           >
             Meet Your Future Self →

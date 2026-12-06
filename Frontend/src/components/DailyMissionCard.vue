@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { Target, CheckCircle2, Clock, Compass, Hourglass } from 'lucide-vue-next'
 
 const props = defineProps({
   mission: {
@@ -49,17 +50,15 @@ const moodEmoji = computed(() => {
 </script>
 
 <template>
-  <div class="mission-card-container" :class="{ 'completed-glow': isCompleted }">
-    <!-- Ambient glowing backdrop -->
-    <div class="card-glow" :class="{ 'card-glow-completed': isCompleted }"></div>
-
+  <div class="mission-card-container">
     <div class="mission-card">
       <!-- Top header bar -->
       <div class="mission-card-header">
         <div class="header-left">
           <span class="mission-badge-today">
-            <span class="badge-pulse" v-if="!isCompleted"></span>
-            {{ isCompleted ? '✨ Mission Completed' : '🎯 Today\'s Mission' }}
+            <CheckCircle2 v-if="isCompleted" :size="14" :stroke-width="1.5" />
+            <Target v-else :size="14" :stroke-width="1.5" />
+            <span>{{ isCompleted ? 'Mission completed' : 'Today\'s mission' }}</span>
           </span>
 
           <span class="category-pill" v-if="mission?.category">
@@ -67,13 +66,14 @@ const moodEmoji = computed(() => {
           </span>
 
           <span class="difficulty-pill" :class="difficultyColor" v-if="mission?.difficulty">
-            {{ mission.difficulty.toUpperCase() }}
+            {{ mission.difficulty }}
           </span>
         </div>
 
         <div class="header-right">
-          <span class="time-estimate" v-if="mission?.estimated_minutes">
-            ⏱️ {{ mission.estimated_minutes }} mins
+          <span class="time-estimate tabular-nums" v-if="mission?.estimated_minutes">
+            <Clock :size="13" :stroke-width="1.5" />
+            <span>{{ mission.estimated_minutes }} min</span>
           </span>
 
           <span class="mood-pill" v-if="moodEmoji">
@@ -101,8 +101,8 @@ const moodEmoji = computed(() => {
         <!-- Future Self Note Callout -->
         <div class="future-self-note-box" v-if="mission.future_self_note">
           <div class="note-header">
-            <div class="note-avatar">✨</div>
-            <span class="note-author">Note from Future You:</span>
+            <div class="note-avatar"><Compass :size="14" :stroke-width="1.5" /></div>
+            <span class="note-author">Note from Future You</span>
           </div>
           <p class="note-quote">"{{ mission.future_self_note }}"</p>
         </div>
@@ -146,14 +146,14 @@ const moodEmoji = computed(() => {
           </div>
 
           <div v-else class="completed-banner">
-            <span class="completed-msg">🎉 Daily Mission Accomplished! Keep your momentum going.</span>
+            <span class="completed-msg">Daily mission accomplished. Keep your momentum going.</span>
           </div>
         </div>
       </div>
 
       <!-- Empty State / Generating -->
       <div v-else class="mission-empty-state">
-        <div class="empty-icon">⏳</div>
+        <div class="empty-icon"><Hourglass :size="20" :stroke-width="1.5" /></div>
         <h4 class="empty-title">Crafting your personalized mission...</h4>
         <p class="empty-desc">Your Future Self is analyzing your goals and energy to prepare today's action step.</p>
         <button
@@ -179,7 +179,7 @@ const moodEmoji = computed(() => {
   border-radius: 24px;
   box-sizing: border-box;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-glow {
@@ -190,7 +190,7 @@ const moodEmoji = computed(() => {
   filter: blur(10px);
   pointer-events: none;
   z-index: 0;
-  transition: all 0.4s ease;
+  transition: color, background-color, border-color, opacity, transform 0.4s ease;
 }
 
 .card-glow-completed {
@@ -266,7 +266,7 @@ const moodEmoji = computed(() => {
   border-radius: 6px;
   border-width: 1px;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
@@ -290,7 +290,7 @@ const moodEmoji = computed(() => {
 
 .mission-title {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.02em;
   background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
@@ -345,7 +345,7 @@ const moodEmoji = computed(() => {
 .note-author {
   font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.04em;
   color: #c084fc;
 }
@@ -370,7 +370,7 @@ const moodEmoji = computed(() => {
 .reflection-label {
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   color: #4ade80;
   margin-bottom: 4px;
 }
@@ -406,7 +406,7 @@ const moodEmoji = computed(() => {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-complete-mission:hover:not(:disabled) {
@@ -426,7 +426,7 @@ const moodEmoji = computed(() => {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-regen-mission:hover:not(:disabled) {
@@ -483,7 +483,7 @@ const moodEmoji = computed(() => {
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-primary-action:hover:not(:disabled) {

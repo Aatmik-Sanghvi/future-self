@@ -20,7 +20,7 @@ const selectMood = async (moodType) => {
       mood_type: moodType,
     }
     await GeneralService.postMood(payload);
-    auth.toastMessage('Mood recorded! Today\'s daily mission is tailored to your energy. ✨', 'success');
+    auth.toastMessage('Mood recorded. Today\'s daily mission is tailored to your energy.', 'success');
     if (auth.user) {
       auth.user.is_daily_mood_check_in = true;
     }
@@ -108,7 +108,7 @@ const selectMood = async (moodType) => {
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(217, 155, 67, 0.25) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -128,7 +128,7 @@ const selectMood = async (moodType) => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   z-index: 2;
 }
 
@@ -147,7 +147,7 @@ const selectMood = async (moodType) => {
 .mood-title {
   position: relative;
   z-index: 1;
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0 0 28px 0;
@@ -182,25 +182,25 @@ const selectMood = async (moodType) => {
   border: 2px solid transparent;
   background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
   padding: 0;
 }
 
 .mood-emoji-btn:hover {
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(217, 155, 67, 0.12);
+  border-color: rgba(217, 155, 67, 0.3);
   transform: scale(1.18);
-  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.2);
+  box-shadow: 0 6px 20px rgba(217, 155, 67, 0.2);
 }
 
 .mood-emoji-btn.selected {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(217, 155, 67, 0.2);
+  border-color: rgba(217, 155, 67, 0.5);
   transform: scale(1.22);
   box-shadow:
-    0 0 20px rgba(139, 92, 246, 0.25),
-    0 4px 16px rgba(139, 92, 246, 0.15);
+    0 0 20px rgba(217, 155, 67, 0.25),
+    0 4px 16px rgba(217, 155, 67, 0.15);
 }
 
 /* ── Slide-in animation ──────────────────── */

@@ -1519,10 +1519,10 @@ watch(() => route.query.goal_id, (newId) => {
   display: flex;
   flex-direction: column;
   background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
-              radial-gradient(circle at 10% 40%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 10% 40%, rgba(217, 155, 67, 0.1) 0%, transparent 50%),
               #0d0a1a;
   color: #ffffff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .main-container {
@@ -1548,8 +1548,8 @@ watch(() => route.query.goal_id, (newId) => {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 3px solid rgba(167, 139, 250, 0.2);
-  border-top-color: #8b5cf6;
+  border: 3px solid rgba(239, 233, 222, 0.2);
+  border-top-color: #d99b43;
   animation: spin 0.9s linear infinite;
 }
 
@@ -1563,7 +1563,7 @@ watch(() => route.query.goal_id, (newId) => {
   margin: 60px auto;
   padding: 48px 36px;
   background: rgba(24, 18, 43, 0.7);
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  border: 1px solid rgba(239, 233, 222, 0.25);
   border-radius: 24px;
   text-align: center;
   backdrop-filter: blur(24px);
@@ -1575,8 +1575,8 @@ watch(() => route.query.goal_id, (newId) => {
   height: 72px;
   margin: 0 auto 20px;
   border-radius: 50%;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: rgba(217, 155, 67, 0.15);
+  border: 1px solid rgba(239, 233, 222, 0.35);
   font-size: 32px;
   display: flex;
   align-items: center;
@@ -1585,7 +1585,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .empty-title {
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 12px;
   background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 100%);
   -webkit-background-clip: text;
@@ -1610,7 +1610,7 @@ watch(() => route.query.goal_id, (newId) => {
 .achievement-banner-card {
   padding: 28px 32px;
   border-radius: 22px;
-  background: linear-gradient(135deg, rgba(234, 179, 8, 0.18) 0%, rgba(124, 58, 237, 0.22) 100%);
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.18) 0%, rgba(217, 155, 67, 0.22) 100%);
   border: 1px solid rgba(251, 191, 36, 0.45);
   box-shadow: 0 8px 32px rgba(234, 179, 8, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2);
   display: flex;
@@ -1639,15 +1639,15 @@ watch(() => route.query.goal_id, (newId) => {
 
 .achievement-tag {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
   color: #fbbf24;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .achievement-title {
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 600;
   color: #ffffff;
   margin: 2px 0 6px;
 }
@@ -1665,10 +1665,10 @@ watch(() => route.query.goal_id, (newId) => {
   border: 1px solid rgba(255, 255, 255, 0.4);
   color: #1a0f2e;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
-  transition: all 0.25s;
+  transition: color, background-color, border-color, opacity, transform 0.25s;
 }
 
 .btn-achievement-primary:hover {
@@ -1680,7 +1680,7 @@ watch(() => route.query.goal_id, (newId) => {
 .goal-header-card {
   padding: 28px 32px;
   background: rgba(26, 18, 48, 0.75);
-  border: 1px solid rgba(167, 139, 250, 0.22);
+  border: 1px solid rgba(239, 233, 222, 0.22);
   border-radius: 22px;
   backdrop-filter: blur(20px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -1708,12 +1708,12 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .category-badge {
-  background: rgba(139, 92, 246, 0.18);
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: rgba(217, 155, 67, 0.18);
+  border: 1px solid rgba(239, 233, 222, 0.35);
   color: #c4b5fd;
 }
 
@@ -1746,18 +1746,18 @@ watch(() => route.query.goal_id, (newId) => {
 
 .btn-past-goals {
   padding: 8px 14px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: rgba(217, 155, 67, 0.15);
+  border: 1px solid rgba(239, 233, 222, 0.3);
   border-radius: 10px;
   color: #c4b5fd;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .btn-past-goals:hover {
-  background: rgba(139, 92, 246, 0.25);
+  background: rgba(217, 155, 67, 0.25);
   color: #ffffff;
 }
 
@@ -1770,7 +1770,7 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .btn-mark-achieved:hover {
@@ -1784,7 +1784,7 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 14px 18px;
   border-radius: 12px;
   background: rgba(15, 12, 28, 0.7);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(239, 233, 222, 0.2);
 }
 
 .past-goals-title {
@@ -1811,12 +1811,12 @@ watch(() => route.query.goal_id, (newId) => {
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .past-goal-chip:hover {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(217, 155, 67, 0.2);
+  border-color: rgba(239, 233, 222, 0.4);
   color: #ffffff;
 }
 
@@ -1840,7 +1840,7 @@ watch(() => route.query.goal_id, (newId) => {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .btn-action-ghost:hover {
@@ -1851,7 +1851,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .goal-title {
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin-bottom: 8px;
@@ -1873,7 +1873,7 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 16px 20px;
   border-radius: 14px;
   background: rgba(13, 10, 26, 0.6);
-  border: 1px solid rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(239, 233, 222, 0.18);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1893,7 +1893,7 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .measurable-pct {
-  color: #a78bfa;
+  color: #e4aa56;
   font-weight: 700;
 }
 
@@ -1922,7 +1922,7 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .btn-log-progress:hover {
@@ -1935,7 +1935,7 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 36px 36px;
   border-radius: 24px;
   background: linear-gradient(135deg, rgba(29, 20, 56, 0.9) 0%, rgba(17, 12, 34, 0.95) 100%);
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  border: 1px solid rgba(239, 233, 222, 0.3);
   position: relative;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
@@ -1949,7 +1949,7 @@ watch(() => route.query.goal_id, (newId) => {
   width: 60%;
   height: 120%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(217, 155, 67, 0.18) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -2021,7 +2021,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .gauge-score-number {
   font-size: 48px;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
   background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
@@ -2038,9 +2038,9 @@ watch(() => route.query.goal_id, (newId) => {
 
 .gauge-label-tag {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.14em;
-  color: #a78bfa;
+  color: #e4aa56;
   margin-top: 4px;
 }
 
@@ -2059,7 +2059,7 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 5px 14px;
   border-radius: 9999px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -2089,7 +2089,7 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .badge-achieved {
-  background: rgba(139, 92, 246, 0.2);
+  background: rgba(217, 155, 67, 0.2);
   border: 1px solid rgba(196, 181, 253, 0.5);
   color: #c4b5fd;
 }
@@ -2124,7 +2124,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .momentum-headline {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 6px;
   color: #ffffff;
 }
@@ -2143,13 +2143,13 @@ watch(() => route.query.goal_id, (newId) => {
   gap: 12px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: rgba(15, 12, 26, 0.6);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: rgba(18, 17, 15, 0.6);
+  border: 1px solid rgba(217, 155, 67, 0.2);
   font-size: 12px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: 22px;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .momentum-disclaimer.clickable {
@@ -2157,9 +2157,9 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .momentum-disclaimer.clickable:hover {
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(167, 139, 250, 0.45);
-  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.15);
+  background: rgba(217, 155, 67, 0.12);
+  border-color: rgba(239, 233, 222, 0.45);
+  box-shadow: 0 4px 15px rgba(217, 155, 67, 0.15);
 }
 
 .disclaimer-left {
@@ -2170,20 +2170,20 @@ watch(() => route.query.goal_id, (newId) => {
 
 .disclaimer-cta {
   font-weight: 700;
-  color: #a78bfa;
+  color: #e4aa56;
   white-space: nowrap;
   font-size: 11px;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  transition: all 0.2s ease;
+  background: rgba(217, 155, 67, 0.15);
+  border: 1px solid rgba(239, 233, 222, 0.3);
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .momentum-disclaimer.clickable:hover .disclaimer-cta {
-  background: rgba(139, 92, 246, 0.3);
+  background: rgba(217, 155, 67, 0.3);
   color: #ffffff;
-  border-color: #a78bfa;
+  border-color: #e4aa56;
 }
 
 /* Sub-scores Grid */
@@ -2199,7 +2199,7 @@ watch(() => route.query.goal_id, (newId) => {
   gap: 5px;
   padding: 6px 8px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .clickable-subscore {
@@ -2232,7 +2232,7 @@ watch(() => route.query.goal_id, (newId) => {
 .subscore-fill {
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #7c3aed, #818cf8);
+  background: linear-gradient(90deg, #d99b43, #818cf8);
   transition: width 0.5s ease;
 }
 
@@ -2241,7 +2241,7 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 28px 32px;
   border-radius: 22px;
   background: rgba(22, 16, 40, 0.7);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(239, 233, 222, 0.2);
   backdrop-filter: blur(16px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
@@ -2262,16 +2262,16 @@ watch(() => route.query.goal_id, (newId) => {
 .section-badge {
   display: inline-block;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #a78bfa;
+  text-transform: none;
+  color: #e4aa56;
   margin-bottom: 4px;
 }
 
 .section-heading {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -2284,7 +2284,7 @@ watch(() => route.query.goal_id, (newId) => {
 .link-view-all {
   font-size: 13px;
   font-weight: 700;
-  color: #a78bfa;
+  color: #e4aa56;
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -2312,24 +2312,24 @@ watch(() => route.query.goal_id, (newId) => {
   align-items: center;
   gap: 6px;
   text-align: center;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .day-pill:hover {
   transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.4);
+  border-color: rgba(239, 233, 222, 0.4);
 }
 
 .day-name {
   font-size: 11px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.5);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .day-date-number {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -2341,7 +2341,7 @@ watch(() => route.query.goal_id, (newId) => {
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.3);
 }
@@ -2402,7 +2402,7 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 18px;
 }
 
-.metric-icon-wrap.violet { background: rgba(139, 92, 246, 0.2); }
+.metric-icon-wrap.violet { background: rgba(217, 155, 67, 0.2); }
 .metric-icon-wrap.orange { background: rgba(249, 115, 22, 0.2); }
 .metric-icon-wrap.blue { background: rgba(56, 189, 248, 0.2); }
 .metric-icon-wrap.green { background: rgba(16, 185, 129, 0.2); }
@@ -2419,7 +2419,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .metric-value {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
   margin-top: 2px;
 }
@@ -2449,11 +2449,11 @@ watch(() => route.query.goal_id, (newId) => {
   color: rgba(255, 255, 255, 0.6);
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .timeframe-btn.active {
-  background: #7c3aed;
+  background: #d99b43;
   color: #ffffff;
 }
 
@@ -2477,12 +2477,12 @@ watch(() => route.query.goal_id, (newId) => {
 
 .trend-big-arrow {
   font-size: 32px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .trend-status-title {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 4px;
 }
 
@@ -2525,7 +2525,7 @@ watch(() => route.query.goal_id, (newId) => {
   transition: width 0.6s ease;
 }
 
-.current-bar { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.current-bar { background: linear-gradient(90deg, #d99b43, #e4aa56); }
 .prev-bar { background: linear-gradient(90deg, #475569, #64748b); }
 
 /* ── SECTION 5: ACTION LOG ────────────────────────── */
@@ -2566,12 +2566,12 @@ watch(() => route.query.goal_id, (newId) => {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .mission-timeline-item:hover {
   background: rgba(26, 20, 48, 0.7);
-  border-color: rgba(167, 139, 250, 0.25);
+  border-color: rgba(239, 233, 222, 0.25);
 }
 
 .timeline-status-icon {
@@ -2582,7 +2582,7 @@ watch(() => route.query.goal_id, (newId) => {
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -2635,7 +2635,7 @@ watch(() => route.query.goal_id, (newId) => {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(217, 155, 67, 0.15);
   color: #c4b5fd;
 }
 
@@ -2654,8 +2654,8 @@ watch(() => route.query.goal_id, (newId) => {
   margin-top: 10px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: rgba(139, 92, 246, 0.08);
-  border-left: 3px solid #8b5cf6;
+  background: rgba(217, 155, 67, 0.08);
+  border-left: 3px solid #d99b43;
   font-size: 12px;
   color: #e2e8f0;
   display: flex;
@@ -2663,8 +2663,8 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .quote-mark {
-  color: #8b5cf6;
-  font-weight: 800;
+  color: #d99b43;
+  font-weight: 600;
 }
 
 /* ── BOTTOM ACTIONS (INSIGHT & NEXT STEP) ─────────── */
@@ -2678,7 +2678,7 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 28px;
   border-radius: 22px;
   background: linear-gradient(135deg, rgba(30, 20, 58, 0.85) 0%, rgba(18, 13, 36, 0.9) 100%);
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  border: 1px solid rgba(239, 233, 222, 0.25);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2695,24 +2695,24 @@ watch(() => route.query.goal_id, (newId) => {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  background: linear-gradient(135deg, #d99b43, #3b82f6);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  box-shadow: 0 0 14px rgba(124, 58, 237, 0.5);
+  box-shadow: 0 0 14px rgba(217, 155, 67, 0.5);
 }
 
 .insight-tag {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
   color: #c4b5fd;
 }
 
 .insight-title {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -2733,18 +2733,18 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color, background-color, border-color, opacity, transform 0.2s;
 }
 
 .btn-chat-link:hover {
   background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(167, 139, 250, 0.4);
+  border-color: rgba(239, 233, 222, 0.4);
 }
 
 .next-step-card {
   padding: 28px;
   border-radius: 22px;
-  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, rgba(124, 58, 237, 0.15) 100%);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, rgba(217, 155, 67, 0.15) 100%);
   border: 1px solid rgba(249, 115, 22, 0.3);
   display: flex;
   flex-direction: column;
@@ -2760,13 +2760,13 @@ watch(() => route.query.goal_id, (newId) => {
   background: rgba(249, 115, 22, 0.2);
   color: #fb923c;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 
 .next-step-title {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -2780,13 +2780,13 @@ watch(() => route.query.goal_id, (newId) => {
   padding: 12px 24px;
   border-radius: 12px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
-  background: linear-gradient(135deg, #f97316 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #f97316 0%, #d99b43 100%);
   border: 1px solid rgba(253, 186, 116, 0.5);
   box-shadow: 0 4px 20px rgba(249, 115, 22, 0.35);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2804,8 +2804,8 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
-  background: rgba(124, 58, 237, 0.3);
-  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: rgba(217, 155, 67, 0.3);
+  border: 1px solid rgba(239, 233, 222, 0.4);
   cursor: pointer;
 }
 
@@ -2830,7 +2830,7 @@ watch(() => route.query.goal_id, (newId) => {
   width: 100%;
   max-width: 520px;
   background: #191232;
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  border: 1px solid rgba(239, 233, 222, 0.3);
   border-radius: 20px;
   padding: 28px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -2857,10 +2857,10 @@ watch(() => route.query.goal_id, (newId) => {
 
 .modal-title-badge {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  color: #a78bfa;
-  text-transform: uppercase;
+  color: #e4aa56;
+  text-transform: none;
 }
 
 /* Pillar Tabs */
@@ -2885,7 +2885,7 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .pillar-tab-btn:hover {
@@ -2894,10 +2894,10 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .pillar-tab-btn.active {
-  background: rgba(139, 92, 246, 0.25);
-  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(217, 155, 67, 0.25);
+  border-color: rgba(239, 233, 222, 0.5);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 2px 10px rgba(217, 155, 67, 0.2);
 }
 
 .momentum-info-body {
@@ -2912,8 +2912,8 @@ watch(() => route.query.goal_id, (newId) => {
 
 .clickable-pillar:hover {
   transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.5);
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.15);
+  border-color: rgba(239, 233, 222, 0.5);
+  box-shadow: 0 6px 20px rgba(217, 155, 67, 0.15);
 }
 
 /* Single Pillar View Elements */
@@ -2938,15 +2938,15 @@ watch(() => route.query.goal_id, (newId) => {
 
 .single-pillar-tag {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .single-pillar-title {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
   margin: 0;
 }
@@ -2972,7 +2972,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .single-score-num {
   font-size: 26px;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
   color: #ffffff;
 }
@@ -2986,8 +2986,8 @@ watch(() => route.query.goal_id, (newId) => {
 
 /* Formula Card */
 .calc-formula-card {
-  background: rgba(15, 12, 30, 0.8);
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: rgba(18, 17, 15, 0.8);
+  border: 1px solid rgba(217, 155, 67, 0.25);
   border-radius: 12px;
   padding: 12px 16px;
   display: flex;
@@ -2997,9 +2997,9 @@ watch(() => route.query.goal_id, (newId) => {
 
 .formula-label {
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: #a78bfa;
+  color: #e4aa56;
 }
 
 .formula-code {
@@ -3036,7 +3036,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .calc-metric-val {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -3053,9 +3053,9 @@ watch(() => route.query.goal_id, (newId) => {
 
 .rules-heading {
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   margin: 0 0 2px;
 }
@@ -3074,8 +3074,8 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .rule-bullet {
-  color: #a78bfa;
-  font-weight: 800;
+  color: #e4aa56;
+  font-weight: 600;
 }
 
 /* Consistency & Recency Factors Grid */
@@ -3100,7 +3100,7 @@ watch(() => route.query.goal_id, (newId) => {
   justify-content: space-between;
   align-items: center;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -3149,11 +3149,11 @@ watch(() => route.query.goal_id, (newId) => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .pillar-card:hover {
-  border-color: rgba(167, 139, 250, 0.35);
+  border-color: rgba(239, 233, 222, 0.35);
   background: rgba(18, 14, 38, 0.7);
 }
 
@@ -3202,7 +3202,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .pillar-name {
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -3213,12 +3213,12 @@ watch(() => route.query.goal_id, (newId) => {
 
 .pillar-score-badge {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(139, 92, 246, 0.2);
+  background: rgba(217, 155, 67, 0.2);
   color: #c4b5fd;
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  border: 1px solid rgba(239, 233, 222, 0.3);
   white-space: nowrap;
 }
 
@@ -3244,7 +3244,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 /* Status Tiers Guide */
 .tiers-guide-box {
-  background: rgba(15, 12, 30, 0.7);
+  background: rgba(18, 17, 15, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 14px 16px;
@@ -3252,9 +3252,9 @@ watch(() => route.query.goal_id, (newId) => {
 
 .tiers-title {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   margin-bottom: 10px;
 }
@@ -3310,8 +3310,8 @@ watch(() => route.query.goal_id, (newId) => {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(99, 102, 241, 0.1));
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.15), rgba(99, 102, 241, 0.1));
+  border: 1px solid rgba(239, 233, 222, 0.3);
   border-radius: 12px;
   padding: 12px 16px;
 }
@@ -3367,7 +3367,7 @@ watch(() => route.query.goal_id, (newId) => {
 
 .modal-title {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -3428,7 +3428,7 @@ watch(() => route.query.goal_id, (newId) => {
 }
 
 .form-input:focus, .form-textarea:focus, .form-select:focus {
-  border-color: #8b5cf6;
+  border-color: #d99b43;
 }
 
 .priority-picker {
@@ -3520,11 +3520,11 @@ watch(() => route.query.goal_id, (newId) => {
 .btn-modal-submit {
   padding: 10px 22px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  background: linear-gradient(135deg, #d99b43, #6366f1);
   border: none;
   color: #ffffff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 

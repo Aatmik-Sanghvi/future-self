@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
   padding: 24px 16px;
   position: relative;
   overflow: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* ── Ambient Background Orbs ──────────────────────── */
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
 .orb-1 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+  background: radial-gradient(circle, #d99b43 0%, transparent 70%);
   top: -100px;
   left: 20%;
   animation: floatOrb 8s ease-in-out infinite alternate;
@@ -179,7 +179,7 @@ onBeforeUnmount(() => {
 .orb-3 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, #4f46e5 0%, transparent 70%);
+  background: radial-gradient(circle, #c4862e 0%, transparent 70%);
   bottom: 20%;
   left: 10%;
 }
@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 48px 36px 36px;
   background: rgba(22, 18, 38, 0.75);
-  border: 1px solid rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(239, 233, 222, 0.16);
   border-radius: 28px;
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.6),
@@ -218,7 +218,7 @@ onBeforeUnmount(() => {
   font-size: 2.8rem;
   line-height: 1;
   z-index: 2;
-  filter: drop-shadow(0 8px 24px rgba(124, 58, 237, 0.6));
+  filter: drop-shadow(0 8px 24px rgba(217, 155, 67, 0.6));
   animation: wrenchWiggle 3s ease-in-out infinite;
 }
 
@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(217, 155, 67, 0.35) 0%, transparent 70%);
   animation: pulseAura 2.5s ease-in-out infinite;
   z-index: 1;
 }
@@ -244,7 +244,7 @@ onBeforeUnmount(() => {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: none;
   margin-bottom: 20px;
 }
 
@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
 /* ── Title & Subtitle ────────────────────────────── */
 .maintenance-title {
   font-size: 2.2rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 0 0 14px;
@@ -280,7 +280,7 @@ onBeforeUnmount(() => {
 /* ── Status Box ──────────────────────────────────── */
 .status-box {
   background: rgba(10, 8, 20, 0.6);
-  border: 1px solid rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(239, 233, 222, 0.12);
   border-radius: 16px;
   padding: 14px 18px;
   margin-bottom: 28px;
@@ -346,24 +346,24 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 14px 24px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: linear-gradient(135deg, #d99b43 0%, #6d28d9 100%);
+  border: 1px solid rgba(239, 233, 222, 0.35);
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   box-shadow:
-    0 8px 24px rgba(124, 58, 237, 0.35),
+    0 8px 24px rgba(217, 155, 67, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-retry:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow:
-    0 12px 32px rgba(124, 58, 237, 0.5),
+    0 12px 32px rgba(217, 155, 67, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  border-color: rgba(167, 139, 250, 0.6);
+  border-color: rgba(239, 233, 222, 0.6);
 }
 
 .btn-retry:active:not(:disabled) {

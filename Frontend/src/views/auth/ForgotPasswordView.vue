@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { Compass } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
@@ -341,10 +342,10 @@ onUnmounted(() => {
       <!-- Brand -->
       <div class="auth-brand">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon"><Compass :size="16" :stroke-width="1.5" /></div>
           <div class="auth-brand__text">
-            <div class="auth-brand__name">Future Self</div>
-            <div class="auth-brand__tagline">Your future self is waiting</div>
+            <div class="auth-brand__name">FutureSelf</div>
+            <div class="auth-brand__tagline">Reset your password</div>
           </div>
         </router-link>
       </div>

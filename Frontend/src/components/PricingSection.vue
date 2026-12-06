@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 import paymentService from '@/services/paymentService';
+import { Check, Lock } from 'lucide-vue-next';
 
 const router = useRouter();
 const auth = useAuthStore();
@@ -71,7 +72,7 @@ const handleProAction = async () => {
         contact: auth.user?.mobile || '',
       },
       theme: {
-        color: '#7c3aed',
+        color: '#d99b43',
       },
       handler: async function (paymentResponse) {
         try {
@@ -86,8 +87,8 @@ const handleProAction = async () => {
           await auth.fetchUser();
           auth.toastMessage(
             isTrial
-              ? '🎉 7-day free trial activated! Daily Missions and Goal Tracking are now unlocked.'
-              : '🎉 Welcome to FutureSelf Pro! Your subscription is now active.',
+              ? '7-day free trial activated. Daily Missions and Goal Tracking are now unlocked.'
+              : 'Your FutureSelf Pro subscription is now active.',
             'success'
           );
           router.push({ name: 'Missions' });
@@ -123,8 +124,8 @@ const handleProAction = async () => {
         <div class="container">
             <div class="pricing-header">
                 <span class="section-label">Pricing</span>
-                <h2 class="section-title">Invest in who you're becoming</h2>
-                <p class="section-sub">Start free forever, or try Pro free for 7 days.</p>
+                <h2 class="section-title">Invest in who you are becoming</h2>
+                <p class="section-sub">Start free, or try Pro free for 7 days.</p>
             </div>
             <div class="pricing-grid">
                 <!-- ── FREE TIER ── -->
@@ -133,68 +134,70 @@ const handleProAction = async () => {
                         <div class="pricing-name">Free</div>
                     </div>
                     <div class="pricing-price">
-                        <span class="pricing-amount">₹0</span>
+                        <span class="pricing-amount tabular-nums">₹0</span>
                         <span class="pricing-period">/month</span>
                     </div>
                     <p class="pricing-tagline">Free forever</p>
                     <div class="pricing-features">
                         <div class="pricing-feature">
-                            <div class="pricing-check">✓</div>
+                            <div class="pricing-check"><Check :size="16" :stroke-width="1.5" /></div>
                             <span>Limited personalised chats every day</span>
                         </div>
                         <div class="pricing-feature">
-                            <div class="pricing-check">✓</div>
-                            <span>Complete onboarding & personality profile</span>
+                            <div class="pricing-check"><Check :size="16" :stroke-width="1.5" /></div>
+                            <span>Complete onboarding &amp; personality profile</span>
                         </div>
                         <div class="pricing-feature">
-                            <div class="pricing-check">✓</div>
+                            <div class="pricing-check"><Check :size="16" :stroke-width="1.5" /></div>
                             <span>Full conversation history</span>
                         </div>
                     </div>
                     <button class="btn-plan secondary" @click="startMyJourney()" v-if="!auth.isAuthenticated">Get Started Free</button>
                     <button class="btn-plan secondary" @click="navigateToChat()" v-else>Start Chatting</button>
-                    <p class="pricing-note">🔒 No payment required</p>
+                    <p class="pricing-note">
+                      <Lock :size="12" :stroke-width="1.5" style="display:inline;vertical-align:-2px;margin-right:4px;" />
+                      No payment required
+                    </p>
                 </div>
 
                 <!-- ── PAID TIER ── -->
                 <div class="pricing-card highlight">
                     <div class="pricing-badges">
-                        <span class="pricing-badge">Most Popular</span>
-                        <span class="pricing-badge trial">7-Day Free Trial</span>
+                        <span class="pricing-badge">7-day free trial</span>
                     </div>
                     <div class="pricing-card-header">
                         <div class="pricing-name">Pro</div>
                     </div>
                     <div class="pricing-price">
-                        <span class="pricing-amount">{{ planPrice }}</span>
+                        <span class="pricing-amount tabular-nums">{{ planPrice }}</span>
                         <span class="pricing-period">/month</span>
                     </div>
                     <p class="pricing-tagline">
                         <template v-if="auth.isAuthenticated && auth.hasUsedTrial && !auth.isPro">
-                            Your 7-day free trial has ended. Subscribe to unlock Daily Missions & Goal Tracking.
+                            Your 7-day free trial has ended. Subscribe to unlock Daily Missions &amp; Goal Tracking.
                         </template>
                         <template v-else-if="auth.isAuthenticated && auth.isPro && auth.isTrial">
-                            Your 7-day free trial is active. Enjoy Daily Missions & Goal Tracking!
+                            Your 7-day free trial is active. Enjoy Daily Missions &amp; Goal Tracking.
                         </template>
                         <template v-else-if="auth.isAuthenticated && auth.isPro">
-                            Your Pro plan is active. Unlimited access to Missions & Goal Tracking.
+                            Your Pro plan is active. Full access to Missions &amp; Goal Tracking.
                         </template>
                         <template v-else>
-                            Enjoy 7 days of Pro free. Cancel anytime.
+                            Try Pro free for 7 days. Cancel anytime.
                         </template>
                     </p>
                     <div class="pricing-features">
                         <div class="pricing-feature included-free">
-                            <div class="pricing-check">✓</div>
+                            <div class="pricing-check"><Check :size="16" :stroke-width="1.5" /></div>
                             <span>Everything in Free</span>
                         </div>
                         <div class="pricing-divider"></div>
                         <div class="pricing-feature">
-                            <div class="pricing-check star">★</div>
+                            <div class="pricing-check accent"><Check :size="16" :stroke-width="1.5" /></div>
                             <span>Personalized daily missions to keep you moving forward</span>
                         </div>
                         <div class="pricing-feature">
-                            <div class="pricing-check star">★</div>
+                            <div class="pricing-check accent"><Check :size="16" :stroke-width="1.5" /></div>
                             <span>Track progress toward your goals</span>
                         </div>
                     </div>
@@ -206,16 +209,16 @@ const handleProAction = async () => {
                     >
                         <span v-if="isProcessing">Please wait...</span>
                         <span v-else-if="!auth.isAuthenticated">Start 7-Day Free Trial</span>
-                        <span v-else-if="auth.isPro">✨ You're on Pro — Go to Missions</span>
+                        <span v-else-if="auth.isPro">Go to Missions</span>
                         <span v-else-if="!auth.hasUsedTrial">Try Pro Free for 7 Days</span>
                         <span v-else>Subscribe to Pro — {{ planPrice }}/month</span>
                     </button>
                     <p class="pricing-note">
                         <template v-if="auth.isAuthenticated && auth.hasUsedTrial && !auth.isPro">
-                            7-day trial already used. Subscribe to regain access to Daily Missions & Goal Tracking.
+                            7-day trial already used. Subscribe to regain access to Daily Missions &amp; Goal Tracking.
                         </template>
                         <template v-else-if="auth.isAuthenticated && auth.isPro && auth.isTrial">
-                            Active 7-day free trial. Cancel anytime in your profile settings.
+                            Active 7-day free trial. Cancel anytime in profile settings.
                         </template>
                         <template v-else>
                             Free for 7 days, then {{ planPrice }}/month. Cancel anytime.
@@ -228,14 +231,6 @@ const handleProAction = async () => {
 </template>
 
 <style scoped>
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
 .pricing-card-header {
   display: flex;
   align-items: center;
@@ -243,84 +238,32 @@ const handleProAction = async () => {
   margin-bottom: 8px;
 }
 
-.pricing-price {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.pricing-amount {
-  font-size: 38px;
-  font-weight: 900;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.pricing-period {
-  font-size: 14px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.pricing-tagline {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.4);
-  margin-bottom: 24px;
-}
-
-.pricing-check {
-  background: rgba(167, 139, 250, 0.18);
-  color: #a78bfa;
-}
-
 .pricing-badges {
   display: flex;
   gap: 8px;
-  margin-bottom: 4px;
-}
-
-.pricing-badge.trial {
-  color: #34d399;
-  background: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.28);
-}
-
-.pricing-check.star {
-  background: rgba(250, 204, 21, 0.15);
-  color: #facc15;
-  font-size: 10px;
+  margin-bottom: 12px;
 }
 
 .pricing-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--border);
   margin: 4px 0;
 }
 
 .included-free span {
-  color: rgba(255, 255, 255, 0.4);
-  font-style: italic;
+  color: var(--text-muted);
 }
 
 .pricing-note {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 12px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted);
   text-align: center;
 }
 
 .btn-plan:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
-  transform: none !important;
-}
-
-@media (max-width: 640px) {
-  .pricing-grid {
-    grid-template-columns: 1fr;
-    max-width: 400px;
-  }
 }
 </style>

@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { ShieldCheck, Compass, Clock, Check } from 'lucide-vue-next'
 
 const props = defineProps({
   mission: {
@@ -35,18 +36,14 @@ function handleConfirm() {
           </svg>
         </button>
 
-        <!-- Ambient Glow -->
-        <div class="modal-glow"></div>
-
         <!-- Header Icon & Badge -->
         <div class="modal-icon-wrapper">
-          <span class="modal-icon">🛡️</span>
-          <div class="modal-pulse"></div>
+          <span class="modal-icon"><ShieldCheck :size="20" :stroke-width="1.5" /></span>
         </div>
 
         <div class="honesty-tag">
-          <span class="honesty-sparkle">✨</span>
-          <span>Honesty Check from Future You</span>
+          <Compass :size="13" :stroke-width="1.5" class="honesty-sparkle" />
+          <span>Honesty check from Future You</span>
         </div>
 
         <!-- Title -->
@@ -56,7 +53,10 @@ function handleConfirm() {
         <div class="mission-reminder-card">
           <div class="reminder-label">Today's Mission</div>
           <div class="reminder-title">{{ mission.title }}</div>
-          <div class="reminder-time" v-if="mission.estimated_minutes">⏱️ {{ mission.estimated_minutes }} mins invested</div>
+          <div class="reminder-time tabular-nums" v-if="mission.estimated_minutes">
+            <Clock :size="13" :stroke-width="1.5" style="display:inline;vertical-align:-2px;margin-right:4px;" />
+            {{ mission.estimated_minutes }} min invested
+          </div>
         </div>
 
         <!-- Psychological Prompt / Integrity Callout -->
@@ -65,7 +65,7 @@ function handleConfirm() {
             <strong>Don’t cheat on the person you’re becoming.</strong> Real growth happens in the genuine effort, not just checking off a box.
           </p>
           <p class="quote-subtext">
-            If you did the honest work today, take pride in this win. If you still have a few minutes left, finish strong before marking it done!
+            If you did the honest work today, mark it complete. If you still have a few minutes left, finish first before checking it off.
           </p>
         </div>
 
@@ -95,7 +95,7 @@ function handleConfirm() {
             @click="handleConfirm"
           >
             <span v-if="loading" class="spinner"></span>
-            <span v-else>🔥 I Did The Real Work — Mark Done</span>
+            <span v-else class="inline-flex items-center gap-2"><Check :size="16" :stroke-width="1.5" /> I did the real work — mark done</span>
           </button>
 
           <button
@@ -174,7 +174,7 @@ function handleConfirm() {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   z-index: 2;
 }
 
@@ -246,7 +246,7 @@ function handleConfirm() {
 .reminder-label {
   font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.45);
   margin-bottom: 2px;
@@ -261,7 +261,7 @@ function handleConfirm() {
 
 .reminder-time {
   font-size: 0.78rem;
-  color: #a78bfa;
+  color: #e4aa56;
   margin-top: 4px;
 }
 
@@ -325,7 +325,7 @@ function handleConfirm() {
   resize: vertical;
   min-height: 56px;
   outline: none;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .reflection-input:focus {
@@ -349,12 +349,12 @@ function handleConfirm() {
   padding: 13px 20px;
   border-radius: 14px;
   border: none;
-  background: linear-gradient(135deg, #ea580c 0%, #d946ef 50%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #d946ef 50%, #d99b43 100%);
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color, background-color, border-color, opacity, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 6px 20px rgba(234, 88, 12, 0.3);
   display: flex;
   align-items: center;
@@ -381,7 +381,7 @@ function handleConfirm() {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-not-yet:hover:not(:disabled) {

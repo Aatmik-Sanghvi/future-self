@@ -366,13 +366,13 @@ function resetForm() {
   align-items: center;
   gap: 8px;
   padding: 6px 16px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: rgba(217, 155, 67, 0.15);
+  border: 1px solid rgba(217, 155, 67, 0.35);
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
   color: #c4b5fd;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.8px;
   margin-bottom: 18px;
 }
@@ -381,13 +381,13 @@ function resetForm() {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 8px #a78bfa;
+  background: #e4aa56;
+  box-shadow: 0 0 8px #e4aa56;
 }
 
 .contact-hero-title {
   font-size: 2.75rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
   margin: 0 0 16px;
   line-height: 1.15;
@@ -423,14 +423,14 @@ function resetForm() {
   gap: 16px;
   padding: 22px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(239, 233, 222, 0.18);
   border-radius: 20px;
-  transition: all 0.25s ease;
+  transition: color, background-color, border-color, opacity, transform 0.25s ease;
 }
 
 .info-card:hover {
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(167, 139, 250, 0.35);
+  border-color: rgba(239, 233, 222, 0.35);
   transform: translateY(-2px);
 }
 
@@ -439,7 +439,7 @@ function resetForm() {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(217, 155, 67, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -466,7 +466,7 @@ function resetForm() {
 
 .info-card-link {
   font-size: 0.85rem;
-  color: #a78bfa;
+  color: #e4aa56;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.15s ease;
@@ -487,8 +487,8 @@ function resetForm() {
   display: flex;
   gap: 14px;
   padding: 18px 22px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(79, 70, 229, 0.08));
-  border: 1px dashed rgba(167, 139, 250, 0.3);
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.1), rgba(217, 155, 67, 0.08));
+  border: 1px dashed rgba(239, 233, 222, 0.3);
   border-radius: 18px;
 }
 
@@ -523,10 +523,10 @@ function resetForm() {
 /* ── Right Form Card ─────────────────────────────── */
 .contact-card {
   background: linear-gradient(145deg, rgba(26, 20, 50, 0.85), rgba(15, 12, 32, 0.92));
-  border: 1px solid rgba(167, 139, 250, 0.22);
+  border: 1px solid rgba(239, 233, 222, 0.22);
   border-radius: 24px;
   padding: 36px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(217, 155, 67, 0.18);
 }
 
 .form-title {
@@ -604,20 +604,20 @@ function resetForm() {
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .category-chip:hover {
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(217, 155, 67, 0.12);
+  border-color: rgba(217, 155, 67, 0.3);
   color: #fff;
 }
 
 .category-chip.active {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(79, 70, 229, 0.3));
-  border-color: #8b5cf6;
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.35), rgba(217, 155, 67, 0.3));
+  border-color: #d99b43;
   color: #fff;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 12px rgba(217, 155, 67, 0.3);
 }
 
 .form-row-2 {
@@ -630,7 +630,7 @@ function resetForm() {
 .form-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(15, 12, 26, 0.7);
+  background: rgba(18, 17, 15, 0.7);
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 12px;
   padding: 12px 16px;
@@ -638,14 +638,14 @@ function resetForm() {
   font-size: 0.9rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .form-input:focus,
 .form-textarea:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
-  background: rgba(15, 12, 26, 0.9);
+  border-color: #d99b43;
+  box-shadow: 0 0 0 3px rgba(217, 155, 67, 0.22);
+  background: rgba(18, 17, 15, 0.9);
 }
 
 .form-input.has-error,
@@ -670,21 +670,21 @@ function resetForm() {
   justify-content: center;
   gap: 10px;
   padding: 14px 28px;
-  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  background: linear-gradient(135deg, #d99b43, #6366f1);
   border: none;
   border-radius: 14px;
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
-  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(217, 155, 67, 0.35);
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   margin-top: 6px;
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #8b5cf6, #4f46e5);
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+  background: linear-gradient(135deg, #d99b43, #c4862e);
+  box-shadow: 0 8px 24px rgba(217, 155, 67, 0.45);
   transform: translateY(-2px);
 }
 
@@ -742,18 +742,18 @@ function resetForm() {
 
 .btn-primary {
   padding: 12px 24px;
-  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  background: linear-gradient(135deg, #d99b43, #6366f1);
   border: none;
   border-radius: 12px;
   color: #fff;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #8b5cf6, #4f46e5);
+  background: linear-gradient(135deg, #d99b43, #c4862e);
   transform: translateY(-1px);
 }
 
@@ -768,7 +768,7 @@ function resetForm() {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-secondary:hover {

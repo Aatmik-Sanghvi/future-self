@@ -1,177 +1,91 @@
-<script setup></script>
+<script setup>
+import {
+  MessageSquare,
+  Target,
+  ShieldAlert,
+  Flame,
+  Award,
+  Mic
+} from 'lucide-vue-next'
+</script>
 
 <template>
   <section class="features" id="features">
     <div class="container">
       <div class="features-header">
-        <span class="section-label">What You Get</span>
+        <span class="section-label">What you get</span>
         <h2 class="section-title">
-          Everything your future self needs<br />to guide you forward
+          Built to keep your long-term self in the room
         </h2>
         <p class="section-sub">
-          Built for people serious about becoming who they're meant to be.
+          Structured goals, fear mapping, and daily accountability in one place.
         </p>
       </div>
+
       <div class="features-grid">
-        <div
-          class="feature-card"
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(167, 139, 250, 0.1),
-              rgba(255, 255, 255, 0.02)
-            );
-            border: 1px solid rgba(167, 139, 250, 0.18);
-          "
-        >
-          <div
-            class="feature-icon"
-            style="
-              background: rgba(167, 139, 250, 0.15);
-              border: 1px solid rgba(167, 139, 250, 0.25);
-            "
-          >
-            ✨
+        <div class="feature-card">
+          <div class="feature-icon">
+            <MessageSquare :size="18" :stroke-width="1.5" />
           </div>
-          <div class="feature-title">Talk to Your Future Self</div>
+          <div class="feature-title">Talk to your future self</div>
           <div class="feature-desc">
-            An AI version of you — trained on your goals, fears,
-            and personality. Real conversations that feel personal.
+            A conversational partner grounded in your goals, fears, and
+            personality so every reply stays personal.
           </div>
         </div>
 
-        <div
-          class="feature-card"
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(52, 211, 153, 0.08),
-              rgba(255, 255, 255, 0.02)
-            );
-            border: 1px solid rgba(52, 211, 153, 0.15);
-          "
-        >
-          <div
-            class="feature-icon"
-            style="
-              background: rgba(52, 211, 153, 0.12);
-              border: 1px solid rgba(52, 211, 153, 0.2);
-            "
-          >
-            🎯
+        <div class="feature-card">
+          <div class="feature-icon">
+            <Target :size="18" :stroke-width="1.5" />
           </div>
-          <div class="feature-title">Goal Architecture</div>
+          <div class="feature-title">Goal architecture</div>
           <div class="feature-desc">
-            Break down your biggest ambitions into clear, structured milestones
-            with priority scoring and timeframes.
+            Break long-term ambitions into structured milestones with priority
+            scoring and clear timeframes.
           </div>
         </div>
 
-        <div
-          class="feature-card"
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(244, 114, 182, 0.08),
-              rgba(255, 255, 255, 0.02)
-            );
-            border: 1px solid rgba(244, 114, 182, 0.15);
-          "
-        >
-          <div
-            class="feature-icon"
-            style="
-              background: rgba(244, 114, 182, 0.12);
-              border: 1px solid rgba(244, 114, 182, 0.2);
-            "
-          >
-            🧠
+        <div class="feature-card">
+          <div class="feature-icon">
+            <ShieldAlert :size="18" :stroke-width="1.5" />
           </div>
-          <div class="feature-title">Fear Mapping</div>
+          <div class="feature-title">Fear mapping</div>
           <div class="feature-desc">
-            Identify and categorize what's holding you back. Your Future Self
-            has already overcome every one of them.
+            Name and categorize what holds you back so your future self can walk
+            you through concrete responses.
           </div>
         </div>
 
-        <div
-          class="feature-card"
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(251, 146, 60, 0.08),
-              rgba(255, 255, 255, 0.02)
-            );
-            border: 1px solid rgba(251, 146, 60, 0.15);
-          "
-        >
-          <div
-            class="feature-icon"
-            style="
-              background: rgba(251, 146, 60, 0.12);
-              border: 1px solid rgba(251, 146, 60, 0.2);
-            "
-          >
-            🔥
+        <div class="feature-card">
+          <div class="feature-icon">
+            <Flame :size="18" :stroke-width="1.5" />
           </div>
-          <div class="feature-title">Identity Building</div>
+          <div class="feature-title">Identity building</div>
           <div class="feature-desc">
-            Define the traits you want to embody. Confidence, discipline, focus
-            — your AI reinforces them daily.
+            Define the traits you want to practice — discipline, focus, calm —
+            and reinforce them through daily missions.
           </div>
         </div>
 
-        <div
-          class="feature-card"
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(96, 165, 250, 0.08),
-              rgba(255, 255, 255, 0.02)
-            );
-            border: 1px solid rgba(96, 165, 250, 0.15);
-          "
-        >
-          <div
-            class="feature-icon"
-            style="
-              background: rgba(96, 165, 250, 0.12);
-              border: 1px solid rgba(96, 165, 250, 0.2);
-            "
-          >
-            🏆
+        <div class="feature-card">
+          <div class="feature-icon">
+            <Award :size="18" :stroke-width="1.5" />
           </div>
-          <div class="feature-title">Role Model Wisdom</div>
+          <div class="feature-title">Role model perspective</div>
           <div class="feature-desc">
-            Your Future Self channels the mindset of the people you admire most
-            — Kobe, Goggins, Aurelius.
+            Shape your future self's mental models around thinkers and
+            practitioners you respect.
           </div>
         </div>
 
-        <div
-          class="feature-card"
-          style="
-            background: linear-gradient(
-              135deg,
-              rgba(251, 191, 36, 0.08),
-              rgba(255, 255, 255, 0.02)
-            );
-            border: 1px solid rgba(251, 191, 36, 0.15);
-          "
-        >
-          <div
-            class="feature-icon"
-            style="
-              background: rgba(251, 191, 36, 0.12);
-              border: 1px solid rgba(251, 191, 36, 0.2);
-            "
-          >
-            🎙️
+        <div class="feature-card">
+          <div class="feature-icon">
+            <Mic :size="18" :stroke-width="1.5" />
           </div>
-          <div class="feature-title">Voice &amp; Tone</div>
+          <div class="feature-title">Voice &amp; tone</div>
           <div class="feature-desc">
-            Choose how your Future Self speaks to you — supportive, strict,
-            motivational, or friendly.
+            Choose how your future self speaks to you — supportive, strict,
+            direct, or reflective.
           </div>
         </div>
       </div>

@@ -23,11 +23,11 @@ const isSubmitted = ref(false)
 const errorMessage = ref('')
 
 const categories = [
-  { id: 'General Inquiry', label: '💬 General Query' },
-  { id: 'Feature Request', label: '💡 Feature Idea' },
-  { id: 'Bug Report', label: '🐞 Bug Report' },
-  { id: 'Account & Billing', label: '💳 Account & Billing' },
-  { id: 'Other', label: '✨ Other' }
+  { id: 'General Inquiry', label: 'General Query' },
+  { id: 'Feature Request', label: 'Feature Idea' },
+  { id: 'Bug Report', label: 'Bug Report' },
+  { id: 'Account & Billing', label: 'Account & Billing' },
+  { id: 'Other', label: 'Other' }
 ]
 
 const form = reactive({
@@ -378,23 +378,23 @@ onBeforeUnmount(() => {
   max-width: 620px;
   max-height: 90vh;
   background: linear-gradient(145deg, rgba(26, 20, 50, 0.98), rgba(15, 12, 32, 0.98));
-  border: 1px solid rgba(167, 139, 250, 0.22);
+  border: 1px solid rgba(239, 233, 222, 0.22);
   border-radius: 24px;
   padding: 32px 32px 28px;
-  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.65), 0 0 48px rgba(124, 58, 237, 0.22);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.65), 0 0 48px rgba(217, 155, 67, 0.22);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   color: #fff;
   scrollbar-width: thin;
-  scrollbar-color: rgba(167, 139, 250, 0.3) transparent;
+  scrollbar-color: rgba(239, 233, 222, 0.3) transparent;
 }
 
 .contact-modal-container::-webkit-scrollbar {
   width: 6px;
 }
 .contact-modal-container::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.3);
+  background: rgba(239, 233, 222, 0.3);
   border-radius: 999px;
 }
 
@@ -413,7 +413,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   z-index: 2;
 }
 
@@ -439,13 +439,13 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: rgba(139, 92, 246, 0.16);
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: rgba(217, 155, 67, 0.16);
+  border: 1px solid rgba(217, 155, 67, 0.3);
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   color: #c4b5fd;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.5px;
   margin-bottom: 12px;
 }
@@ -454,8 +454,8 @@ onBeforeUnmount(() => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 8px #a78bfa;
+  background: #e4aa56;
+  box-shadow: 0 0 8px #e4aa56;
 }
 
 .contact-modal-title {
@@ -542,21 +542,21 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
   user-select: none;
 }
 
 .category-chip:hover {
-  background: rgba(139, 92, 246, 0.12);
-  border-color: rgba(139, 92, 246, 0.35);
+  background: rgba(217, 155, 67, 0.12);
+  border-color: rgba(217, 155, 67, 0.35);
   color: #e2e8f0;
 }
 
 .category-chip.active {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(79, 70, 229, 0.3));
-  border-color: #8b5cf6;
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.35), rgba(217, 155, 67, 0.3));
+  border-color: #d99b43;
   color: #fff;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 12px rgba(217, 155, 67, 0.3);
 }
 
 /* ── Inputs & Textarea ───────────────────────────── */
@@ -570,7 +570,7 @@ onBeforeUnmount(() => {
 .contact-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(15, 12, 26, 0.65);
+  background: rgba(18, 17, 15, 0.65);
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 12px;
   padding: 10px 14px;
@@ -578,14 +578,14 @@ onBeforeUnmount(() => {
   font-size: 0.88rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .contact-input:focus,
 .contact-textarea:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
-  background: rgba(15, 12, 26, 0.9);
+  border-color: #d99b43;
+  box-shadow: 0 0 0 3px rgba(217, 155, 67, 0.2);
+  background: rgba(18, 17, 15, 0.9);
 }
 
 .contact-input.has-error,
@@ -626,7 +626,7 @@ onBeforeUnmount(() => {
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-contact-cancel:hover {
@@ -640,20 +640,20 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 8px;
   padding: 10px 24px;
-  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  background: linear-gradient(135deg, #d99b43, #6366f1);
   border: none;
   border-radius: 12px;
   color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(217, 155, 67, 0.35);
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-contact-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #8b5cf6, #4f46e5);
-  box-shadow: 0 6px 22px rgba(124, 58, 237, 0.45);
+  background: linear-gradient(135deg, #d99b43, #c4862e);
+  box-shadow: 0 6px 22px rgba(217, 155, 67, 0.45);
   transform: translateY(-1px);
 }
 
@@ -672,7 +672,7 @@ onBeforeUnmount(() => {
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .btn-contact-secondary:hover {

@@ -7,6 +7,7 @@ import FeedbackModal from '@/components/FeedbackModal.vue'
 import ContactModal from '@/components/ContactModal.vue'
 import { marked } from 'marked'
 import { useRouter } from 'vue-router'
+import { Compass, MessageSquare, Trash2, Mail, Target, Lock, Pencil, Menu } from 'lucide-vue-next'
 
 // Configure marked for clean rendering
 marked.setOptions({
@@ -87,7 +88,7 @@ function onFeedbackSubmitted(savedData) {
   if (savedData) {
     existingFeedback.value = savedData
   }
-  auth.toastMessage('Feedback saved successfully. Thank you! ❤️', 'success')
+  auth.toastMessage('Feedback saved. Thank you.', 'success')
 }
 
 function onFeedbackSkipped() {
@@ -294,7 +295,7 @@ async function sendMessage() {
       messages.value.push({
         id: Date.now() + 2,
         role: 'assistant',
-        content: '🔒 You have reached your daily message limit. Please come back tomorrow to continue our conversation.',
+        content: 'You have reached your daily message limit. Please come back tomorrow to continue our conversation.',
         time: formatTime(new Date().toISOString())
       })
     } else {
@@ -444,8 +445,8 @@ onMounted(async () => {
       <div class="sidebar-header">
         <div class="sidebar-header-top">
           <router-link to="/" class="sidebar-logo">
-            <div class="sidebar-logo-icon">✨</div>
-            <span class="sidebar-logo-name">Future Self</span>
+            <div class="sidebar-logo-icon"><Compass :size="16" :stroke-width="1.5" /></div>
+            <span class="sidebar-logo-name">FutureSelf</span>
           </router-link>
           <button class="btn-sidebar-close" @click="sidebarOpen = false" title="Close sidebar" id="btn-sidebar-close" aria-label="Close sidebar">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -471,7 +472,7 @@ onMounted(async () => {
             :class="{ active: activeConversationId === convo.id }"
             @click="selectConversation(convo)"
           >
-            <div class="conversation-icon">💬</div>
+            <div class="conversation-icon"><MessageSquare :size="15" :stroke-width="1.5" /></div>
             <div class="conversation-info">
               <div class="conversation-title">{{ convo.title || 'New Conversation' }}</div>
               <div class="conversation-time">{{ formatRelativeTime(convo.updated_at) }}</div>
@@ -489,8 +490,8 @@ onMounted(async () => {
           </div>
         </div>
         <div v-else-if="!loadingConversations" class="sidebar-empty">
-          <div class="sidebar-empty-icon">💭</div>
-          <div class="sidebar-empty-text">No conversations yet.<br />Start chatting with your future self!</div>
+          <div class="sidebar-empty-icon"><MessageSquare :size="20" :stroke-width="1.5" /></div>
+          <div class="sidebar-empty-text">No conversations yet.<br />Start chatting with your future self.</div>
         </div>
       </div>
     </aside>
@@ -500,7 +501,7 @@ onMounted(async () => {
       <Transition name="modal-fade">
         <div v-if="showDeleteModal" class="delete-modal-overlay" @click.self="cancelDelete">
           <div class="delete-modal">
-            <div class="delete-modal-icon">🗑️</div>
+            <div class="delete-modal-icon"><Trash2 :size="20" :stroke-width="1.5" /></div>
             <h3 class="delete-modal-title">Delete Conversation</h3>
             <p class="delete-modal-text">
               Are you sure you want to delete
@@ -526,27 +527,29 @@ onMounted(async () => {
       <!-- Chat Header -->
       <div class="chat-main-header">
         <div class="chat-main-header-left">
-          <button class="btn-sidebar-toggle" @click="toggleSidebar" id="btn-sidebar-toggle">
-            ☰
+          <button class="btn-sidebar-toggle" @click="toggleSidebar" id="btn-sidebar-toggle" aria-label="Toggle sidebar">
+            <Menu :size="18" :stroke-width="1.5" />
           </button>
-          <div class="chat-main-avatar">✨</div>
+          <div class="chat-main-avatar"><Compass :size="16" :stroke-width="1.5" /></div>
           <div>
             <div class="chat-main-name">Future Self</div>
             <div class="chat-main-status">
               <div class="chat-main-status-dot"></div>
-              <!-- <span class="chat-main-status-text">5 years ahead of you</span> -->
             </div>
           </div>
         </div>
         <div class="profile-nav-actions" v-if="auth.isOnboarded">
           <button class="profile-nav-btn" @click="showFeedbackModal = true" id="btn-chat-feedback" title="Give Feedback">
-            💬 Feedback
+            <MessageSquare :size="14" :stroke-width="1.5" />
+            <span>Feedback</span>
           </button>
           <button class="profile-nav-btn" @click="showContactModal = true" id="btn-chat-queries" title="Support & Queries">
-            📩 Queries
+            <Mail :size="14" :stroke-width="1.5" />
+            <span>Queries</span>
           </button>
           <router-link to="/missions" class="profile-nav-btn" id="btn-missions-header" style="text-decoration: none;">
-            🎯 Missions
+            <Target :size="14" :stroke-width="1.5" />
+            <span>Missions</span>
           </router-link>
           <button class="profile-nav-btn" @click="goBack()" id="btn-back">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -562,7 +565,7 @@ onMounted(async () => {
         <!-- Skeleton loading when fetching conversation messages -->
         <div v-if="loadingMessages" class="messages-loading-state">
           <div class="skeleton-row assistant">
-            <div class="skeleton-avatar">✨</div>
+            <div class="skeleton-avatar"><Compass :size="14" :stroke-width="1.5" /></div>
             <div class="skeleton-content">
               <div class="skeleton-line short"></div>
               <div class="skeleton-line medium"></div>
@@ -575,7 +578,7 @@ onMounted(async () => {
             </div>
           </div>
           <div class="skeleton-row assistant">
-            <div class="skeleton-avatar">✨</div>
+            <div class="skeleton-avatar"><Compass :size="14" :stroke-width="1.5" /></div>
             <div class="skeleton-content">
               <div class="skeleton-line long"></div>
               <div class="skeleton-line short"></div>
@@ -590,7 +593,7 @@ onMounted(async () => {
             class="message-row"
             :class="msg.role"
           >
-            <div v-if="msg.role === 'assistant'" class="msg-avatar ai">✨</div>
+            <div v-if="msg.role === 'assistant'" class="msg-avatar ai"><Compass :size="14" :stroke-width="1.5" /></div>
             <div v-else class="msg-avatar user-av">
               <img v-if="auth.user.profile_image != null" :src="auth.user.profile_image" alt="profile-image" class="profile-image" />
               <span v-else>{{ userInitials }}</span>
@@ -606,7 +609,7 @@ onMounted(async () => {
 
           <!-- Typing indicator -->
           <div v-if="isTyping" class="typing-indicator">
-            <div class="msg-avatar ai">✨</div>
+            <div class="msg-avatar ai"><Compass :size="14" :stroke-width="1.5" /></div>
             <div class="typing-bubble">
               <div class="typing-dot"></div>
               <div class="typing-dot"></div>
@@ -617,10 +620,10 @@ onMounted(async () => {
       </div>
 
       <div v-else class="chat-welcome">
-        <div class="welcome-icon">✨</div>
+        <div class="welcome-icon"><Compass :size="20" :stroke-width="1.5" /></div>
         <h1 class="welcome-title">Talk to Your Future Self</h1>
         <p class="welcome-sub">
-          Ask anything — about your goals, fears, or the road ahead. Your future self is here to guide you.
+          Ask anything — about your goals, fears, or the road ahead.
         </p>
         <div class="quick-prompts" v-if="canMessage !== false">
           <button
@@ -634,14 +637,16 @@ onMounted(async () => {
         </div>
         <!-- Daily limit banner inside welcome -->
         <div v-if="canMessage === false" class="message-limit-banner">
-          <div class="limit-banner-icon">🔒</div>
+          <div class="limit-banner-icon"><Lock :size="18" :stroke-width="1.5" /></div>
           <div class="limit-banner-content">
             <div class="limit-banner-title">Daily limit reached</div>
             <div class="limit-banner-text">
               You've used all <strong>{{ dailyMessageLimit }}</strong> messages for today. Come back tomorrow to continue your conversation.
             </div>
             <button class="btn-give-feedback" @click="showFeedbackModal = true" id="btn-give-feedback-welcome">
-              <span>{{ hasFeedbackSubmitted ? '✏️' : '💬' }}</span> {{ hasFeedbackSubmitted ? 'Edit Your Feedback' : 'Give Feedback (Optional)' }}
+              <Pencil v-if="hasFeedbackSubmitted" :size="14" :stroke-width="1.5" />
+              <MessageSquare v-else :size="14" :stroke-width="1.5" />
+              <span>{{ hasFeedbackSubmitted ? 'Edit Your Feedback' : 'Give Feedback (Optional)' }}</span>
             </button>
           </div>
         </div>
@@ -650,14 +655,16 @@ onMounted(async () => {
       <!-- Limit banner below messages area -->
       <div v-if="(hasMessages || activeConversationId) && canMessage === false" class="chat-input-bar">
         <div class="message-limit-banner">
-          <div class="limit-banner-icon">🔒</div>
+          <div class="limit-banner-icon"><Lock :size="18" :stroke-width="1.5" /></div>
           <div class="limit-banner-content">
             <div class="limit-banner-title">Daily limit reached</div>
             <div class="limit-banner-text">
               You've used all <strong>{{ dailyMessageLimit }}</strong> messages for today. Come back tomorrow to continue your conversation.
             </div>
             <button class="btn-give-feedback" @click="showFeedbackModal = true" id="btn-give-feedback-messages">
-              <span>{{ hasFeedbackSubmitted ? '✏️' : '💬' }}</span> {{ hasFeedbackSubmitted ? 'Edit Your Feedback' : 'Give Feedback (Optional)' }}
+              <Pencil v-if="hasFeedbackSubmitted" :size="14" :stroke-width="1.5" />
+              <MessageSquare v-else :size="14" :stroke-width="1.5" />
+              <span>{{ hasFeedbackSubmitted ? 'Edit Your Feedback' : 'Give Feedback (Optional)' }}</span>
             </button>
           </div>
         </div>

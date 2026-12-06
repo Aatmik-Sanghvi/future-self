@@ -107,15 +107,15 @@ onUnmounted(() => {
 
 .scroll-to-top-btn:hover {
   transform: translateY(-3px) scale(1.06);
-  background: rgba(124, 58, 237, 0.28);
+  background: rgba(217, 155, 67, 0.28);
   color: #ffffff;
-  border-color: rgba(167, 139, 250, 0.55);
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3), 0 0 20px rgba(167, 139, 250, 0.25);
+  border-color: rgba(239, 233, 222, 0.55);
+  box-shadow: 0 8px 24px rgba(217, 155, 67, 0.3), 0 0 20px rgba(239, 233, 222, 0.25);
 }
 
 .scroll-to-top-btn:active {
   transform: translateY(0) scale(0.96);
-  background: rgba(124, 58, 237, 0.38);
+  background: rgba(217, 155, 67, 0.38);
 }
 
 .scroll-top-icon {

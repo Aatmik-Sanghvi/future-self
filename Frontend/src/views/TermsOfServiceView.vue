@@ -145,7 +145,7 @@ const goBack = () => {
 .legal-page {
   min-height: 100vh;
   padding: 40px 20px;
-  background: linear-gradient(160deg, #0f0c1a 0%, #1a1030 35%, #0d1f3c 100%);
+  background: linear-gradient(160deg, #161513 0%, #1c1a18 35%, #161513 100%);
   color: #ffffff;
   display: flex;
   justify-content: center;
@@ -168,7 +168,7 @@ const goBack = () => {
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 24px;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .back-btn:hover {
@@ -179,7 +179,7 @@ const goBack = () => {
 
 .legal-card {
   background: rgba(26, 16, 48, 0.7);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(239, 233, 222, 0.2);
   backdrop-filter: blur(16px);
   border-radius: 24px;
   padding: 40px;
@@ -197,21 +197,21 @@ const goBack = () => {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(79, 70, 229, 0.2) 100%);
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.2) 0%, rgba(217, 155, 67, 0.2) 100%);
+  border: 1px solid rgba(239, 233, 222, 0.3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #a78bfa;
+  color: #e4aa56;
   margin-bottom: 16px;
 }
 
 .legal-badge {
   display: inline-block;
   padding: 4px 12px;
-  background: rgba(124, 58, 237, 0.15);
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  color: #a78bfa;
+  background: rgba(217, 155, 67, 0.15);
+  border: 1px solid rgba(239, 233, 222, 0.3);
+  color: #e4aa56;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
@@ -220,9 +220,9 @@ const goBack = () => {
 
 .page-title {
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 8px;
-  background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #e4aa56 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -271,7 +271,7 @@ const goBack = () => {
 }
 
 .doc-link {
-  color: #a78bfa;
+  color: #e4aa56;
   text-decoration: underline;
 }
 
@@ -287,7 +287,7 @@ const goBack = () => {
 }
 
 .footer-link {
-  color: #a78bfa;
+  color: #e4aa56;
   font-weight: 600;
   transition: color 0.2s ease;
 }

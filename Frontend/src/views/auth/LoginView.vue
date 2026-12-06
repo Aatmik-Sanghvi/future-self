@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import AuthService from '@/services/authService'
+import { Compass } from 'lucide-vue-next'
 
 const route = useRoute()
 const router = useRouter()
@@ -68,18 +69,18 @@ const handleLogin = async () => {
       <!-- Brand -->
       <div class="auth-brand">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon"><Compass :size="16" :stroke-width="1.5" /></div>
           <div class="auth-brand__text">
-            <div class="auth-brand__name">Future Self</div>
-            <div class="auth-brand__tagline">Your future self is waiting</div>
+            <div class="auth-brand__name">FutureSelf</div>
+            <div class="auth-brand__tagline">Sign in to your journal</div>
           </div>
         </router-link>
       </div>
 
       <!-- Heading -->
       <div class="auth-heading">
-        <h1 class="auth-heading__title">Welcome back</h1>
-        <p class="auth-heading__subtitle">Continue your journey forward</p>
+        <h1 class="auth-heading__title">Sign in</h1>
+        <p class="auth-heading__subtitle">Continue your conversation</p>
       </div>
 
       <!-- Form -->

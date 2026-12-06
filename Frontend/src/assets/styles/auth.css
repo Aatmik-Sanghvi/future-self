@@ -1,46 +1,46 @@
 /* ============================================
-   FutureYou Auth Pages — Global Styles
-   Dark cosmic theme with purple/violet accents
+   FutureSelf Auth Pages — Global Styles
+   Warm dark journal palette
    ============================================ */
 
 /* ---------- CSS Custom Properties ---------- */
 :root {
   /* Core palette */
-  --bg-primary: #0a0a1a;
-  --bg-secondary: #0f0f2a;
-  --bg-card: rgba(16, 14, 40, 0.85);
-  --bg-input: rgba(25, 22, 60, 0.7);
-  --bg-input-focus: rgba(35, 30, 80, 0.85);
+  --bg-primary: #161513;
+  --bg-secondary: #12110f;
+  --bg-card: #1c1a18;
+  --bg-input: #262421;
+  --bg-input-focus: #2c2925;
 
   /* Text */
-  --text-primary: #f0eef6;
-  --text-secondary: rgba(200, 195, 230, 0.65);
-  --text-muted: rgba(160, 155, 200, 0.5);
-  --text-label: rgba(180, 175, 220, 0.7);
+  --text-primary: #efe9de;
+  --text-secondary: #aaa398;
+  --text-muted: #8a847a;
+  --text-label: #aaa398;
 
   /* Accent */
-  --accent-start: #7c3aed;
-  --accent-mid: #8b5cf6;
-  --accent-end: #a78bfa;
-  --accent-glow: rgba(139, 92, 246, 0.35);
-  --accent-glow-strong: rgba(139, 92, 246, 0.55);
+  --accent-start: #d99b43;
+  --accent-mid: #d99b43;
+  --accent-end: #e4aa56;
+  --accent-glow: rgba(217, 155, 67, 0.25);
+  --accent-glow-strong: rgba(217, 155, 67, 0.35);
 
   /* Borders */
-  --border-subtle: rgba(139, 92, 246, 0.12);
-  --border-input: rgba(139, 92, 246, 0.18);
-  --border-input-focus: rgba(139, 92, 246, 0.45);
+  --border-subtle: rgba(239, 233, 222, 0.08);
+  --border-input: rgba(239, 233, 222, 0.14);
+  --border-input-focus: rgba(217, 155, 67, 0.45);
 
   /* Misc */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Shadows */
-  --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.12), 0 0 80px rgba(139, 92, 246, 0.06);
-  --shadow-btn: 0 4px 24px rgba(139, 92, 246, 0.35), 0 1px 4px rgba(0,0,0,0.2);
+  --shadow-glow: none;
+  --shadow-btn: none;
 }
 
 /* ---------- Base resets ---------- */
@@ -57,7 +57,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-primary);
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -85,9 +85,9 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 600px 400px at 20% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 20% 20%, rgba(217, 155, 67, 0.12) 0%, transparent 70%),
     radial-gradient(ellipse 500px 350px at 80% 80%, rgba(99, 60, 200, 0.10) 0%, transparent 70%),
-    radial-gradient(ellipse 300px 300px at 50% 50%, rgba(124, 58, 237, 0.06) 0%, transparent 60%);
+    radial-gradient(ellipse 300px 300px at 50% 50%, rgba(217, 155, 67, 0.06) 0%, transparent 60%);
   animation: bgPulse 8s ease-in-out infinite alternate;
   pointer-events: none;
   z-index: 0;
@@ -108,11 +108,11 @@ body {
     radial-gradient(1px 1px at 25% 40%, rgba(200,190,255,0.3) 50%, transparent 50%),
     radial-gradient(1.5px 1.5px at 45% 10%, rgba(255,255,255,0.35) 50%, transparent 50%),
     radial-gradient(1px 1px at 60% 65%, rgba(200,190,255,0.25) 50%, transparent 50%),
-    radial-gradient(2px 2px at 75% 25%, rgba(139,92,246,0.4) 50%, transparent 50%),
+    radial-gradient(2px 2px at 75% 25%, rgba(217, 155, 67,0.4) 50%, transparent 50%),
     radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.3) 50%, transparent 50%),
     radial-gradient(1.5px 1.5px at 35% 80%, rgba(200,190,255,0.3) 50%, transparent 50%),
     radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.25) 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 15% 70%, rgba(139,92,246,0.3) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 15% 70%, rgba(217, 155, 67,0.3) 50%, transparent 50%),
     radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.2) 50%, transparent 50%);
   animation: starDrift 20s linear infinite;
   pointer-events: none;
@@ -202,13 +202,13 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.55), rgba(79, 70, 229, 0.35));
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.55), rgba(217, 155, 67, 0.35));
+  border: 1px solid rgba(239, 233, 222, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 0 20px rgba(217, 155, 67, 0.35);
   animation: iconFloat 4s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -230,7 +230,7 @@ body {
 
 .auth-brand__name {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: #ffffff;
 }
@@ -254,7 +254,7 @@ body {
 
 .auth-heading__title {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
   color: var(--text-primary);
@@ -278,7 +278,7 @@ body {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-label);
   margin-bottom: 8px;
 }
@@ -369,7 +369,7 @@ body {
 
 .auth-field__country-item:hover,
 .auth-field__country-item:focus-visible {
-  background: rgba(139, 92, 246, 0.18);
+  background: rgba(217, 155, 67, 0.18);
 }
 
 .auth-field__country-flag {
@@ -418,7 +418,7 @@ body {
   font-size: 0.95rem;
   font-family: inherit;
   outline: none;
-  transition: all var(--transition-fast);
+  transition: color, background-color, border-color, opacity, transform var(--transition-fast);
 }
 
 .auth-field__input::placeholder {
@@ -426,14 +426,14 @@ body {
 }
 
 .auth-field__input:hover {
-  border-color: rgba(139, 92, 246, 0.28);
+  border-color: rgba(217, 155, 67, 0.28);
   background: var(--bg-input-focus);
 }
 
 .auth-field__input:focus {
   border-color: var(--border-input-focus);
   background: var(--bg-input-focus);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(217, 155, 67, 0.1);
 }
 
 .auth-field__input:focus ~ .auth-field__icon,
@@ -492,7 +492,7 @@ body {
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition-smooth);
+  transition: color, background-color, border-color, opacity, transform var(--transition-smooth);
   box-shadow: var(--shadow-btn);
   position: relative;
   overflow: hidden;
@@ -510,7 +510,7 @@ body {
 
 .auth-submit:hover {
   background-position: 100% 100%;
-  box-shadow: 0 6px 32px rgba(139, 92, 246, 0.45), 0 2px 8px rgba(0,0,0,0.25);
+  box-shadow: 0 6px 32px rgba(217, 155, 67, 0.45), 0 2px 8px rgba(0,0,0,0.25);
   transform: translateY(-1px);
 }
 
@@ -595,11 +595,11 @@ body {
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color, background-color, border-color, opacity, transform var(--transition-fast);
 }
 
 .auth-social-btn:hover {
-  border-color: rgba(139, 92, 246, 0.3);
+  border-color: rgba(217, 155, 67, 0.3);
   background: var(--bg-input-focus);
   transform: translateY(-1px);
 }
@@ -653,7 +653,7 @@ body {
   border-radius: 6px;
   background: var(--bg-input);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color, background-color, border-color, opacity, transform var(--transition-fast);
   position: relative;
   margin-top: 2px;
 }
@@ -676,7 +676,7 @@ body {
 }
 
 .auth-terms__checkbox:hover {
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: rgba(217, 155, 67, 0.4);
 }
 
 .auth-terms__text {
@@ -704,7 +704,7 @@ body {
   height: 4px;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   overflow: hidden;
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(217, 155, 67, 0.1);
 }
 
 .auth-progress__bar {
@@ -765,7 +765,7 @@ body {
   flex: 1;
   height: 3px;
   border-radius: 2px;
-  background: rgba(139, 92, 246, 0.12);
+  background: rgba(217, 155, 67, 0.12);
   transition: background var(--transition-fast);
 }
 
@@ -782,7 +782,7 @@ body {
 }
 
 .password-strength__segment--active.strength-strong {
-  background: #8b5cf6;
+  background: #d99b43;
 }
 
 /* ---------- Responsive ---------- */
@@ -899,18 +899,18 @@ body {
   font-weight: 700;
   text-align: center;
   outline: none;
-  transition: all var(--transition-fast);
+  transition: color, background-color, border-color, opacity, transform var(--transition-fast);
 }
 
 .otp-input:hover {
-  border-color: rgba(139, 92, 246, 0.28);
+  border-color: rgba(217, 155, 67, 0.28);
   background: var(--bg-input-focus);
 }
 
 .otp-input:focus {
   border-color: var(--border-input-focus);
   background: var(--bg-input-focus);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(217, 155, 67, 0.1);
   transform: translateY(-2px);
 }
 
@@ -960,8 +960,8 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  background: rgba(139, 92, 246, 0.1);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: rgba(217, 155, 67, 0.1);
+  border: 1px solid rgba(217, 155, 67, 0.2);
   border-radius: 12px;
   color: var(--accent-end);
   font-size: 0.8rem;
@@ -976,8 +976,8 @@ body {
   gap: 10px;
   padding: 11px 14px;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.06) 100%);
-  border: 1px solid rgba(139, 92, 246, 0.22);
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.1) 0%, rgba(99, 102, 241, 0.06) 100%);
+  border: 1px solid rgba(217, 155, 67, 0.22);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   font-size: 0.82rem;
@@ -1016,7 +1016,7 @@ body {
   cursor: pointer;
   padding: 3px;
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: color, background-color, border-color, opacity, transform var(--transition-fast);
   margin-top: -1px;
   margin-right: -4px;
 }
@@ -1034,7 +1034,7 @@ body {
 /* Note transition */
 .otp-note-fade-enter-active,
 .otp-note-fade-leave-active {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color, background-color, border-color, opacity, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   max-height: 100px;
   overflow: hidden;
 }
@@ -1057,7 +1057,7 @@ body {
 
 .step-enter-active,
 .step-leave-active {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color, background-color, border-color, opacity, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .step-enter-from {
@@ -1081,8 +1081,8 @@ body {
   gap: 12px;
   padding: 11px 14px;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.16) 0%, rgba(99, 102, 241, 0.1) 100%);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: linear-gradient(135deg, rgba(217, 155, 67, 0.16) 0%, rgba(99, 102, 241, 0.1) 100%);
+  border: 1px solid rgba(217, 155, 67, 0.35);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   font-size: 0.82rem;
@@ -1106,21 +1106,21 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(139, 92, 246, 0.28);
-  border: 1px solid rgba(139, 92, 246, 0.5);
+  background: rgba(217, 155, 67, 0.28);
+  border: 1px solid rgba(217, 155, 67, 0.5);
   color: #ddd6fe;
   font-size: 0.78rem;
   font-weight: 600;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color, background-color, border-color, opacity, transform var(--transition-fast);
 }
 
 .otp-resume-banner__btn:hover {
-  background: rgba(139, 92, 246, 0.5);
+  background: rgba(217, 155, 67, 0.5);
   color: #ffffff;
-  border-color: rgba(139, 92, 246, 0.8);
+  border-color: rgba(217, 155, 67, 0.8);
   transform: translateY(-1px);
 }
 

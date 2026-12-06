@@ -285,7 +285,7 @@ const closeModal = () => {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(15, 12, 26, 0.75);
+  background: rgba(18, 17, 15, 0.75);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -295,8 +295,8 @@ const closeModal = () => {
 
 .legal-modal-card {
   background: linear-gradient(160deg, rgba(26, 16, 48, 0.95) 0%, rgba(13, 31, 60, 0.95) 100%);
-  border: 1px solid rgba(167, 139, 250, 0.25);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(239, 233, 222, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(217, 155, 67, 0.15);
   border-radius: 20px;
   width: 100%;
   max-width: 720px;
@@ -313,7 +313,7 @@ const closeModal = () => {
   justify-content: space-between;
   padding: 16px 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(15, 12, 26, 0.4);
+  background: rgba(18, 17, 15, 0.4);
 }
 
 .legal-modal-tabs {
@@ -335,7 +335,7 @@ const closeModal = () => {
   font-weight: 500;
   color: rgba(255, 255, 255, 0.6);
   background: transparent;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .legal-tab-btn:hover {
@@ -344,10 +344,10 @@ const closeModal = () => {
 }
 
 .legal-tab-btn.active {
-  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  background: linear-gradient(135deg, #d99b43 0%, #c4862e 100%);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+  box-shadow: 0 4px 12px rgba(217, 155, 67, 0.3);
 }
 
 .legal-modal-close {
@@ -360,7 +360,7 @@ const closeModal = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .legal-modal-close:hover {
@@ -380,16 +380,16 @@ const closeModal = () => {
 }
 
 .legal-modal-body::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.25);
+  background: rgba(239, 233, 222, 0.25);
   border-radius: 3px;
 }
 
 .legal-badge {
   display: inline-block;
   padding: 4px 12px;
-  background: rgba(124, 58, 237, 0.15);
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  color: #a78bfa;
+  background: rgba(217, 155, 67, 0.15);
+  border: 1px solid rgba(239, 233, 222, 0.3);
+  color: #e4aa56;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
@@ -400,7 +400,7 @@ const closeModal = () => {
   font-size: 24px;
   font-weight: 700;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #e4aa56 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -450,7 +450,7 @@ const closeModal = () => {
 }
 
 .legal-link {
-  color: #a78bfa;
+  color: #e4aa56;
   text-decoration: underline;
 }
 
@@ -460,12 +460,12 @@ const closeModal = () => {
   justify-content: space-between;
   padding: 16px 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(15, 12, 26, 0.4);
+  background: rgba(18, 17, 15, 0.4);
 }
 
 .legal-fullpage-link {
   font-size: 13px;
-  color: #a78bfa;
+  color: #e4aa56;
   transition: color 0.2s ease;
 }
 
@@ -476,16 +476,16 @@ const closeModal = () => {
 
 .legal-close-btn {
   padding: 8px 20px;
-  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  background: linear-gradient(135deg, #d99b43 0%, #c4862e 100%);
   color: #ffffff;
   border-radius: 8px;
   font-weight: 600;
   font-size: 14px;
-  transition: all 0.2s ease;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease;
 }
 
 .legal-close-btn:hover {
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+  box-shadow: 0 4px 12px rgba(217, 155, 67, 0.4);
   transform: translateY(-1px);
 }
 
