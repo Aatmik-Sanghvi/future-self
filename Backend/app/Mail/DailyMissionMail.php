@@ -27,7 +27,7 @@ class DailyMissionMail extends Mailable implements ShouldQueue
     {
         $this->user = $user;
         $this->mission = $mission;
-        $frontendUrl = rtrim(env('FRONTEND_URL', 'https://futureself.in'), '/');
+        $frontendUrl = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'https://futureself.in')), '/');
         $this->missionUrl = "{$frontendUrl}/missions";
     }
 
@@ -67,14 +67,29 @@ class DailyMissionMail extends Mailable implements ShouldQueue
 
     /**
      * Get the headers for the message.
+     *
+     * Strict inbox delivery measures:
+     * - List-Unsubscribe + List-Unsubscribe-Post: required by Gmail/Yahoo
+     *   for bulk senders (Feb 2024 policy). Without these, emails may be
+     *   rejected outright or sent to spam.
+     * - Feedback-ID: helps Gmail categorise mail streams separately so one
+     *   bad campaign doesn't tank the reputation of all your emails.
+     * - X-Entity-Ref-ID: unique per email; prevents Gmail from collapsing
+     *   different daily mission emails into one thread (grouped threads
+     *   with low engagement get spam-flagged).
+     * - No X-Priority, X-Mailer, or Precedence headers: these add no
+     *   deliverability benefit and can trigger heuristic spam filters.
      */
     public function headers(): Headers
     {
-        $unsubscribeUrl = rtrim(env('FRONTEND_URL', 'https://futureself.in'), '/') . '/missions?settings=1';
+        $unsubscribeUrl = rtrim(config('app.frontend_url', env('FRONTEND_URL', 'https://futureself.in')), '/') . '/missions?settings=1';
 
         return new Headers(
             text: [
                 'List-Unsubscribe' => "<{$unsubscribeUrl}>",
+                'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
+                'Feedback-ID' => 'daily_mission:futureself',
+                'X-Entity-Ref-ID' => bin2hex(random_bytes(16)),
             ],
         );
     }

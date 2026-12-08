@@ -409,7 +409,7 @@ if (! function_exists('get_badge_html')) {
 }
 
 if (! function_exists('register_user_email')) {
-    function register_user_email($email,$subjectTomail='Signup Process')
+    function register_user_email($email, $name, $subjectTomail='Signup Process')
     {
         // Check if environment is local
         if (app()->environment('local')) {
@@ -433,7 +433,7 @@ if (! function_exists('register_user_email')) {
                 'otp_expires_at' => now()->addMinutes(5),
             ]);
 
-            $name = !is_null($user->name) ? $user->name : 'User';
+            $name = !is_null($name) ? $name : 'User';
 
             // Construct dynamic subject to prevent static spam filter matching
             if (in_array(strtolower($subjectTomail), ['signup process', 'email verification'])) {
@@ -444,8 +444,8 @@ if (! function_exists('register_user_email')) {
                 $emailSubject = "{$otp} — {$subjectTomail} (FutureSelf)";
             }
 
-            // Send OTP email
-            Mail::to($user->email)->send(new User_Password_Send_OTP_Mail($name, $otp, $emailSubject));
+            // Queue OTP email (non-blocking — processed by queue worker)
+            Mail::to($user->email)->queue(new User_Password_Send_OTP_Mail($name, $otp, $emailSubject));
 
             return true;
         }

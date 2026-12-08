@@ -44,6 +44,20 @@ const showCompleteModal = ref(false)
 const missionToComplete = ref(null)
 const showConfetti = ref(false)
 
+// Archive / Soft-Skip state
+const selectedMissionIds = ref([])
+const showDeleteModal = ref(false)
+const deleteMode = ref('single') // 'single' | 'bulk'
+const missionToDelete = ref(null)
+const deletingMissions = ref(false)
+const selectedSkipReason = ref('')
+const skipReasonOptions = [
+  'Too busy that day',
+  'Low energy / overwhelmed',
+  'Mission felt too big',
+  'Forgot to check in',
+]
+
 // Fetch Today's Mission
 async function fetchTodayMission() {
   loadingToday.value = true
@@ -156,7 +170,125 @@ function triggerConfettiAnimation() {
 
 function setFilter(filter) {
   selectedFilter.value = filter
+  selectedMissionIds.value = []
   fetchHistory(1)
+}
+
+function getLocalDateOffsetStr(daysOffset = 0) {
+  const date = new Date()
+  date.setDate(date.getDate() + daysOffset)
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+function isPreviousMission(mission) {
+  if (!mission || !mission.mission_date) return false
+  if (mission.status !== 'pending') return false
+  if (todayMission.value && todayMission.value.id === mission.id) return false
+  const datePart = String(mission.mission_date).slice(0, 10)
+  // Only allow archiving missions older than 48 hours (before yesterday)
+  return datePart < getLocalDateOffsetStr(-1)
+}
+
+const deletableHistoryMissions = computed(() =>
+  historyMissions.value.filter(item => isPreviousMission(item))
+)
+
+const pendingDeletableMissions = computed(() =>
+  deletableHistoryMissions.value.filter(item => item.status !== 'completed')
+)
+
+const allDeletableSelected = computed(() => {
+  if (deletableHistoryMissions.value.length === 0) return false
+  return deletableHistoryMissions.value.every(item => selectedMissionIds.value.includes(item.id))
+})
+
+function toggleMissionSelection(id) {
+  const idx = selectedMissionIds.value.indexOf(id)
+  if (idx === -1) {
+    selectedMissionIds.value.push(id)
+  } else {
+    selectedMissionIds.value.splice(idx, 1)
+  }
+}
+
+function toggleSelectAllDeletable() {
+  if (allDeletableSelected.value) {
+    selectedMissionIds.value = []
+  } else {
+    selectedMissionIds.value = deletableHistoryMissions.value.map(item => item.id)
+  }
+}
+
+function selectPendingDeletable() {
+  selectedMissionIds.value = pendingDeletableMissions.value.map(item => item.id)
+}
+
+function clearSelection() {
+  selectedMissionIds.value = []
+}
+
+function openSingleDeleteModal(mission) {
+  deleteMode.value = 'single'
+  missionToDelete.value = mission
+  selectedSkipReason.value = ''
+  showDeleteModal.value = true
+}
+
+function openBulkDeleteModal() {
+  if (selectedMissionIds.value.length === 0) return
+  deleteMode.value = 'bulk'
+  missionToDelete.value = null
+  selectedSkipReason.value = ''
+  showDeleteModal.value = true
+}
+
+function closeDeleteModal() {
+  if (deletingMissions.value) return
+  showDeleteModal.value = false
+  missionToDelete.value = null
+  selectedSkipReason.value = ''
+}
+
+async function confirmDeleteMissions() {
+  if (!selectedSkipReason.value) {
+    auth.toastMessage('Please pick a quick reason so your Future Self can adapt.', 'info')
+    return
+  }
+  deletingMissions.value = true
+  const deletedCount = deleteMode.value === 'single' ? 1 : selectedMissionIds.value.length
+  try {
+    let res
+    if (deleteMode.value === 'single' && missionToDelete.value) {
+      res = await missionService.deleteMission(missionToDelete.value.id, selectedSkipReason.value)
+      selectedMissionIds.value = selectedMissionIds.value.filter(id => id !== missionToDelete.value.id)
+    } else if (deleteMode.value === 'bulk' && selectedMissionIds.value.length > 0) {
+      res = await missionService.bulkDeleteMissions(selectedMissionIds.value, selectedSkipReason.value)
+      selectedMissionIds.value = []
+    }
+
+    if (res?.data?.data?.stats) {
+      stats.value = res.data.data.stats
+    }
+
+    showDeleteModal.value = false
+    missionToDelete.value = null
+    selectedSkipReason.value = ''
+    auth.toastMessage(res?.data?.message || 'Archived! Stay focused on today\'s step.', 'success')
+
+    const remainingOnPage = historyMissions.value.length - deletedCount
+    const targetPage = remainingOnPage <= 0 && historyPagination.value.current_page > 1
+      ? historyPagination.value.current_page - 1
+      : historyPagination.value.current_page
+    await fetchHistory(targetPage)
+  } catch (err) {
+    const msg = err.response?.data?.message || 'Failed to delete mission(s).'
+    auth.toastMessage(msg, 'error')
+  } finally {
+    deletingMissions.value = false
+  }
 }
 
 function goToPage(page) {
@@ -347,6 +479,69 @@ onMounted(() => {
       v-if="showMoodModal"
       @close="onMoodSubmitted"
     />
+
+    <!-- Delete / Bulk Delete Confirmation Modal -->
+    <Transition name="modal-fade">
+      <div v-if="showDeleteModal" class="reminder-modal-overlay" @click.self="closeDeleteModal">
+        <div class="delete-confirm-modal-card">
+          <div class="delete-modal-icon-badge" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+            </svg>
+          </div>
+
+          <h3 class="delete-modal-title">
+            {{ deleteMode === 'bulk' ? `Archive ${selectedMissionIds.length} Older Missions?` : 'Archive This Older Mission?' }}
+          </h3>
+
+          <p v-if="deleteMode === 'single' && missionToDelete" class="delete-modal-target">
+            "{{ missionToDelete.title }}"
+          </p>
+
+          <p class="delete-modal-desc">
+            <template v-if="deleteMode === 'bulk'">
+              Archiving {{ selectedMissionIds.length }} older pending {{ selectedMissionIds.length === 1 ? 'mission' : 'missions' }} clears your view while keeping your completion rate honest for rewards.
+            </template>
+            <template v-else>
+              Archiving this older pending mission clears your view while keeping your completion rate honest for rewards.
+            </template>
+          </p>
+
+          <div class="skip-reason-section">
+            <div class="skip-reason-label">What got in the way? (1-tap reflection)</div>
+            <div class="skip-reason-pills">
+              <button
+                v-for="reason in skipReasonOptions"
+                :key="reason"
+                type="button"
+                class="skip-reason-pill"
+                :class="{ active: selectedSkipReason === reason }"
+                @click="selectedSkipReason = reason"
+              >
+                {{ reason }}
+              </button>
+            </div>
+          </div>
+
+          <div class="delete-consistency-note">
+            <span>🌱</span>
+            <span>
+              <strong>Stay consistent:</strong> Real progress earns real rewards—show up for today's mission and build honest momentum.
+            </span>
+          </div>
+
+          <div class="delete-modal-actions">
+            <button class="btn-cancel" @click="closeDeleteModal" :disabled="deletingMissions" type="button">
+              Keep {{ deleteMode === 'bulk' ? 'Missions' : 'Mission' }}
+            </button>
+            <button class="btn-confirm-delete" @click="confirmDeleteMissions" :disabled="deletingMissions || !selectedSkipReason" type="button">
+              <span v-if="deletingMissions" class="spinner-small"></span>
+              <span>{{ deletingMissions ? 'Archiving...' : (deleteMode === 'bulk' ? `Archive (${selectedMissionIds.length})` : 'Archive Mission') }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </Transition>
 
     <!-- Reminder Settings Modal -->
     <Transition name="modal-fade">
@@ -557,7 +752,7 @@ onMounted(() => {
               :class="{ active: selectedFilter === 'all' }"
               @click="setFilter('all')"
             >
-              All ({{ stats.total_missions }})
+              All ({{ stats.visible_missions ?? stats.total_missions }})
             </button>
             <button
               class="filter-pill"
@@ -573,6 +768,57 @@ onMounted(() => {
             >
               Pending ({{ stats.pending_missions }})
             </button>
+            <button
+              v-if="stats.skipped_missions > 0"
+              class="filter-pill"
+              :class="{ active: selectedFilter === 'skipped' }"
+              @click="setFilter('skipped')"
+            >
+              Archived ({{ stats.skipped_missions }})
+            </button>
+          </div>
+        </div>
+
+        <!-- Consistency Encouragement Banner -->
+        <div class="consistency-encouragement-bar">
+          <span class="consistency-icon">🌱</span>
+          <p class="consistency-text">
+            <strong>Consistency earns real momentum:</strong> Pending missions older than 48 hours can be archived with a quick reflection to keep your list clean—while keeping your completion stats honest.
+          </p>
+        </div>
+
+        <!-- Bulk Action Bar for Previous Missions -->
+        <div class="bulk-actions-bar" v-if="!loadingHistory && deletableHistoryMissions.length > 0">
+          <div class="bulk-actions-left">
+            <label class="bulk-select-all-label">
+              <input
+                type="checkbox"
+                class="mission-checkbox"
+                :checked="allDeletableSelected"
+                @change="toggleSelectAllDeletable"
+              />
+              <span>Select all previous ({{ deletableHistoryMissions.length }})</span>
+            </label>
+            <button
+              v-if="pendingDeletableMissions.length > 0"
+              type="button"
+              class="btn-select-pending"
+              @click="selectPendingDeletable"
+            >
+              Select pending ({{ pendingDeletableMissions.length }})
+            </button>
+          </div>
+
+          <div class="bulk-actions-right" v-if="selectedMissionIds.length > 0">
+            <button type="button" class="btn-clear-selection" @click="clearSelection">
+              Clear ({{ selectedMissionIds.length }})
+            </button>
+            <button type="button" class="btn-bulk-delete" @click="openBulkDeleteModal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              <span>Delete Selected ({{ selectedMissionIds.length }})</span>
+            </button>
           </div>
         </div>
 
@@ -582,16 +828,29 @@ onMounted(() => {
             v-for="item in historyMissions"
             :key="item.id"
             class="history-card"
-            :class="{ 'history-card-completed': item.status === 'completed' }"
+            :class="{
+              'history-card-completed': item.status === 'completed',
+              'history-card-selected': selectedMissionIds.includes(item.id)
+            }"
           >
+            <div class="history-card-select" v-if="isPreviousMission(item)">
+              <input
+                type="checkbox"
+                class="mission-checkbox"
+                :checked="selectedMissionIds.includes(item.id)"
+                @change="toggleMissionSelection(item.id)"
+                :aria-label="`Select mission ${item.title}`"
+              />
+            </div>
+
             <div class="history-card-left">
               <div class="history-date-row">
                 <span class="history-date">{{ formatDate(item.mission_date) }}</span>
                 <span
                   class="history-status-badge"
-                  :class="item.status === 'completed' ? 'badge-done' : 'badge-pending'"
+                  :class="item.status === 'completed' ? 'badge-done' : (item.status === 'skipped' ? 'badge-skipped' : 'badge-pending')"
                 >
-                  {{ item.status === 'completed' ? '✓ Completed' : '○ Pending' }}
+                  {{ item.status === 'completed' ? '✓ Completed' : (item.status === 'skipped' ? '↷ Archived' : '○ Pending') }}
                 </span>
                 <span class="history-category" v-if="item.category">{{ item.category }}</span>
               </div>
@@ -618,13 +877,27 @@ onMounted(() => {
                 <span class="meta-diff" v-if="item.difficulty">{{ item.difficulty.toUpperCase() }}</span>
               </div>
 
-              <button
-                v-if="item.status !== 'completed'"
-                class="btn-history-complete"
-                @click="openCompleteModal(item)"
-              >
-                Mark Complete
-              </button>
+              <div class="history-card-actions">
+                <button
+                  v-if="item.status === 'pending'"
+                  class="btn-history-complete"
+                  @click="openCompleteModal(item)"
+                >
+                  Mark Complete
+                </button>
+                <button
+                  v-if="isPreviousMission(item)"
+                  type="button"
+                  class="btn-history-delete"
+                  @click="openSingleDeleteModal(item)"
+                  title="Clear previous mission"
+                  aria-label="Clear previous mission"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1371,6 +1644,12 @@ input:checked + .slider:before {
   border: 1px solid rgba(234, 179, 8, 0.3);
 }
 
+.badge-skipped {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
 .history-category {
   font-size: 0.72rem;
   padding: 2px 8px;
@@ -1788,5 +2067,284 @@ input:checked + .slider:before {
   .missions-hero-title {
     font-size: 1.2rem;
   }
+}
+
+/* ── Consistency & Bulk Delete Controls ──────────────── */
+.consistency-encouragement-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+}
+
+.consistency-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.consistency-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.consistency-text strong {
+  color: #6ee7b7;
+}
+
+.bulk-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bulk-actions-left,
+.bulk-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bulk-select-all-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.mission-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #a855f7;
+  cursor: pointer;
+}
+
+.btn-select-pending,
+.btn-clear-selection {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-select-pending:hover,
+.btn-clear-selection:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.btn-bulk-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-bulk-delete:hover {
+  background: rgba(239, 68, 68, 0.28);
+  color: #ffffff;
+}
+
+.history-card-select {
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.history-card-selected {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.06);
+}
+
+.history-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-history-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-history-delete:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ffffff;
+}
+
+/* ── Delete Confirmation Modal ───────────────────────── */
+.delete-confirm-modal-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 24px 24px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #171728 0%, #10101d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.delete-modal-icon-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+.delete-modal-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.delete-modal-target {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d8b4fe;
+}
+
+.delete-modal-desc {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.delete-consistency-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.delete-consistency-note strong {
+  color: #6ee7b7;
+}
+
+.delete-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-confirm-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-confirm-delete:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-confirm-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.skip-reason-section {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.skip-reason-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 8px;
+}
+
+.skip-reason-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skip-reason-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.skip-reason-pill:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #ffffff;
+}
+
+.skip-reason-pill.active {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: #a855f7;
+  color: #f3e8ff;
 }
 </style>

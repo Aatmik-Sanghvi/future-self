@@ -8,6 +8,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
@@ -16,14 +17,32 @@ class GenerateOnboardingSummary implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     /**
-     * The number of seconds the job can run before timing out.
+     * Allow unlimited release attempts so the queue rate limiter can
+     * keep releasing this job without it being marked as failed.
      */
-    public int $timeout = 120;
+    public int $tries = 0;
 
     /**
-     * The number of times the job may be attempted.
+     * The maximum number of unhandled exceptions to allow before failing.
+     * This ensures actual AI crashes still fail the job after 3 real errors,
+     * while rate-limiter releases (which don't throw exceptions) are unlimited.
      */
-    public int $tries = 3;
+    public int $maxExceptions = 3;
+
+    /**
+     * The number of seconds to wait before retrying the job.
+     */
+    public int $backoff = 3;
+
+    /**
+     * Define middleware to space out jobs and prevent hitting 15 RPM.
+     *
+     * @return array<int, object>
+     */
+    public function middleware(): array
+    {
+        return [new RateLimited('gemini-jobs')];
+    }
 
     /**
      * Create a new job instance.
@@ -37,6 +56,8 @@ class GenerateOnboardingSummary implements ShouldQueue
      */
     public function handle(): void
     {
+        Log::info("🚀 [GenerateOnboardingSummary] Starting job for User #{$this->userId} (Attempt {$this->attempts()})");
+
         // Authenticate as the user so the agent can access their data
         auth()->loginUsingId($this->userId);
 
@@ -46,6 +67,6 @@ class GenerateOnboardingSummary implements ShouldQueue
             'future_self_summary' => $response['feedback'],
         ]);
 
-        Log::info("Onboarding summary generated for user {$this->userId}");
+        Log::info("✅ [GenerateOnboardingSummary] Successfully generated and saved summary for User #{$this->userId}");
     }
 }

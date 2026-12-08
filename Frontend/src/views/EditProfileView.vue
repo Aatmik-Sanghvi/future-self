@@ -6,6 +6,7 @@ import { useThemeStore } from '@/stores/theme'
 import CountryFlag from 'vue-country-flag-next'
 import countryTelephoneData from 'country-telephone-data'
 import authService from '@/services/authService'
+import paymentService from '@/services/paymentService'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -13,6 +14,7 @@ const themeStore = useThemeStore()
 const selectedCountryIso2 = ref('in')
 const countryMenuOpen = ref(false)
 const countryMenuRef = ref(null)
+const planPrice = ref('₹186')
 
 const handleOutsideClick = (event) => {
   if (countryMenuOpen.value && countryMenuRef.value && !countryMenuRef.value.contains(event.target)) {
@@ -22,6 +24,11 @@ const handleOutsideClick = (event) => {
 
 onMounted(async () => {
   document.addEventListener('click', handleOutsideClick)
+  paymentService.getPlan().then((res) => {
+    if (res.data?.data?.amount_formatted) {
+      planPrice.value = res.data.data.amount_formatted
+    }
+  }).catch(() => {})
   if (!auth.user) {
     await auth.fetchUser().catch(() => {})
   }
@@ -239,6 +246,29 @@ async function confirmDeleteAccount() {
 function goBack() {
   router.back()
 }
+
+const showCancelModal = ref(false)
+const isCancelling = ref(false)
+
+function openCancelModal() {
+  showCancelModal.value = true
+}
+
+function closeCancelModal() {
+  showCancelModal.value = false
+}
+
+async function confirmCancelSubscription() {
+  isCancelling.value = true
+  try {
+    await auth.cancelSubscription()
+    showCancelModal.value = false
+  } catch (err) {
+    // Handled in auth store toast
+  } finally {
+    isCancelling.value = false
+  }
+}
 </script>
 
 <template>
@@ -248,7 +278,7 @@ function goBack() {
       <div class="profile-nav-left">
         <router-link to="/" class="profile-nav-logo">
           <div class="profile-nav-logo-icon">✨</div>
-          <span class="profile-nav-logo-name">FutureYou</span>
+          <span class="profile-nav-logo-name">Future Self</span>
         </router-link>
         <div class="profile-nav-divider"></div>
         <span class="profile-nav-title">Edit Profile</span>
@@ -728,6 +758,70 @@ function goBack() {
           </div>
         </div>
 
+        <!-- ── SUBSCRIPTION & PRO PLAN SECTION ─ -->
+        <div class="profile-section">
+          <div class="profile-section-header">
+            <div class="profile-section-icon violet">💎</div>
+            <div>
+              <div class="profile-section-title">Subscription & Pro Features</div>
+              <div class="profile-section-desc">Manage your access to Daily Missions and Goal Tracking</div>
+            </div>
+          </div>
+
+          <div class="profile-sub-box">
+            <div class="profile-sub-info">
+              <div class="profile-sub-status-line">
+                <span class="profile-sub-status-title">Current Status:</span>
+                <span v-if="auth.isPro && auth.isTrial" class="sub-badge trial">⚡ 7-Day Free Trial (Active)</span>
+                <span v-else-if="auth.isPro" class="sub-badge active">✨ Pro Active</span>
+                <span v-else-if="auth.hasUsedTrial" class="sub-badge restricted">Free Plan (Trial Used / Restricted)</span>
+                <span v-else class="sub-badge free">Free Plan (7-Day Trial Available)</span>
+              </div>
+
+              <p class="profile-sub-text" v-if="auth.isPro && auth.isTrial">
+                You have full access to Daily Missions and Goal Tracking during your 7-day free trial.
+                <span v-if="auth.trialEndsAt" class="profile-sub-date">
+                  Ends {{ new Date(auth.trialEndsAt).toLocaleDateString() }}.
+                </span>
+              </p>
+              <p class="profile-sub-text" v-else-if="auth.isPro">
+                You have full access to Daily Missions and Goal Tracking.
+                <span v-if="auth.proExpiresAt" class="profile-sub-date">
+                  Expires/Renews {{ new Date(auth.proExpiresAt).toLocaleDateString() }}.
+                </span>
+              </p>
+              <p class="profile-sub-text" v-else-if="auth.hasUsedTrial">
+                Daily Missions and Goal Tracking are restricted. Your one-time 7-day trial has been used. Purchase the Pro plan to unlock these features.
+              </p>
+              <p class="profile-sub-text" v-else>
+                Daily Missions and Goal Tracking are restricted to Pro users. You can activate a 7-day free trial!
+              </p>
+            </div>
+
+            <div class="profile-sub-action">
+              <button
+                v-if="auth.isPro"
+                class="profile-btn profile-btn-cancel-plan"
+                :disabled="isCancelling"
+                @click="openCancelModal"
+                id="btn-cancel-plan"
+              >
+                <span v-if="isCancelling" class="profile-btn-spinner"></span>
+                <span v-else>{{ auth.isTrial ? 'Cancel 7-Day Trial' : 'Cancel Subscription' }}</span>
+              </button>
+              <router-link
+                v-else
+                to="/#pricing"
+                class="profile-btn profile-btn-primary"
+                id="btn-go-pricing"
+                style="text-decoration: none;"
+              >
+                {{ !auth.hasUsedTrial ? 'Start 7-Day Free Trial' : `Unlock Pro — ${planPrice}/month` }}
+              </router-link>
+            </div>
+          </div>
+        </div>
+
         <!-- ── DANGER ZONE ───────────────────── -->
         <div class="profile-danger-section">
           <div class="profile-danger-header">
@@ -828,9 +922,168 @@ function goBack() {
         </div>
       </Transition>
     </Teleport>
+
+    <!-- ── CANCEL SUBSCRIPTION CONFIRMATION MODAL ── -->
+    <Teleport to="body">
+      <Transition name="modal">
+        <div v-if="showCancelModal" class="delete-modal-overlay" @click.self="closeCancelModal" id="cancel-modal-overlay">
+          <div class="cancel-modal">
+            <!-- Warning glow -->
+            <div class="cancel-modal-glow"></div>
+
+            <!-- Icon -->
+            <div class="cancel-modal-icon-wrapper">
+              <div class="cancel-modal-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div class="cancel-modal-icon-ring"></div>
+            </div>
+
+            <!-- Content -->
+            <h3 class="cancel-modal-title">
+              {{ auth.isTrial ? 'Cancel Free Trial?' : 'Cancel Subscription?' }}
+            </h3>
+            <p class="cancel-modal-desc">
+              Are you sure you want to cancel your {{ auth.isTrial ? '7-day trial' : 'Pro subscription' }}?
+            </p>
+
+            <div class="cancel-modal-consequences">
+              <div class="cancel-modal-consequence-item">
+                <span class="cancel-modal-consequence-icon">🔒</span>
+                <span>Access to <strong>Daily Missions</strong> will be locked</span>
+              </div>
+              <div class="cancel-modal-consequence-item">
+                <span class="cancel-modal-consequence-icon">🎯</span>
+                <span><strong>Goal Tracking</strong> progress will be restricted</span>
+              </div>
+              <div class="cancel-modal-consequence-item">
+                <span class="cancel-modal-consequence-icon">💳</span>
+                <span>No recurring charges will be made to your account</span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="cancel-modal-actions">
+              <button class="profile-btn profile-btn-ghost" @click="closeCancelModal" id="btn-keep-sub">
+                Keep {{ auth.isTrial ? 'Trial' : 'Pro' }}
+              </button>
+              <button
+                class="profile-btn cancel-modal-btn-confirm"
+                :disabled="isCancelling"
+                @click="confirmCancelSubscription"
+                id="btn-confirm-cancel-sub"
+              >
+                <span v-if="isCancelling" class="profile-btn-spinner"></span>
+                <span v-else>Yes, Cancel Plan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
 <style scoped>
-/* All styles are in profile.css */
+/* Subscription card styles */
+.profile-sub-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-sub-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.profile-sub-status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.profile-sub-status-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sub-badge.trial {
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  color: #c084fc;
+}
+
+.sub-badge.active {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}
+
+.sub-badge.restricted {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.sub-badge.free {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-sub-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.profile-sub-date {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.profile-btn-cancel-plan {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-btn-cancel-plan:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+}
+
+.profile-btn-cancel-plan:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 </style>
