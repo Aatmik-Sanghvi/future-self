@@ -412,5 +412,76 @@ const goBack = () => {
     margin-top: 28px;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .legal-page {
+  background: linear-gradient(160deg, #f8f9fe 0%, #edf2f9 35%, #e8eef8 100%);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .back-btn {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .back-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .legal-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .legal-header,
+html[data-theme="light"] .legal-footer {
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .legal-badge {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .page-title {
+  background: linear-gradient(135deg, #0f172a 0%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .page-subtitle,
+html[data-theme="light"] .legal-footer {
+  color: #64748b;
+}
+
+html[data-theme="light"] .doc-section h2 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .doc-section p {
+  color: #475569;
+}
+
+html[data-theme="light"] .alert-section {
+  background: #fffbeb;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-theme="light"] .alert-content h2 {
+  color: #b45309;
+}
+
+html[data-theme="light"] .doc-link,
+html[data-theme="light"] .footer-link {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .footer-link:hover {
+  color: #4c1d95;
+}
 </style>
 

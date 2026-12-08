@@ -323,4 +323,39 @@ const handleProAction = async () => {
     max-width: 400px;
   }
 }
+
+</style>
+
+<style>
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .pricing-amount {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .pricing-period,
+html[data-theme="light"] .pricing-tagline,
+html[data-theme="light"] .included-free span,
+html[data-theme="light"] .pricing-note {
+  color: #64748b;
+}
+
+html[data-theme="light"] .pricing-check {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .pricing-badge.trial {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+html[data-theme="light"] .pricing-check.star {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+html[data-theme="light"] .pricing-divider {
+  background: #e2e8f0;
+}
 </style>

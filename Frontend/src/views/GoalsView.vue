@@ -3654,4 +3654,535 @@ watch(() => route.query.goal_id, (newId) => {
     align-self: flex-start;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .goal-tracking-page {
+  background: linear-gradient(160deg, #f8f9fe 0%, #edf2f9 35%, #e8eef8 100%);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .loading-text,
+html[data-theme="light"] .empty-desc,
+html[data-theme="light"] .goal-description,
+html[data-theme="light"] .momentum-description,
+html[data-theme="light"] .section-subtitle,
+html[data-theme="light"] .next-step-desc,
+html[data-theme="light"] .modal-desc,
+html[data-theme="light"] .modal-subtitle {
+  color: #475569;
+}
+
+html[data-theme="light"] .empty-state-card,
+html[data-theme="light"] .goal-header-card,
+html[data-theme="light"] .section-card,
+html[data-theme="light"] .modal-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .empty-icon-circle {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+html[data-theme="light"] .empty-title,
+html[data-theme="light"] .goal-title {
+  background: linear-gradient(135deg, #0f172a 0%, #334155 65%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .achievement-banner-card {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(124, 58, 237, 0.08) 100%);
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.1);
+}
+
+html[data-theme="light"] .achievement-tag {
+  color: #b45309;
+}
+
+html[data-theme="light"] .achievement-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .achievement-desc {
+  color: #334155;
+}
+
+html[data-theme="light"] .category-badge {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .timeframe-badge {
+  background: rgba(249, 115, 22, 0.1);
+  border-color: rgba(249, 115, 22, 0.3);
+  color: #c2410c;
+}
+
+html[data-theme="light"] .star-icon {
+  color: #cbd5e1;
+}
+
+html[data-theme="light"] .btn-past-goals {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .btn-past-goals:hover {
+  background: rgba(124, 58, 237, 0.18);
+  color: #4c1d95;
+}
+
+html[data-theme="light"] .btn-mark-achieved {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #b45309;
+}
+
+html[data-theme="light"] .btn-mark-achieved:hover {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .past-goals-drawer {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .past-goals-title {
+  color: #475569;
+}
+
+html[data-theme="light"] .past-goal-chip,
+html[data-theme="light"] .btn-action-ghost {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+html[data-theme="light"] .past-goal-chip:hover,
+html[data-theme="light"] .btn-action-ghost:hover {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .chip-cat {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .measurable-progress-strip {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .measurable-info {
+  color: #334155;
+}
+
+html[data-theme="light"] .measurable-numbers {
+  color: #0284c7;
+}
+
+html[data-theme="light"] .measurable-pct {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .measurable-bar-wrap {
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] .btn-log-progress {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0369a1;
+}
+
+html[data-theme="light"] .btn-log-progress:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+/* Momentum Hero */
+html[data-theme="light"] .momentum-hero-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .gauge-bg {
+  stroke: #e2e8f0;
+}
+
+html[data-theme="light"] .gauge-score-number {
+  background: linear-gradient(135deg, #0f172a 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .gauge-score-max {
+  color: #64748b;
+}
+
+html[data-theme="light"] .gauge-label-tag {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .badge-strong {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+html[data-theme="light"] .badge-attention {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
+html[data-theme="light"] .badge-risk {
+  background: rgba(244, 63, 94, 0.12);
+  color: #be123c;
+}
+
+html[data-theme="light"] .badge-achieved {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .trend-improving {
+  color: #047857;
+}
+
+html[data-theme="light"] .trend-declining {
+  color: #be123c;
+}
+
+html[data-theme="light"] .trend-stable {
+  color: #475569;
+}
+
+html[data-theme="light"] .momentum-headline,
+html[data-theme="light"] .section-heading,
+html[data-theme="light"] .modal-title,
+html[data-theme="light"] .insight-title,
+html[data-theme="light"] .next-step-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .momentum-disclaimer {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .momentum-disclaimer.clickable:hover {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+html[data-theme="light"] .disclaimer-cta {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+html[data-theme="light"] .clickable-subscore:hover {
+  background: #f8fafc;
+}
+
+html[data-theme="light"] .subscore-header {
+  color: #334155;
+}
+
+html[data-theme="light"] .subscore-val {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .subscore-bar,
+html[data-theme="light"] .comp-track {
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] .section-badge,
+html[data-theme="light"] .link-view-all {
+  color: #6d28d9;
+}
+
+/* Weekly Strip & Metrics */
+html[data-theme="light"] .day-pill {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .day-name {
+  color: #64748b;
+}
+
+html[data-theme="light"] .day-date-number {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .day-status-icon {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+html[data-theme="light"] .day-completed {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+html[data-theme="light"] .day-mins {
+  color: #059669;
+}
+
+html[data-theme="light"] .metric-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .metric-label,
+html[data-theme="light"] .metric-total,
+html[data-theme="light"] .metric-unit {
+  color: #64748b;
+}
+
+html[data-theme="light"] .metric-value {
+  color: #0f172a;
+}
+
+/* Progress Trend */
+html[data-theme="light"] .timeframe-toggle-group {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .timeframe-btn {
+  color: #475569;
+}
+
+html[data-theme="light"] .timeframe-btn.active {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .trend-visual-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .trend-status-desc,
+html[data-theme="light"] .comp-label {
+  color: #475569;
+}
+
+/* Action Log */
+html[data-theme="light"] .no-missions-placeholder p {
+  color: #64748b;
+}
+
+html[data-theme="light"] .mission-timeline-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .mission-timeline-item:hover {
+  background: #f1f5f9;
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+html[data-theme="light"] .mission-item-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .tag-category {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .tag-date,
+html[data-theme="light"] .tag-minutes {
+  color: #64748b;
+}
+
+html[data-theme="light"] .mission-item-desc {
+  color: #475569;
+}
+
+html[data-theme="light"] .mission-reflection-quote {
+  background: rgba(124, 58, 237, 0.06);
+  color: #1e293b;
+}
+
+/* Bottom Cards */
+html[data-theme="light"] .future-self-insight-card {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.06) 0%, #ffffff 100%);
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+html[data-theme="light"] .insight-tag {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .insight-body {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .btn-chat-link {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+html[data-theme="light"] .btn-chat-link:hover {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .next-step-card {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0%, #ffffff 100%);
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+html[data-theme="light"] .next-step-badge {
+  color: #c2410c;
+}
+
+/* Modals & Momentum Info */
+html[data-theme="light"] .modal-overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .btn-close {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+html[data-theme="light"] .pillar-tabs-row {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .pillar-tab-btn {
+  color: #475569;
+}
+
+html[data-theme="light"] .pillar-tab-btn:hover {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+html[data-theme="light"] .pillar-tab-btn.active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .single-pillar-tag,
+html[data-theme="light"] .single-score-denom,
+html[data-theme="light"] .calc-metric-label,
+html[data-theme="light"] .rules-heading,
+html[data-theme="light"] .pillar-weight,
+html[data-theme="light"] .tiers-title {
+  color: #64748b;
+}
+
+html[data-theme="light"] .single-pillar-title,
+html[data-theme="light"] .single-score-num,
+html[data-theme="light"] .calc-metric-val,
+html[data-theme="light"] .factor-header,
+html[data-theme="light"] .factor-stat strong,
+html[data-theme="light"] .pillar-name,
+html[data-theme="light"] .pillar-stat-pill strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .single-pillar-subtitle,
+html[data-theme="light"] .rule-item,
+html[data-theme="light"] .factor-desc,
+html[data-theme="light"] .info-intro,
+html[data-theme="light"] .pillar-desc,
+html[data-theme="light"] .tier-chip p,
+html[data-theme="light"] .pro-tip-content p {
+  color: #475569;
+}
+
+html[data-theme="light"] .single-pillar-score-box,
+html[data-theme="light"] .calc-formula-card,
+html[data-theme="light"] .calc-metric-box,
+html[data-theme="light"] .calc-rules-list,
+html[data-theme="light"] .factor-card,
+html[data-theme="light"] .pillar-card,
+html[data-theme="light"] .tiers-guide-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .pillar-card:hover {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+html[data-theme="light"] .formula-code {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+html[data-theme="light"] .factor-stat,
+html[data-theme="light"] .pillar-stat-pill {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .pillar-score-badge,
+html[data-theme="light"] .pro-tip-content strong {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .form-label {
+  color: #334155;
+}
+
+html[data-theme="light"] .form-input,
+html[data-theme="light"] .form-textarea,
+html[data-theme="light"] .form-select {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .p-btn,
+html[data-theme="light"] .mode-btn,
+html[data-theme="light"] .btn-modal-cancel {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+html[data-theme="light"] .p-btn.active {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: #d97706;
+  color: #b45309;
+}
+
+html[data-theme="light"] .mode-btn.active {
+  background: rgba(2, 132, 199, 0.12);
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+html[data-theme="light"] .form-section-divider {
+  border-top-color: #e2e8f0;
+}
+
+html[data-theme="light"] .form-section-divider span {
+  background: #ffffff;
+  color: #64748b;
+}
 </style>

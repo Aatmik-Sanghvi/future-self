@@ -791,4 +791,100 @@ onBeforeUnmount(() => {
     font-size: 1.3rem;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .contact-modal-overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .contact-modal-container {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .contact-close-btn {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .contact-badge {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .contact-modal-title,
+html[data-theme="light"] .contact-success-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .contact-modal-subtitle,
+html[data-theme="light"] .contact-success-desc {
+  color: #475569;
+}
+
+html[data-theme="light"] .contact-label {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .char-count {
+  color: #64748b;
+}
+
+html[data-theme="light"] .category-chip {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+html[data-theme="light"] .category-chip:hover {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.35);
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .category-chip.active {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .contact-input,
+html[data-theme="light"] .contact-textarea {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .contact-input:focus,
+html[data-theme="light"] .contact-textarea:focus {
+  background: #ffffff;
+  border-color: #7c3aed;
+}
+
+html[data-theme="light"] .contact-actions {
+  border-top-color: #e2e8f0;
+}
+
+html[data-theme="light"] .btn-contact-cancel,
+html[data-theme="light"] .btn-contact-secondary {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+html[data-theme="light"] .btn-contact-cancel:hover,
+html[data-theme="light"] .btn-contact-secondary:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .contact-error-banner {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
 </style>

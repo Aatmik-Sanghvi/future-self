@@ -659,4 +659,90 @@ const closeModal = () => {
     font-size: 12.5px;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .legal-modal-overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .legal-modal-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .legal-modal-header,
+html[data-theme="light"] .legal-modal-footer {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .legal-modal-tabs {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .legal-tab-btn {
+  color: #475569;
+}
+
+html[data-theme="light"] .legal-tab-btn:hover {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+html[data-theme="light"] .legal-tab-btn.active {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .legal-modal-close {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .legal-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .legal-badge {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .legal-title {
+  background: linear-gradient(135deg, #0f172a 0%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .legal-section h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .legal-section p,
+html[data-theme="light"] .legal-list {
+  color: #475569;
+}
+
+html[data-theme="light"] .alert-section {
+  background: #fffbeb;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-theme="light"] .alert-content h3 {
+  color: #b45309;
+}
+
+html[data-theme="light"] .legal-link,
+html[data-theme="light"] .legal-fullpage-link {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .legal-fullpage-link:hover {
+  color: #4c1d95;
+}
 </style>

@@ -152,4 +152,22 @@ onUnmounted(() => {
     height: 18px;
   }
 }
+
+</style>
+
+<style>
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .scroll-to-top-btn {
+  background: #ffffff;
+  color: #475569;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .scroll-to-top-btn:hover {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: #7c3aed;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.28);
+}
 </style>

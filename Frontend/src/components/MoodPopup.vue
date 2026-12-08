@@ -259,4 +259,51 @@ const selectMood = async (moodType) => {
     margin-bottom: 18px;
   }
 }
+
+</style>
+
+<style>
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .mood-overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .mood-popup {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .mood-close-btn {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+html[data-theme="light"] .mood-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .mood-title {
+  background: linear-gradient(135deg, #0f172a 0%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html[data-theme="light"] .mood-emoji-btn {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  filter: none;
+}
+
+html[data-theme="light"] .mood-emoji-btn:hover {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+html[data-theme="light"] .mood-emoji-btn.selected {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: #7c3aed;
+}
 </style>

@@ -99,4 +99,12 @@ onMounted(async () => {
     transform: rotate(360deg);
   }
 }
+
+</style>
+
+<style>
+html[data-theme="light"] .auth-spinner {
+  border-color: rgba(15, 23, 42, 0.12);
+  border-top-color: #6366f1;
+}
 </style>

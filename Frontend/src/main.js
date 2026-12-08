@@ -21,7 +21,7 @@ themeStore.initTheme()
 
 app.use(Vue3Toastify, {
   autoClose: 1000,
-  theme: 'dark',
+  theme: 'light',
   newestOnTop: true,
   closeOnClick: true,
   pauseOnHover: true,

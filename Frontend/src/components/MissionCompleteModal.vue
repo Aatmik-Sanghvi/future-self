@@ -435,4 +435,100 @@ function handleConfirm() {
     font-size: 1.18rem;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .modal-overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .modal-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .modal-close-btn {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+html[data-theme="light"] .modal-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .honesty-tag {
+  background: rgba(249, 115, 22, 0.1);
+  border-color: rgba(249, 115, 22, 0.25);
+  color: #c2410c;
+}
+
+html[data-theme="light"] .modal-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .mission-reminder-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .reminder-label {
+  color: #64748b;
+}
+
+html[data-theme="light"] .reminder-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .reminder-time {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .integrity-quote {
+  background: #fffbeb;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-theme="light"] .quote-text {
+  color: #92400e;
+}
+
+html[data-theme="light"] .quote-subtext {
+  color: #475569;
+}
+
+html[data-theme="light"] .reflection-label {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .optional-pill {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .reflection-input {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .reflection-input:focus {
+  background: #ffffff;
+  border-color: #7c3aed;
+}
+
+html[data-theme="light"] .reflection-input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .btn-not-yet {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+html[data-theme="light"] .btn-not-yet:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
 </style>

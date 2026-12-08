@@ -450,4 +450,63 @@ onBeforeUnmount(() => {
     gap: 6px;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .maintenance-container {
+  background: linear-gradient(160deg, #f8f9fe 0%, #edf2f9 35%, #e8eef8 100%);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .glow-orb {
+  opacity: 0.14;
+}
+
+html[data-theme="light"] .maintenance-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .maintenance-badge {
+  background: #fffbeb;
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #b45309;
+}
+
+html[data-theme="light"] .maintenance-title {
+  background: linear-gradient(135deg, #0f172a 0%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html[data-theme="light"] .maintenance-subtitle {
+  color: #475569;
+}
+
+html[data-theme="light"] .status-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .status-text {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .status-auto-text {
+  color: #64748b;
+}
+
+html[data-theme="light"] .status-auto-text strong,
+html[data-theme="light"] .status-feedback {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .status-feedback {
+  border-top-color: #e2e8f0;
+}
+
+html[data-theme="light"] .maintenance-footer {
+  color: #64748b;
+}
 </style>

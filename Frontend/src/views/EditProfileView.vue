@@ -530,107 +530,6 @@ async function confirmCancelSubscription() {
           </div>
         </div>
 
-        <!-- ── APPEARANCE & THEME SECTION ────── -->
-        <div class="profile-section">
-          <div class="profile-section-header">
-            <div class="profile-section-icon amber">🎨</div>
-            <div>
-              <div class="profile-section-title">Appearance & Theme</div>
-              <div class="profile-section-desc">Choose your preferred viewing mode</div>
-            </div>
-          </div>
-
-          <div class="profile-theme-grid">
-            <!-- Dark Theme -->
-            <button
-              type="button"
-              class="profile-theme-card"
-              :class="{ active: themeStore.currentPreference === 'dark' }"
-              @click="themeStore.setTheme('dark')"
-              id="theme-card-dark"
-            >
-              <div class="profile-theme-preview theme-preview-dark">
-                <div class="theme-preview-header">
-                  <div class="theme-preview-dots">
-                    <span></span><span></span><span></span>
-                  </div>
-                </div>
-                <div class="theme-preview-body">
-                  <div class="theme-preview-sidebar"></div>
-                  <div class="theme-preview-content">
-                    <div class="theme-preview-line accent"></div>
-                    <div class="theme-preview-line"></div>
-                    <div class="theme-preview-line short"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="profile-theme-meta">
-                <div class="profile-theme-title">
-                  <span class="profile-theme-icon">🌙</span> Dark Cosmic
-                </div>
-                <span class="profile-theme-tag" v-if="themeStore.currentPreference === 'dark'">Active</span>
-              </div>
-            </button>
-
-            <!-- Light Theme -->
-            <button
-              type="button"
-              class="profile-theme-card"
-              :class="{ active: themeStore.currentPreference === 'light' }"
-              @click="themeStore.setTheme('light')"
-              id="theme-card-light"
-            >
-              <div class="profile-theme-preview theme-preview-light">
-                <div class="theme-preview-header">
-                  <div class="theme-preview-dots">
-                    <span></span><span></span><span></span>
-                  </div>
-                </div>
-                <div class="theme-preview-body">
-                  <div class="theme-preview-sidebar"></div>
-                  <div class="theme-preview-content">
-                    <div class="theme-preview-line accent"></div>
-                    <div class="theme-preview-line"></div>
-                    <div class="theme-preview-line short"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="profile-theme-meta">
-                <div class="profile-theme-title">
-                  <span class="profile-theme-icon">☀️</span> Light Ethereal
-                </div>
-                <span class="profile-theme-tag" v-if="themeStore.currentPreference === 'light'">Active</span>
-              </div>
-            </button>
-
-            <!-- System Sync -->
-            <button
-              type="button"
-              class="profile-theme-card"
-              :class="{ active: themeStore.currentPreference === 'system' }"
-              @click="themeStore.setTheme('system')"
-              id="theme-card-system"
-            >
-              <div class="profile-theme-preview theme-preview-system">
-                <div class="theme-preview-half theme-preview-dark-half">
-                  <div class="theme-preview-line accent"></div>
-                  <div class="theme-preview-line"></div>
-                </div>
-                <div class="theme-preview-half theme-preview-light-half">
-                  <div class="theme-preview-line accent"></div>
-                  <div class="theme-preview-line"></div>
-                </div>
-              </div>
-              <div class="profile-theme-meta">
-                <div class="profile-theme-title">
-                  <span class="profile-theme-icon">💻</span> System Sync
-                </div>
-                <span class="profile-theme-tag" v-if="themeStore.currentPreference === 'system'">Active</span>
-              </div>
-            </button>
-          </div>
-        </div>
-
         <!-- ── CHANGE PASSWORD SECTION ───────── -->
         <div class="profile-section">
           <div class="profile-section-header">
@@ -1085,5 +984,57 @@ async function confirmCancelSubscription() {
 .profile-btn-cancel-plan:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .profile-sub-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .profile-sub-status-title {
+  color: #334155;
+}
+
+html[data-theme="light"] .sub-badge.trial {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.3);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .sub-badge.active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #047857;
+}
+
+html[data-theme="light"] .sub-badge.restricted {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
+
+html[data-theme="light"] .sub-badge.free {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+html[data-theme="light"] .profile-sub-text {
+  color: #64748b;
+}
+
+html[data-theme="light"] .profile-sub-date {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .profile-btn-cancel-plan {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+html[data-theme="light"] .profile-btn-cancel-plan:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: #dc2626;
 }
 </style>

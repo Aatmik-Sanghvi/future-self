@@ -550,4 +550,81 @@ const moodEmoji = computed(() => {
     padding: 2px 6px;
   }
 }
+
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .mission-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .mission-card-header {
+  border-bottom-color: #f1f5f9;
+}
+
+html[data-theme="light"] .mission-badge-today {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .category-pill,
+html[data-theme="light"] .time-estimate,
+html[data-theme="light"] .mood-pill {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .mission-title {
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html[data-theme="light"] .mission-desc {
+  color: #475569;
+}
+
+html[data-theme="light"] .future-self-note-box {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%);
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+html[data-theme="light"] .note-author {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .note-quote {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .user-reflection-box {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+html[data-theme="light"] .reflection-label {
+  color: #059669;
+}
+
+html[data-theme="light"] .reflection-text {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .btn-regen-mission {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+html[data-theme="light"] .btn-regen-mission:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .completed-msg {
+  color: #059669;
+}
 </style>

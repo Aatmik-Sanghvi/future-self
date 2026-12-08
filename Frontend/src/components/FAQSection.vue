@@ -169,4 +169,53 @@ const toggleFaq = (index) => {
   color: #cbd5e1;
   margin: 0;
 }
+
+</style>
+
+<style>
+/* ── Light Theme Overrides ────────────────────────── */
+html[data-theme="light"] .faq-section .section-label {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] .faq-section .section-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .faq-section .section-sub {
+  color: #475569;
+}
+
+html[data-theme="light"] .faq-section .faq-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .faq-section .faq-card:hover {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.08);
+}
+
+html[data-theme="light"] .faq-section .faq-card.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), #ffffff);
+  border-color: rgba(124, 58, 237, 0.45);
+}
+
+html[data-theme="light"] .faq-section .faq-question h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .faq-section .faq-icon {
+  color: #7c3aed;
+}
+
+html[data-theme="light"] .faq-section .faq-answer {
+  border-top-color: #e2e8f0;
+}
+
+html[data-theme="light"] .faq-section .faq-answer p {
+  color: #475569;
+}
 </style>
