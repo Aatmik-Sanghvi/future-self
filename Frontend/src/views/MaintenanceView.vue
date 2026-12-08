@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const router = useRouter()
 const isChecking = ref(false)
@@ -129,7 +130,10 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="maintenance-footer">
-        <span>✨ FutureSelf AI Platform</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+          <BrandLogo :size="16" />
+          FutureSelf AI Platform
+        </span>
       </div>
     </div>
   </div>

@@ -1,5 +1,6 @@
 <script setup>
 import { useAuthStore } from '@/stores/auth'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const auth = useAuthStore()
 
@@ -13,7 +14,9 @@ defineProps({
 
 <template>
     <section class="cta-section">
-        <div class="cta-icon">✨</div>
+        <div class="cta-icon">
+            <BrandLogo size="78%" />
+        </div>
         <h2 class="cta-h2">
             Your future self is already<br>
             <span class="grad-text">waiting.</span>

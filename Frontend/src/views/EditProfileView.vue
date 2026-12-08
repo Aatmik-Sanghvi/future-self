@@ -6,6 +6,7 @@ import CountryFlag from 'vue-country-flag-next'
 import countryTelephoneData from 'country-telephone-data'
 import authService from '@/services/authService'
 import paymentService from '@/services/paymentService'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -275,7 +276,9 @@ async function confirmCancelSubscription() {
     <nav class="profile-nav">
       <div class="profile-nav-left">
         <router-link to="/" class="profile-nav-logo">
-          <div class="profile-nav-logo-icon">✨</div>
+          <div class="profile-nav-logo-icon">
+            <BrandLogo size="78%" />
+          </div>
           <span class="profile-nav-logo-name">Future Self</span>
         </router-link>
         <div class="profile-nav-divider"></div>

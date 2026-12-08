@@ -1,9 +1,13 @@
-<script setup></script>
+<script setup>
+import BrandLogo from '@/components/BrandLogo.vue'
+</script>
 
 <template>
     <footer>
         <div class="footer-logo">
-            <div class="footer-logo-icon">✨</div>
+            <div class="footer-logo-icon">
+                <BrandLogo size="78%" />
+            </div>
             <span class="footer-logo-name">FutureSelf</span>
         </div>
         <div class="footer-links">

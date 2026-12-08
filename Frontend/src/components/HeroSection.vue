@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const auth = useAuthStore()
 
@@ -59,7 +60,9 @@ const displayUsers = computed(() => {
     <!-- Chat preview -->
     <div class="chat-preview">
       <div class="chat-header">
-        <div class="chat-avatar">✨</div>
+        <div class="chat-avatar">
+          <BrandLogo size="78%" />
+        </div>
         <div>
           <div class="chat-name">Future Self</div>
           <div class="chat-status">
@@ -73,7 +76,9 @@ const displayUsers = computed(() => {
           <div class="bubble">I feel like I'm not making progress.</div>
         </div>
         <div class="chat-msg-ai">
-          <div class="avatar-sm">✨</div>
+          <div class="avatar-sm">
+            <BrandLogo size="78%" />
+          </div>
           <div class="bubble">
             I felt exactly the same at your stage. Here's what you're missing —
             progress isn't always visible. You've been building the foundation.

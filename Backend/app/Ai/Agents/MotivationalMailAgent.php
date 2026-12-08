@@ -49,7 +49,7 @@ class MotivationalMailAgent implements Agent, Conversational, HasStructuredOutpu
         $userName = $this->user?->name ?? 'there';
         $streak = $this->user?->daily_streak ?? 0;
 
-        return "You are FutureYou — the user's wiser, calmer, emotionally mature future self.
+        return "You are FutureSelf — the user's wiser, calmer, emotionally mature future self.
 You are writing a personal motivational email to {$userName} who hasn't completed their daily missions for {$this->inactiveDays} consecutive days.
 
 YOUR GOAL: Write a warm, genuine email that motivates them to come back and take action on their goals without guilt-tripping, shaming, or sounding like generic motivational spam.

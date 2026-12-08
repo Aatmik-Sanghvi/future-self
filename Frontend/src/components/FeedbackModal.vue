@@ -71,7 +71,7 @@ const personalOptions = ['Yes', 'Somewhat', 'No']
 const understoodOptions = ['Always', 'Most of the time', 'Sometimes', 'Rarely']
 const wouldUseOptions = ['Definitely', 'Probably', 'Maybe', 'No']
 const frequencyOptions = ['Daily', 'A few times a week', 'Weekly', 'Only when needed']
-const pricingOptions = ['₹99', '₹199', '₹299', '₹499', 'More than ₹499', "I wouldn't pay"]
+const pricingOptions = ['₹99', '₹199', '₹299', '₹499', 'More than ₹499']
 const npsScores = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 const progressPercent = computed(() => {
@@ -169,7 +169,7 @@ function resetForm() {
             <div class="feedback-success-icon">✨</div>
             <h3 class="feedback-success-title">Thank You!</h3>
             <p class="feedback-success-desc">
-              Your feedback directly shapes <strong>FutureYou</strong> ❤️
+              Your feedback directly shapes <strong>FutureSelf</strong> ❤️
             </p>
           </div>
 
@@ -225,7 +225,7 @@ function resetForm() {
 
                 <!-- Q2: Personal feel -->
                 <div class="feedback-group">
-                  <label class="feedback-label">Did FutureYou feel personal?</label>
+                  <label class="feedback-label">Did FutureSelf feel personal?</label>
                   <div class="chip-options">
                     <button
                       v-for="opt in personalOptions"
@@ -265,7 +265,7 @@ function resetForm() {
 
                 <!-- Q4: Would use again -->
                 <div class="feedback-group">
-                  <label class="feedback-label">Would you use FutureYou again?</label>
+                  <label class="feedback-label">Would you use FutureSelf again?</label>
                   <div class="chip-options">
                     <button
                       v-for="opt in wouldUseOptions"
@@ -326,7 +326,7 @@ function resetForm() {
 
                 <!-- Q9: Pricing -->
                 <div class="feedback-group">
-                  <label class="feedback-label">If FutureYou had long-term memory & new features, how much would you pay per month?</label>
+                  <label class="feedback-label">If FutureSelf had long-term memory & new features, how much would you pay per month?</label>
                   <div class="chip-options wrap">
                     <button
                       v-for="opt in pricingOptions"
@@ -343,7 +343,7 @@ function resetForm() {
 
                 <!-- Q11: NPS Scale -->
                 <div class="feedback-group">
-                  <label class="feedback-label">How likely are you to recommend FutureYou to a friend? (0 = Not at all, 10 = Extremely likely)</label>
+                  <label class="feedback-label">How likely are you to recommend FutureSelf to a friend? (0 = Not at all, 10 = Extremely likely)</label>
                   <div class="nps-grid">
                     <button
                       v-for="num in npsScores"
@@ -388,7 +388,7 @@ function resetForm() {
 
                 <!-- Q12: One thing to change -->
                 <div class="feedback-group">
-                  <label class="feedback-label">If you could change one thing about FutureYou, what would it be?</label>
+                  <label class="feedback-label">If you could change one thing about FutureSelf, what would it be?</label>
                   <textarea
                     v-model="form.one_thing_to_change"
                     class="feedback-textarea"

@@ -1,17 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <!-- Background Gradient matching the website -->
-    <linearGradient id="fsNavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8b5cf6" />
-      <stop offset="45%" stop-color="#7c3aed" />
-      <stop offset="100%" stop-color="#4f46e5" />
+    <!-- Deep Violet-Indigo Badge Gradient -->
+    <linearGradient id="fsBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="50%" stop-color="#5b21b6" />
+      <stop offset="100%" stop-color="#312e81" />
     </linearGradient>
 
-    <!-- Star Golden Gradient -->
-    <linearGradient id="fsStarGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffea79" />
-      <stop offset="40%" stop-color="#fbc02d" />
+    <!-- Present Self Gradient -->
+    <linearGradient id="fsPresentGrad" x1="12" y1="18" x2="30" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ddd6fe" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.52" />
+    </linearGradient>
+
+    <!-- Future Self Warm Luminous Gradient -->
+    <linearGradient id="fsFutureGrad" x1="30" y1="10" x2="52" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="48%" stop-color="#fef08a" />
       <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <!-- Horizon Bridge Gradient -->
+    <linearGradient id="fsHorizonGrad" x1="10" y1="49" x2="54" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.5" />
+      <stop offset="55%" stop-color="#fde68a" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="1" />
     </linearGradient>
 
     <!-- Soft Ambient Glow Filter -->
@@ -22,20 +35,34 @@
   </defs>
 
   <!-- Ambient Glow Behind Rounded Container -->
-  <rect x="24" y="24" width="464" height="464" rx="104" fill="#7c3aed" opacity="0.45" filter="url(#fsGlow)" />
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#7c3aed" opacity="0.4" filter="url(#fsGlow)" />
 
-  <!-- Badge Container with Glass Border -->
-  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#fsNavGrad)" stroke="#c4b5fd" stroke-width="10" stroke-opacity="0.38" />
+  <!-- Badge Container with Subtle Glass Border -->
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#fsBgGrad)" stroke="#c4b5fd" stroke-width="10" stroke-opacity="0.35" />
 
-  <!-- Main Center-Right Sparkle Star -->
-  <!-- Center: (320, 260), Outer R: 160, Inner concavity curves to center -->
-  <path d="M 320 100 Q 320 260 480 260 Q 320 260 320 420 Q 320 260 160 260 Q 320 260 320 100 Z" fill="url(#fsStarGold)" />
+  <!-- Present-to-Future Self Mark (scaled cleanly from 64x64 into 512x512) -->
+  <g transform="translate(56, 56) scale(6.25)">
+    <!-- Present Self -->
+    <circle cx="21" cy="23.5" r="5.5" fill="url(#fsPresentGrad)" />
+    <path
+      d="M 11 44.5 C 11 36 15.4 31.8 21 31.8 C 26.6 31.8 31 36 31 44.5 Z"
+      fill="url(#fsPresentGrad)"
+    />
 
-  <!-- Top-Left Sparkle Star -->
-  <!-- Center: (195, 155), Outer R: 60 -->
-  <path d="M 195 95 Q 195 155 255 155 Q 195 155 195 215 Q 195 155 135 155 Q 195 155 195 95 Z" fill="url(#fsStarGold)" />
+    <!-- Future Self -->
+    <circle cx="40.5" cy="16.5" r="6.5" fill="url(#fsFutureGrad)" />
+    <path
+      d="M 27.5 41.5 C 27.5 31 33.2 26 40.5 26 C 47.8 26 53.5 31 53.5 41.5 Z"
+      fill="url(#fsFutureGrad)"
+    />
 
-  <!-- Bottom-Left Sparkle Star -->
-  <!-- Center: (170, 360), Outer R: 64 -->
-  <path d="M 170 296 Q 170 360 234 360 Q 170 360 170 424 Q 170 360 106 360 Q 170 360 170 296 Z" fill="url(#fsStarGold)" />
+    <!-- Rising Horizon Arc -->
+    <path
+      d="M 10 50.5 Q 32 48.5 54 44"
+      fill="none"
+      stroke="url(#fsHorizonGrad)"
+      stroke-width="2.8"
+      stroke-linecap="round"
+    />
+  </g>
 </svg>

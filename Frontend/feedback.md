@@ -18,7 +18,7 @@ Your feedback directly shapes the product and future improvements.
 
 ------------------------------------------------------------------------
 
-### 2. Did FutureYou feel personal?
+### 2. Did FutureSelf feel personal?
 
 -   [ ] Yes
 -   [ ] Somewhat
@@ -37,7 +37,7 @@ Your feedback directly shapes the product and future improvements.
 
 ## Product Validation
 
-### 4. Would you use FutureYou again?
+### 4. Would you use FutureSelf again?
 
 -   [ ] Definitely
 -   [ ] Probably
@@ -75,7 +75,7 @@ Your feedback directly shapes the product and future improvements.
 
 ## Pricing
 
-### 9. If FutureYou became much smarter over time with long-term memory and new features, how much would you pay per month?
+### 9. If FutureSelf became much smarter over time with long-term memory and new features, how much would you pay per month?
 
 -   [ ] ₹99
 -   [ ] ₹199
@@ -94,7 +94,7 @@ Your feedback directly shapes the product and future improvements.
 
 ## Net Promoter Score
 
-### 11. How likely are you to recommend FutureYou to a friend?
+### 11. How likely are you to recommend FutureSelf to a friend?
 
 Rate from **0 (Not at all likely)** to **10 (Extremely likely)**
 
@@ -104,10 +104,10 @@ Score: \_\_\_\_
 
 ## Final Thoughts
 
-### 12. If you could change one thing about FutureYou, what would it be?
+### 12. If you could change one thing about FutureSelf, what would it be?
 
 > ------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
-Thank you for helping build FutureYou ❤️
+Thank you for helping build FutureSelf ❤️

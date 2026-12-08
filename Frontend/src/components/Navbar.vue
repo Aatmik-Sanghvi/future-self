@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useRouter, useRoute } from 'vue-router'
 import FeedbackModal from '@/components/FeedbackModal.vue'
 import ContactModal from '@/components/ContactModal.vue'
+import BrandLogo from '@/components/BrandLogo.vue'
 import feedbackService from '@/services/feedbackService'
 
 const auth = useAuthStore()
@@ -108,7 +109,9 @@ onBeforeUnmount(() => {
   <nav>
     <div class="nav-logo">
       <router-link to="/" class="nav-logo-link">
-        <div class="nav-logo-icon">✨</div>
+        <div class="nav-logo-icon">
+          <BrandLogo size="78%" />
+        </div>
         <span class="nav-logo-name">Future Self</span>
       </router-link>
     </div>

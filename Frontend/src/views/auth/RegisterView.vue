@@ -6,6 +6,7 @@ import countryTelephoneData from 'country-telephone-data'
 import { useAuthStore } from '@/stores/auth'
 import AuthService from '@/services/authService'
 import LegalModal from '@/components/LegalModal.vue'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -450,7 +451,9 @@ const goBackToForm = () => {
       <!-- Brand -->
       <div class="auth-brand">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon">
+            <BrandLogo size="78%" />
+          </div>
           <div class="auth-brand__text">
             <div class="auth-brand__name">Future Self</div>
             <div class="auth-brand__tagline">Begin your transformation</div>

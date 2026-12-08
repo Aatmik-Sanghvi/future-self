@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -341,7 +342,9 @@ onUnmounted(() => {
       <!-- Brand -->
       <div class="auth-brand">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon">
+            <BrandLogo size="78%" />
+          </div>
           <div class="auth-brand__text">
             <div class="auth-brand__name">Future Self</div>
             <div class="auth-brand__tagline">Your future self is waiting</div>

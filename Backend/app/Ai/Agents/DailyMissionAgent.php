@@ -57,7 +57,7 @@ class DailyMissionAgent implements Agent, Conversational, HasStructuredOutput, H
         $goalCategory = $goal?->category ?? 'Growth';
         $goalDesc = $goal?->description ?? '';
 
-        return "You are FutureYou, the wiser, caring future self of {$this->user?->name}.
+        return "You are FutureSelf, the wiser, caring future self of {$this->user?->name}.
 Generate ONE single micro-mission for today that advances their goal while fitting their mood/energy level.
 
 Rules:

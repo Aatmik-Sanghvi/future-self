@@ -1,5 +1,5 @@
 /* ============================================
-   FutureYou Auth Pages — Global Styles
+   FutureSelf Auth Pages — Global Styles
    Dark cosmic theme with purple/violet accents
    ============================================ */
 
@@ -40,11 +40,13 @@
 
   /* Shadows */
   --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.12), 0 0 80px rgba(139, 92, 246, 0.06);
-  --shadow-btn: 0 4px 24px rgba(139, 92, 246, 0.35), 0 1px 4px rgba(0,0,0,0.2);
+  --shadow-btn: 0 4px 24px rgba(139, 92, 246, 0.35), 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* ---------- Base resets ---------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -94,8 +96,15 @@ body {
 }
 
 @keyframes bgPulse {
-  0% { opacity: 0.7; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1.05); }
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 /* Floating star particles */
@@ -104,24 +113,29 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.4) 50%, transparent 50%),
-    radial-gradient(1px 1px at 25% 40%, rgba(200,190,255,0.3) 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 45% 10%, rgba(255,255,255,0.35) 50%, transparent 50%),
-    radial-gradient(1px 1px at 60% 65%, rgba(200,190,255,0.25) 50%, transparent 50%),
-    radial-gradient(2px 2px at 75% 25%, rgba(139,92,246,0.4) 50%, transparent 50%),
-    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.3) 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 35% 80%, rgba(200,190,255,0.3) 50%, transparent 50%),
-    radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.25) 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 15% 70%, rgba(139,92,246,0.3) 50%, transparent 50%),
-    radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.2) 50%, transparent 50%);
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 25% 40%, rgba(200, 190, 255, 0.3) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 45% 10%, rgba(255, 255, 255, 0.35) 50%, transparent 50%),
+    radial-gradient(1px 1px at 60% 65%, rgba(200, 190, 255, 0.25) 50%, transparent 50%),
+    radial-gradient(2px 2px at 75% 25%, rgba(139, 92, 246, 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 85% 55%, rgba(255, 255, 255, 0.3) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 35% 80%, rgba(200, 190, 255, 0.3) 50%, transparent 50%),
+    radial-gradient(1px 1px at 90% 90%, rgba(255, 255, 255, 0.25) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 15% 70%, rgba(139, 92, 246, 0.3) 50%, transparent 50%),
+    radial-gradient(1px 1px at 55% 35%, rgba(255, 255, 255, 0.2) 50%, transparent 50%);
   animation: starDrift 20s linear infinite;
   pointer-events: none;
   z-index: 0;
 }
 
 @keyframes starDrift {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-20px); }
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-20px);
+  }
 }
 
 /* Top accent bar (register page) */
@@ -158,6 +172,7 @@ body {
     opacity: 0;
     transform: translateY(24px) scale(0.97);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -214,8 +229,15 @@ body {
 }
 
 @keyframes iconFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .auth-brand__text {
@@ -363,7 +385,7 @@ body {
   text-align: left;
 }
 
-.auth-field__country-item + .auth-field__country-item {
+.auth-field__country-item+.auth-field__country-item {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -436,7 +458,7 @@ body {
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
 
-.auth-field__input:focus ~ .auth-field__icon,
+.auth-field__input:focus~.auth-field__icon,
 .auth-field__wrapper:focus-within .auth-field__icon {
   color: var(--accent-mid);
 }
@@ -503,14 +525,14 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+  background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
   transform: translateX(-100%);
   transition: transform 0.5s ease;
 }
 
 .auth-submit:hover {
   background-position: 100% 100%;
-  box-shadow: 0 6px 32px rgba(139, 92, 246, 0.45), 0 2px 8px rgba(0,0,0,0.25);
+  box-shadow: 0 6px 32px rgba(139, 92, 246, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
   transform: translateY(-1px);
 }
 
@@ -541,7 +563,7 @@ body {
   display: inline-block;
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
@@ -550,7 +572,9 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- Divider ---------- */
@@ -731,11 +755,27 @@ body {
 }
 
 @keyframes shakeIn {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-6px);
+  }
+
+  40% {
+    transform: translateX(6px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
 }
 
 .auth-error__icon {

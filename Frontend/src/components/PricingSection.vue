@@ -140,7 +140,7 @@ const handleProAction = async () => {
                     <div class="pricing-features">
                         <div class="pricing-feature">
                             <div class="pricing-check">✓</div>
-                            <span>Limited personalised chats every day</span>
+                            <span>AI conversations with your FutureSelf.</span>
                         </div>
                         <div class="pricing-feature">
                             <div class="pricing-check">✓</div>
@@ -191,11 +191,19 @@ const handleProAction = async () => {
                         <div class="pricing-divider"></div>
                         <div class="pricing-feature">
                             <div class="pricing-check star">★</div>
-                            <span>Personalized daily missions to keep you moving forward</span>
+                            <span>Personalized daily missions</span>
                         </div>
                         <div class="pricing-feature">
                             <div class="pricing-check star">★</div>
                             <span>Track progress toward your goals</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <div class="pricing-check star">★</div>
+                            <span>Streak tracking and achievements.</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <div class="pricing-check star">★</div>
+                            <span>Win vouchers & coupons for streaks</span>
                         </div>
                     </div>
                     <button

@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -65,7 +66,9 @@ onMounted(async () => {
     <div class="auth-card text-center flex-col items-center justify-center py-12">
       <div class="auth-brand mb-6">
         <router-link to="/" class="auth-brand__link">
-          <div class="auth-brand__icon">✨</div>
+          <div class="auth-brand__icon">
+            <BrandLogo size="78%" />
+          </div>
           <div class="auth-brand__text">
             <div class="auth-brand__name">Future Self</div>
             <div class="auth-brand__tagline">Connecting your account...</div>

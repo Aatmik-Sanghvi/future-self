@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+import BrandLogo from '@/components/BrandLogo.vue'
+</script>
 
 <template>
   <section class="features" id="features">
@@ -31,7 +33,7 @@
               border: 1px solid rgba(167, 139, 250, 0.25);
             "
           >
-            ✨
+            <BrandLogo size="72%" />
           </div>
           <div class="feature-title">Talk to Your Future Self</div>
           <div class="feature-desc">

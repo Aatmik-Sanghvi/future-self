@@ -5,6 +5,7 @@ import ChatService from '@/services/chatService'
 import feedbackService from '@/services/feedbackService'
 import FeedbackModal from '@/components/FeedbackModal.vue'
 import ContactModal from '@/components/ContactModal.vue'
+import BrandLogo from '@/components/BrandLogo.vue'
 import { marked } from 'marked'
 import { useRouter } from 'vue-router'
 
@@ -444,7 +445,9 @@ onMounted(async () => {
       <div class="sidebar-header">
         <div class="sidebar-header-top">
           <router-link to="/" class="sidebar-logo">
-            <div class="sidebar-logo-icon">✨</div>
+            <div class="sidebar-logo-icon">
+              <BrandLogo size="78%" />
+            </div>
             <span class="sidebar-logo-name">Future Self</span>
           </router-link>
           <button class="btn-sidebar-close" @click="sidebarOpen = false" title="Close sidebar" id="btn-sidebar-close" aria-label="Close sidebar">
