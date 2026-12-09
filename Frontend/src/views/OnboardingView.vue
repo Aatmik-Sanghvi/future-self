@@ -1,5 +1,6 @@
 <template>
   <div class="onboarding-container">
+    <PageLoader :show="isPageLoading" message="Loading your onboarding steps..." />
     <!-- NAV -->
     <nav>
       <div class="logo">
@@ -9,7 +10,7 @@
         <span class="logo-name">Future Self</span>
       </div>
       <div class="step-pill" v-if="currentStepNumber < 6">
-        Setting up your profile &nbsp;·&nbsp; Step <strong>{{ Math.min(currentStepNumber + 1, 5) }}</strong> of 5
+        {{ auth.isOnboarded ? 'Editing your profile' : 'Setting up your profile' }} &nbsp;·&nbsp; Step <strong>{{ Math.min(currentStepNumber + 1, 5) }}</strong> of 5
       </div>
       <!-- <div class="nav-actions">
       </div> -->
@@ -34,7 +35,8 @@
             v-for="(label, i) in progressLabels"
             :key="i"
             class="progress-label"
-            :class="{ done: i < currentStepNumber, active: i === currentStepNumber && currentStepNumber < 5 }"
+            :class="{ done: i < currentStepNumber || auth.isOnboarded, active: i === currentStepNumber && currentStepNumber < 5, clickable: auth.isOnboarded }"
+            @click="auth.isOnboarded && goToStep(i)"
           >
             {{ label }}
           </div>
@@ -44,7 +46,8 @@
             v-for="i in 5"
             :key="i"
             class="progress-seg"
-            :class="{ done: i - 1 < currentStepNumber, active: i - 1 === currentStepNumber && currentStepNumber < 5 }"
+            :class="{ done: i - 1 < currentStepNumber || auth.isOnboarded, active: i - 1 === currentStepNumber && currentStepNumber < 5, clickable: auth.isOnboarded }"
+            @click="auth.isOnboarded && goToStep(i - 1)"
           ></div>
         </div>
       </div>
@@ -82,13 +85,16 @@
                   </div>
                 </div>
               </div>
-              <button class="btn-rm" @click="removeDetail(goal.id, 'goals')">×</button>
+              <div class="saved-actions">
+                <button class="btn-edit" type="button" title="Edit goal" @click="startEditGoal(goal)">✎</button>
+                <button class="btn-rm" type="button" title="Remove goal" @click="removeDetail(goal.id, 'goals')">×</button>
+              </div>
             </div>
           </div>
 
           <!-- Panel -->
           <div v-show="showGoalPanel" class="panel panel-v">
-            <div class="panel-hd">New Goal</div>
+            <div class="panel-hd">{{ editingGoalId ? 'Edit Goal' : 'New Goal' }}</div>
             <div class="field">
               <!-- <div> -->
                 <label class="lbl">Title <span>*</span></label>
@@ -150,12 +156,14 @@
             </div>
             <div class="divider"></div>
             <div class="panel-foot">
-              <button class="btn" :class="newGoal.title.trim() ? 'btn-v' : 'btn-dim'" @click="addGoal()" style="flex: 1">Add Goal</button>
-              <button v-if="goals.length" class="btn btn-ghost" @click="showGoalPanel = false">Cancel</button>
+              <button class="btn" :class="newGoal.title.trim() ? 'btn-v' : 'btn-dim'" :disabled="saving" @click="saveOrUpdateGoal()" style="flex: 1">
+                {{ editingGoalId ? 'Save Changes' : 'Add Goal' }}
+              </button>
+              <button v-if="goals.length || editingGoalId" class="btn btn-ghost" @click="cancelGoalEdit()">Cancel</button>
             </div>
           </div>
 
-          <!-- <button v-if="goals.length && !showGoalPanel" class="btn-add-more btn-add-v" @click="showGoalPanel = true">
+          <!-- <button v-if="goals.length && !showGoalPanel" class="btn-add-more btn-add-v" @click="startNewGoal()">
             + Add another goal
           </button> -->
           <button
@@ -191,12 +199,15 @@
                   <span style="font-size: 12px; color: #f472b6">{{ fear.int }}/5</span>
                 </div>
               </div>
-              <button class="btn-rm" @click="removeDetail(fear.id, 'fears')">×</button>
+              <div class="saved-actions">
+                <button class="btn-edit" type="button" title="Edit fear" @click="startEditFear(fear)">✎</button>
+                <button class="btn-rm" type="button" title="Remove fear" @click="removeDetail(fear.id, 'fears')">×</button>
+              </div>
             </div>
           </div>
 
           <div v-show="showFearPanel" class="panel panel-p">
-            <div class="panel-hd">New Fear</div>
+            <div class="panel-hd">{{ editingFearId ? 'Edit Fear' : 'New Fear' }}</div>
             <div class="field">
               <label class="lbl">What are you afraid of? <span>*</span></label>
               <textarea v-model="newFear.text" rows="2" placeholder="e.g. I'm afraid I'll never be good enough..."></textarea>
@@ -232,12 +243,14 @@
             </div>
             <div class="divider"></div>
             <div class="panel-foot">
-              <button class="btn" :class="newFear.text.trim() ? 'btn-p' : 'btn-dim'" @click="addFear()" style="flex: 1">Add Fear</button>
-              <button v-if="fears.length" class="btn btn-ghost" @click="showFearPanel = false">Cancel</button>
+              <button class="btn" :class="newFear.text.trim() ? 'btn-p' : 'btn-dim'" :disabled="saving" @click="saveOrUpdateFear()" style="flex: 1">
+                {{ editingFearId ? 'Save Changes' : 'Add Fear' }}
+              </button>
+              <button v-if="fears.length || editingFearId" class="btn btn-ghost" @click="cancelFearEdit()">Cancel</button>
             </div>
           </div>
 
-          <!-- <button v-if="fears.length && !showFearPanel" class="btn-add-more btn-add-p" @click="showFearPanel = true">
+          <!-- <button v-if="fears.length && !showFearPanel" class="btn-add-more btn-add-p" @click="startNewFear()">
             + Add another fear
           </button> -->
           <button
@@ -290,7 +303,7 @@
                 class="custom-tag"
               >
                 {{ trait }}
-                <button @click="removeDetail(trait.id, 'customTraits')">×</button>
+                <button type="button" @click="removeCustomTrait(trait)">×</button>
               </span>
             </div>
           </div>
@@ -329,12 +342,13 @@
             <p class="sugg-label">Suggestions — click to add</p>
             <div class="chip-group">
               <button
-                v-for="sugg in roleModelSuggestions.filter(s => !roleModels.some(r => r.name === s))"
+                v-for="sugg in roleModelSuggestions"
                 :key="sugg"
                 class="sugg-chip chip"
-                @click="addRoleModelFromSugg(sugg)"
+                :class="{ on: isRoleModelSelected(sugg) }"
+                @click="toggleRoleModelSugg(sugg)"
               >
-                + {{ sugg }}
+                {{ isRoleModelSelected(sugg) ? '✓ ' : '+ ' }}{{ sugg }}
               </button>
             </div>
           </div>
@@ -342,10 +356,10 @@
           <div v-if="roleModels.length" style="margin-bottom: 24px">
             <p class="sugg-label">Your inspirations</p>
             <div class="saved-list">
-              <div v-for="(role, i) in roleModels" :key="role.id" class="role-row">
+              <div v-for="(role, i) in roleModels" :key="role.id || role.name" class="role-row">
                 <div class="role-num">{{ i + 1 }}</div>
                 <span class="role-name">{{ role.name }}</span>
-                <button class="btn-rm" v-if="id" @click="removeDetail(role.id, 'role-models')">×</button>
+                <button class="btn-rm" v-if="role.id" @click="removeDetail(role.id, 'role-models')">×</button>
                 <button class="btn-rm" v-else @click="removeRole(role.name)">×</button>
               </div>
             </div>
@@ -360,7 +374,6 @@
           >
             Continue →
           </button>
-          <button class="btn-skip" @click="goNext()">Skip for now</button>
         </div>
 
         <!-- STEP 5: TONE -->
@@ -390,11 +403,11 @@
           <button
             class="btn-continue"
             :class="selectedTone ? 'btn-v' : 'btn-dim'"
-            :disabled="!selectedTone"
+            :disabled="!selectedTone || saving"
             :style="{ boxShadow: selectedTone ? '0 8px 32px rgba(124,58,237,.4)' : 'none' }"
             @click="startLoading()"
           >
-            Meet Your Future Self →
+            {{ auth.isOnboarded ? (saving ? 'Saving...' : 'Save & Finish →') : 'Meet Your Future Self →' }}
           </button>
         </div>
 
@@ -428,14 +441,18 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import OnboardingService from '@/services/onboardingService'
 import BrandLogo from '@/components/BrandLogo.vue'
+import PageLoader from '@/components/PageLoader.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
 
 // State
+const isPageLoading = ref(true)
 const currentStep = ref(0)
 const showGoalPanel = ref(false)
 const showFearPanel = ref(false)
+const editingGoalId = ref(null)
+const editingFearId = ref(null)
 const customTraitInput = ref('')
 const roleModelInput = ref('')
 const loadingDots = ref('...')
@@ -459,15 +476,18 @@ const newFear = reactive({
 const goals = ref([])
 const fears = ref([])
 const selectedTraits = ref(new Set())
+const savedTraitsSnapshot = ref('[]')
 const customTraits = ref([])
 const roleModels = ref([])
 const selectedTone = ref('')
+
+const getTraitsSnapshot = () => JSON.stringify(Array.from(selectedTraits.value).sort())
 
 // Constants
 const goalCategories = ['Career', 'Money', 'Health', 'Relationships', 'Education', 'Purpose', 'Travel', 'Creativity']
 const fearCategories = ['Self-doubt', 'Failure', 'Rejection', 'Commitment', 'Change', 'Loneliness', 'Financial', 'Health']
 const traitOptions = ['Calm', 'Confident', 'Focused', 'Fearless', 'Resilient', 'Decisive', 'Empathetic', 'Disciplined', 'Creative', 'Ambitious', 'Patient', 'Humble']
-const roleModelSuggestions = ['Kobe Bryant', 'Elon Musk', 'Steve Jobs', 'Oprah Winfrey', 'Marcus Aurelius', 'David Goggins', 'Warren Buffett', 'Nelson Mandela']
+const roleModelSuggestions = ref(['Kobe Bryant', 'Elon Musk', 'Steve Jobs', 'Oprah Winfrey', 'Marcus Aurelius', 'David Goggins', 'Warren Buffett', 'Nelson Mandela'])
 const tones = [
   { key: 'supportive', label: 'Supportive', desc: 'Gentle, encouraging, always in your corner', icon: '🤗' },
   { key: 'strict', label: 'Strict', desc: 'No excuses. High standards. Real talk.', icon: '🪖' },
@@ -502,6 +522,10 @@ const validateGoal = () => {
   }
   if (newGoal.title.trim().length > 255) {
     auth.toastMessage('Goal title must be under 255 characters.', 'error')
+    return false
+  }
+  if (!newGoal.desc.trim()) {
+    auth.toastMessage('Goal description is required.', 'error')
     return false
   }
   return true
@@ -565,7 +589,38 @@ const getDetail = async (type) => {
 }
 
 // Methods - Goals
-const addGoal = async () => {
+const resetGoalForm = () => {
+  editingGoalId.value = null
+  newGoal.title = ''
+  newGoal.desc = ''
+  newGoal.cat = ''
+  newGoal.tf = 'short-term'
+  newGoal.prio = 3
+}
+
+const startNewGoal = () => {
+  resetGoalForm()
+  showGoalPanel.value = true
+}
+
+const startEditGoal = (goal) => {
+  editingGoalId.value = goal.id
+  newGoal.title = goal.title
+  newGoal.desc = goal.desc || ''
+  newGoal.cat = goal.cat || ''
+  newGoal.tf = goal.tf || 'short-term'
+  newGoal.prio = Number(goal.prio) || 3
+  showGoalPanel.value = true
+}
+
+const cancelGoalEdit = () => {
+  resetGoalForm()
+  if (goals.value.length) {
+    showGoalPanel.value = false
+  }
+}
+
+const saveOrUpdateGoal = async () => {
   if (!validateGoal()) return
   if (saving.value) return
   saving.value = true
@@ -579,30 +634,42 @@ const addGoal = async () => {
   }
 
   try {
-    const response = await OnboardingService.saveGoals(goalData)
-    const savedGoal = response.data?.data
-
-    goals.value.push({
-      id: savedGoal?.id || Date.now(),
-      title: newGoal.title,
-      desc: newGoal.desc,
-      cat: newGoal.cat,
-      tf: newGoal.tf,
-      prio: newGoal.prio,
-    })
-    console.log(goals.value)
-
-    newGoal.title = ''
-    newGoal.desc = ''
-    newGoal.cat = ''
-    newGoal.tf = 'short'
-    newGoal.prio = 3
-
-    if (goals.value.length === 1) {
+    if (editingGoalId.value) {
+      const response = await OnboardingService.updateGoal(editingGoalId.value, goalData)
+      const updated = response.data?.data
+      const idx = goals.value.findIndex(g => g.id === editingGoalId.value)
+      if (idx > -1) {
+        goals.value[idx] = {
+          id: updated?.id || editingGoalId.value,
+          title: updated?.title || goalData.title,
+          desc: updated?.description ?? goalData.description,
+          cat: updated?.category || goalData.category,
+          tf: updated?.timeframe || goalData.timeframe,
+          prio: Number(updated?.priority) || newGoal.prio,
+        }
+      }
+      resetGoalForm()
       showGoalPanel.value = false
-    }
+      auth.toastMessage('Goal updated!', { type: 'success' })
+    } else {
+      const response = await OnboardingService.saveGoals(goalData)
+      const savedGoal = response.data?.data
 
-    auth.toastMessage('Goal saved!', {type:'success'})
+      goals.value.push({
+        id: savedGoal?.id || Date.now(),
+        title: goalData.title,
+        desc: goalData.description,
+        cat: goalData.category,
+        tf: goalData.timeframe,
+        prio: newGoal.prio,
+      })
+
+      resetGoalForm()
+      if (goals.value.length >= 1) {
+        showGoalPanel.value = false
+      }
+      auth.toastMessage('Goal saved!', { type: 'success' })
+    }
   } catch (err) {
     console.error(err)
     handleApiError(err, 'Failed to save goal. Please try again.')
@@ -647,7 +714,34 @@ const removeDetail = async (id, type) => {
 }
 
 // Methods - Fears
-const addFear = async () => {
+const resetFearForm = () => {
+  editingFearId.value = null
+  newFear.text = ''
+  newFear.cat = ''
+  newFear.int = 3
+}
+
+const startNewFear = () => {
+  resetFearForm()
+  showFearPanel.value = true
+}
+
+const startEditFear = (fear) => {
+  editingFearId.value = fear.id
+  newFear.text = fear.text
+  newFear.cat = fear.cat || ''
+  newFear.int = Number(fear.int) || 3
+  showFearPanel.value = true
+}
+
+const cancelFearEdit = () => {
+  resetFearForm()
+  if (fears.value.length) {
+    showFearPanel.value = false
+  }
+}
+
+const saveOrUpdateFear = async () => {
   if (!validateFear()) return
   if (saving.value) return
   saving.value = true
@@ -656,29 +750,42 @@ const addFear = async () => {
     goal_id: goals.value[0]?.id,
     fear: newFear.text.trim(),
     category: newFear.cat || fearCategories[0],
-    priority: String(newFear.int)  
+    priority: String(newFear.int),
   }
 
   try {
-    const response = await OnboardingService.saveFears(fearData)
-    const savedFear = response.data?.data
-
-    fears.value.push({
-      id: savedFear?.id || Date.now(),
-      text: newFear.text,
-      cat: newFear.cat,
-      int: newFear.int,
-    })
-
-    newFear.text = ''
-    newFear.cat = ''
-    newFear.int = 3
-
-    if (fears.value.length === 1) {
+    if (editingFearId.value) {
+      const response = await OnboardingService.updateFear(editingFearId.value, fearData)
+      const updated = response.data?.data
+      const idx = fears.value.findIndex(f => f.id === editingFearId.value)
+      if (idx > -1) {
+        fears.value[idx] = {
+          id: updated?.id || editingFearId.value,
+          text: updated?.fear || fearData.fear,
+          cat: updated?.category || fearData.category,
+          int: Number(updated?.priority) || newFear.int,
+        }
+      }
+      resetFearForm()
       showFearPanel.value = false
-    }
+      auth.toastMessage('Fear updated!', { type: 'success' })
+    } else {
+      const response = await OnboardingService.saveFears(fearData)
+      const savedFear = response.data?.data
 
-    auth.toastMessage('Fear saved!', {type:'success'})
+      fears.value.push({
+        id: savedFear?.id || Date.now(),
+        text: fearData.fear,
+        cat: fearData.category,
+        int: newFear.int,
+      })
+
+      resetFearForm()
+      if (fears.value.length >= 1) {
+        showFearPanel.value = false
+      }
+      auth.toastMessage('Fear saved!', { type: 'success' })
+    }
   } catch (err) {
     console.error(err)
     handleApiError(err, 'Failed to save fear. Please try again.')
@@ -714,11 +821,11 @@ const addCustomTrait = () => {
   customTraitInput.value = ''
 }
 
-// const removeCustomTrait = (trait) => {
-//   selectedTraits.value.delete(trait)
-//   const idx = customTraits.value.indexOf(trait)
-//   if (idx > -1) customTraits.value.splice(idx, 1)
-// }
+const removeCustomTrait = (trait) => {
+  selectedTraits.value.delete(trait)
+  const idx = customTraits.value.indexOf(trait)
+  if (idx > -1) customTraits.value.splice(idx, 1)
+}
 
 // ── Save traits via API ──
 const saveTraits = async () => {
@@ -731,6 +838,7 @@ const saveTraits = async () => {
       goal_id: goals.value[0]?.id,
       traits: Array.from(selectedTraits.value),
     })
+    savedTraitsSnapshot.value = getTraitsSnapshot()
     auth.toastMessage('Traits saved!', {type:'success'})
     return true
   } catch (err) {
@@ -743,6 +851,8 @@ const saveTraits = async () => {
 }
 
 // Methods - Role Models
+const isRoleModelSelected = (name) => roleModels.value.some(r => r.name === name)
+
 const addRoleModel = () => {
   const v = roleModelInput.value.trim()
   if (!v || roleModels.value.some(r => r.name === v)) {
@@ -750,13 +860,23 @@ const addRoleModel = () => {
     return
   }
   roleModels.value.push({ id: null, name: v })
+  if (!roleModelSuggestions.value.includes(v)) {
+    roleModelSuggestions.value.push(v)
+  }
   roleModelInput.value = ''
 }
 
-const addRoleModelFromSugg = (sugg) => {
-  if (!roleModels.value.some(r => r.name === sugg)) {
-    roleModels.value.push({ id: null, name: sugg })
+const toggleRoleModelSugg = (sugg) => {
+  const existing = roleModels.value.find(r => r.name === sugg)
+  if (existing) {
+    if (existing.id) {
+      removeDetail(existing.id, 'role-models')
+    } else {
+      removeRole(sugg)
+    }
+    return
   }
+  roleModels.value.push({ id: null, name: sugg })
 }
 
 // const removeRoleModel = (role) => {
@@ -830,25 +950,44 @@ const goNext = async () => {
     }
   }
 
-  // Step 2 → 3 : Traits (save in bulk on Continue)
+  // Step 2 → 3 : Traits (save only if changed)
   if (currentStep.value === 2) {
-    const ok = await saveTraits()
-    if (!ok) return
+    if (!validateTraits()) return
+    if (getTraitsSnapshot() !== savedTraitsSnapshot.value) {
+      const ok = await saveTraits()
+      if (!ok) return
+    }
   }
 
   // Step 3 → 4 : Role Models (save in bulk on Continue)
   if (currentStep.value === 3) {
+    if (!validateRoleModels()) return
     const hasNewRoleModels = roleModels.value.some(r => r.id === null)
     if (hasNewRoleModels) {
       const ok = await saveRoleModels()
       if (!ok) return
     }
-    // If no role models or no new ones, just move forward
   }
 
   if (currentStep.value < 5) {
     currentStep.value++
   }
+}
+
+const goToStep = async (targetStep) => {
+  if (saving.value || targetStep === currentStep.value || targetStep < 0 || targetStep > 4) return
+
+  // Auto-save traits or role models if leaving those steps with changes
+  if (currentStep.value === 2 && selectedTraits.value.size > 0 && getTraitsSnapshot() !== savedTraitsSnapshot.value) {
+    const ok = await saveTraits()
+    if (!ok) return
+  }
+  if (currentStep.value === 3 && roleModels.value.some(r => r.id === null)) {
+    const ok = await saveRoleModels()
+    if (!ok) return
+  }
+
+  currentStep.value = targetStep
 }
 
 const goBack = () => {
@@ -878,11 +1017,19 @@ const startLoading = async () => {
   if (saving.value) return
   saving.value = true
 
+  const wasOnboarded = auth.isOnboarded
   try {
     await OnboardingService.saveTone({
       goal_id: goals.value[0]?.id,
       tone: selectedTone.value,
     })
+    if (wasOnboarded) {
+      await OnboardingService.updateOnboarded()
+      await auth.fetchUser()
+      auth.toastMessage('Your goals & onboarding steps have been updated!', { type: 'success' })
+      await router.push({ name: 'Dashboard' })
+      return
+    }
     auth.toastMessage('Tone saved!', 'success')
   } catch (err) {
     console.error(err)
@@ -912,32 +1059,35 @@ const loadExistingData = async () => {
   try {
     // 1. Fetch goals
     const goalsData = await getDetail('goals')
-    
-    if (goalsData) {
-      console.log(goalsData);
-      
-      goals.value.push({
-        id: goalsData.id,
-        title: goalsData.title,
-        desc: goalsData.description || '',
-        cat: goalsData.category || '',
-        tf: goalsData.timeframe || 'short-term',
-        prio: Number(goalsData.priority) || 3,
+    const goalsList = Array.isArray(goalsData) ? goalsData : (goalsData ? [goalsData] : [])
+    if (goalsList.length) {
+      goalsList.forEach(g => {
+        goals.value.push({
+          id: g.id,
+          title: g.title,
+          desc: g.description || '',
+          cat: g.category || '',
+          tf: g.timeframe || 'short-term',
+          prio: Number(g.priority) || 3,
+        })
       })
       showGoalPanel.value = false
-    }else{
+    } else {
       showGoalPanel.value = true
     }
 
+    if (goals.value.length) {
       // 2. Fetch fears (needs goal_id)
       const fearsData = await getDetail('fears')
-      
-      if (fearsData) {
-        fears.value.push({
-          id: fearsData.id,
-          text: fearsData.fear,
-          cat: fearsData.category || '',
-          int: Number(fearsData.priority) || 3,
+      const fearsList = Array.isArray(fearsData) ? fearsData : (fearsData ? [fearsData] : [])
+      if (fearsList.length) {
+        fearsList.forEach(f => {
+          fears.value.push({
+            id: f.id,
+            text: f.fear,
+            cat: f.category || '',
+            int: Number(f.priority) || 3,
+          })
         })
         showFearPanel.value = false
       } else {
@@ -955,16 +1105,18 @@ const loadExistingData = async () => {
             customTraits.value.push(traitName)
           }
         })
-      }else{
-        showTraitPanel.value = true
       }
+      savedTraitsSnapshot.value = getTraitsSnapshot()
 
       // 4. Fetch role models
       const roleModelsData = await getDetail('role-models')
       if (roleModelsData && roleModelsData.length) {
         roleModels.value = roleModelsData.map(r => ({ id: r.id, name: r.names }))
-      }else{
-        showRolePanel.value = true
+        roleModels.value.forEach(r => {
+          if (r.name && !roleModelSuggestions.value.includes(r.name)) {
+            roleModelSuggestions.value.push(r.name)
+          }
+        })
       }
 
       // 5. Fetch communication tone
@@ -972,8 +1124,11 @@ const loadExistingData = async () => {
       if (toneData) {
         selectedTone.value = toneData.tone
       }
+    }
   } catch (err) {
     console.error('Failed to load existing onboarding data:', err)
+  } finally {
+    isPageLoading.value = false
   }
 }
 

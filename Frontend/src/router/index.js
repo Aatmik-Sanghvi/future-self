@@ -1,5 +1,8 @@
+import { ref } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+
+export const isRouteLoading = ref(false)
 
 const BASE_URL = 'https://futureself.in'
 const DEFAULT_IMAGE = 'https://futureself.in/og-image.jpg'
@@ -221,6 +224,7 @@ function updateMetaElement(selector, attribute, value) {
 }
 
 router.beforeEach(async (to) => {
+  isRouteLoading.value = true
   const auth = useAuthStore()
 
   // Restore the session after refresh
@@ -263,6 +267,7 @@ router.beforeEach(async (to) => {
 })
 
 router.afterEach((to) => {
+  isRouteLoading.value = false
   // Update Title
   document.title = to.meta.title || 'FutureSelf — Meet the Future Version of Yourself'
 
@@ -299,6 +304,10 @@ router.afterEach((to) => {
   updateMetaElement('meta[name="twitter:title"]', 'content', to.meta.ogTitle || to.meta.title || 'FutureSelf')
   updateMetaElement('meta[name="twitter:description"]', 'content', to.meta.ogDescription || to.meta.description || '')
   updateMetaElement('meta[name="twitter:image"]', 'content', to.meta.ogImage || DEFAULT_IMAGE)
+})
+
+router.onError(() => {
+  isRouteLoading.value = false
 })
 
 export default router

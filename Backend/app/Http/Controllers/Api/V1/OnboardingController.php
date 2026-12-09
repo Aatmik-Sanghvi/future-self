@@ -53,6 +53,24 @@ class OnboardingController extends Controller
         return ResponseHelper::send(412, 'Failed to save your goals. Please try again later.');
     }
 
+    public function updateGoal(Request $request, $id){
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'category' => 'required|string',
+            'timeframe' => 'required|string',
+            'priority' => 'required|string',
+        ]);
+
+        $goal = Goals::where('user_id', auth()->id())->find($id);
+        if(!$goal){
+            return ResponseHelper::send(404, 'Goal not found.');
+        }
+
+        $goal->update($request->only(['title', 'description', 'category', 'timeframe', 'priority']));
+        return ResponseHelper::send(200, 'Your goal has been updated successfully.', $goal->fresh());
+    }
+
     public function removeDetail(Request $request){
         $removeDetail = '';
         switch($request->type) {
@@ -95,6 +113,22 @@ class OnboardingController extends Controller
         }
 
         return ResponseHelper::send(412, 'Failed to save your fears. Please try again later.');
+    }
+
+    public function updateFear(Request $request, $id){
+        $request->validate([
+            'fear' => 'required|string',
+            'category' => 'required|string',
+            'priority' => 'required|string',
+        ]);
+
+        $fear = Fear::whereHas('goal', fn($q) => $q->where('user_id', auth()->id()))->find($id);
+        if(!$fear){
+            return ResponseHelper::send(404, 'Fear not found.');
+        }
+
+        $fear->update($request->only(['fear', 'category', 'priority']));
+        return ResponseHelper::send(200, 'Your fear has been updated successfully.', $fear->fresh());
     }
 
     public function struggles(Request $request){

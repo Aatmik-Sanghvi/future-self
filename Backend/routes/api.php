@@ -48,8 +48,10 @@ Route::prefix('V1')->group(function () {
         // Onboarding
         Route::prefix('onboarding')->group(function () {
             Route::post('goals', [OnboardingController::class, 'goals']);
+            Route::put('goals/{id}', [OnboardingController::class, 'updateGoal']);
             
             Route::post('fears', [OnboardingController::class, 'fears']);
+            Route::put('fears/{id}', [OnboardingController::class, 'updateFear']);
             Route::post('struggle', [OnboardingController::class, 'struggles']);
             Route::post('desired-traits', [OnboardingController::class, 'desiredTraits']);
             Route::post('role-models', [OnboardingController::class, 'roleModels']);

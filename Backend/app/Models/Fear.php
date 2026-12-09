@@ -19,7 +19,7 @@ class Fear extends Model
 
     public function goal()
     {
-        return $this->belongsTo(Goal::class);
+        return $this->belongsTo(Goals::class, 'goal_id');
     }
 
     public function store($data){
@@ -27,11 +27,10 @@ class Fear extends Model
     }
 
     public function getFears($goal_id){
-        $response = $this->where('goal_id', $goal_id)->Details()->first();
-        return $response;
+        return $this->where('goal_id', $goal_id)->Details()->orderBy('id')->get();
     }
 
     public function removeDetail($id){
-        return $this->find($id)->delete();
+        return $this->whereHas('goal', fn($q) => $q->where('user_id', auth()->id()))->find($id)?->delete();
     }
 }

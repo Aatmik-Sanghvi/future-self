@@ -7,9 +7,11 @@ import countryTelephoneData from 'country-telephone-data'
 import authService from '@/services/authService'
 import paymentService from '@/services/paymentService'
 import BrandLogo from '@/components/BrandLogo.vue'
+import PageLoader from '@/components/PageLoader.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
+const isPageLoading = ref(true)
 const selectedCountryIso2 = ref('in')
 const countryMenuOpen = ref(false)
 const countryMenuRef = ref(null)
@@ -23,28 +25,32 @@ const handleOutsideClick = (event) => {
 
 onMounted(async () => {
   document.addEventListener('click', handleOutsideClick)
-  paymentService.getPlan().then((res) => {
-    if (res.data?.data?.amount_formatted) {
-      planPrice.value = res.data.data.amount_formatted
-    }
-  }).catch(() => {})
-  if (!auth.user) {
-    await auth.fetchUser().catch(() => {})
-  }
-  if (auth.user) {
-    form.value.name = auth.user.name || ''
-    form.value.email = auth.user.email || ''
-    form.value.country_code = auth.user.country_code || '+91'
-    form.value.mobile = auth.user.mobile || ''
-    avatarUrl.value = auth.user.profile_image || null
-    joiningDate.value = auth.user.created_at || new Date()
+  try {
+    await Promise.all([
+      paymentService.getPlan().then((res) => {
+        if (res.data?.data?.amount_formatted) {
+          planPrice.value = res.data.data.amount_formatted
+        }
+      }).catch(() => {}),
+      !auth.user ? auth.fetchUser().catch(() => {}) : Promise.resolve(),
+    ])
+    if (auth.user) {
+      form.value.name = auth.user.name || ''
+      form.value.email = auth.user.email || ''
+      form.value.country_code = auth.user.country_code || '+91'
+      form.value.mobile = auth.user.mobile || ''
+      avatarUrl.value = auth.user.profile_image || null
+      joiningDate.value = auth.user.created_at || new Date()
 
-    if (auth.user.country_code) {
-      const match = countryOptions.find(c => c.dialCode === auth.user.country_code)
-      if (match) {
-        selectedCountryIso2.value = match.iso2
+      if (auth.user.country_code) {
+        const match = countryOptions.find(c => c.dialCode === auth.user.country_code)
+        if (match) {
+          selectedCountryIso2.value = match.iso2
+        }
       }
     }
+  } finally {
+    isPageLoading.value = false
   }
 })
 
@@ -272,6 +278,7 @@ async function confirmCancelSubscription() {
 
 <template>
   <div class="profile-page">
+    <PageLoader :show="isPageLoading" message="Loading your profile..." />
     <!-- ── NAV ──────────────────────────────────── -->
     <nav class="profile-nav">
       <div class="profile-nav-left">
@@ -655,6 +662,35 @@ async function confirmCancelSubscription() {
               </svg>
               Update Password
             </button>
+          </div>
+        </div>
+
+        <!-- ── GOALS & ONBOARDING STEPS SECTION ─ -->
+        <div class="profile-section">
+          <div class="profile-section-header">
+            <div class="profile-section-icon violet">🎯</div>
+            <div>
+              <div class="profile-section-title">Goals & Onboarding Steps</div>
+              <div class="profile-section-desc">Update your goals, fears, desired traits, role models, and AI communication tone</div>
+            </div>
+          </div>
+
+          <div class="profile-sub-box">
+            <div class="profile-sub-info">
+              <p class="profile-sub-text">
+                Your Future Self AI uses your onboarding answers to personalize conversations, daily missions, and coaching. You can revisit and edit any step at any time.
+              </p>
+            </div>
+            <div class="profile-sub-action">
+              <router-link
+                to="/onboarding"
+                class="profile-btn profile-btn-primary"
+                id="btn-edit-onboarding-steps"
+                style="text-decoration: none;"
+              >
+                Edit Goals & Steps →
+              </router-link>
+            </div>
           </div>
         </div>
 

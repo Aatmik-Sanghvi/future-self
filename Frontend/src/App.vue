@@ -2,7 +2,9 @@
   import { onMounted } from 'vue'
   import ToastContainer from 'vue3-toastify'
   import { useAuthStore } from '@/stores/auth'
+  import { isRouteLoading } from '@/router'
   import ScrollToTop from '@/components/ScrollToTop.vue'
+  import PageLoader from '@/components/PageLoader.vue'
 
   const auth = useAuthStore()
 
@@ -12,6 +14,7 @@
 </script>
 
 <template>
+  <PageLoader :show="isRouteLoading" message="Loading..." />
   <router-view v-slot="{ Component }">
     <transition name="auth-fade" mode="out-in">
       <component :is="Component" />

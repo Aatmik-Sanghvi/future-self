@@ -4,6 +4,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import Navbar from '@/components/Navbar.vue'
 import FooterSection from '@/components/FooterSection.vue'
+import AchievementPosterModal from '@/components/AchievementPosterModal.vue'
 import goalService from '@/services/goalService'
 
 const router = useRouter()
@@ -24,6 +25,7 @@ const showPastGoalsDrawer = ref(false)
 const showEditModal = ref(false)
 const showProgressModal = ref(false)
 const showAchieveConfirmModal = ref(false)
+const showAchievementPoster = ref(false)
 const showMomentumInfoModal = ref(false)
 const activeMomentumPillar = ref('all') // 'all', 'completion', 'consistency', 'recent_activity', 'reflection'
 const isSubmitting = ref(false)
@@ -276,6 +278,7 @@ async function handleMarkAchieved() {
     auth.toastMessage('🎉 Incredible! Milestone marked as Achieved!', 'success')
     showAchieveConfirmModal.value = false
     await fetchTrackingData(goalData.value.id)
+    showAchievementPoster.value = true
   } catch (err) {
     auth.toastMessage('Failed to update goal status.', 'error')
   } finally {
@@ -375,6 +378,9 @@ watch(() => route.query.goal_id, (newId) => {
             </p>
           </div>
           <div class="achievement-actions">
+            <button class="btn-achievement-share" @click="showAchievementPoster = true" id="btn-share-achievement">
+              🏅 Share Achievement Poster
+            </button>
             <button class="btn-achievement-primary" @click="startNextChapter" id="btn-start-next-chapter">
               🚀 Embark on Your Next Chapter →
             </button>
@@ -420,12 +426,12 @@ watch(() => route.query.goal_id, (newId) => {
                 🏆 Mark as Achieved
               </button>
 
-              <button class="btn-action-ghost" @click="openEditModal" title="Edit goal details" id="btn-edit-goal">
+              <!-- <button class="btn-action-ghost" @click="openEditModal" title="Edit goal details" id="btn-edit-goal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                 </svg>
                 <span>Edit Goal</span>
-              </button>
+              </button> -->
             </div>
           </div>
 
@@ -1003,14 +1009,14 @@ watch(() => route.query.goal_id, (newId) => {
           <div class="modal-actions justify-center">
             <button
               type="button"
-              class="btn-modal-cancel"
+              class="btn-keep-active"
               @click="showAchieveConfirmModal = false"
             >
               Keep Active
             </button>
             <button
               type="button"
-              class="btn-achievement-primary"
+              class="btn-achieve-confirm"
               :disabled="isSubmitting"
               @click="handleMarkAchieved"
             >
@@ -1508,6 +1514,15 @@ watch(() => route.query.goal_id, (newId) => {
       </div>
     </Transition>
 
+    <AchievementPosterModal
+      :show="showAchievementPoster"
+      :user="auth.user || {}"
+      :goal="goalData || {}"
+      :momentum="momentum || {}"
+      :streak="auth.dailyStreak"
+      @close="showAchievementPoster = false"
+    />
+
     <FooterSection />
   </div>
 </template>
@@ -1661,19 +1676,19 @@ watch(() => route.query.goal_id, (newId) => {
 .btn-achievement-primary {
   padding: 12px 22px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #1a0f2e;
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  border: 1px solid rgba(167, 139, 250, 0.55);
+  color: #ffffff;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.45);
   transition: all 0.25s;
 }
 
 .btn-achievement-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.6);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.65);
 }
 
 /* ── SECTION 1: GOAL HEADER ───────────────────────── */
@@ -3515,6 +3530,72 @@ watch(() => route.query.goal_id, (newId) => {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+}
+
+.achievement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-achievement-share {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-achievement-share:hover {
+  background: rgba(16, 185, 129, 0.28);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-keep-active {
+  padding: 11px 20px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-keep-active:hover {
+  background: rgba(148, 163, 184, 0.26);
+  border-color: rgba(203, 213, 225, 0.65);
+  color: #ffffff;
+}
+
+.btn-achieve-confirm {
+  padding: 11px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4);
+  transition: all 0.2s ease;
+}
+
+.btn-achieve-confirm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.55);
+}
+
+.btn-achieve-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-modal-submit {

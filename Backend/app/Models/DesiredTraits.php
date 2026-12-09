@@ -17,7 +17,7 @@ class DesiredTraits extends Model
 
     public function goal()
     {
-        return $this->belongsTo(Goal::class);
+        return $this->belongsTo(Goals::class, 'goal_id');
     }
 
     public function store($data){

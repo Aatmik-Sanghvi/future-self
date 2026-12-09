@@ -10,12 +10,20 @@ class OnboardingService {
         return api.post('/onboarding/goals', goals)
     }
 
+    updateGoal(id, goal) {
+        return api.put(`/onboarding/goals/${id}`, goal)
+    }
+
     removeDetail(data) {
         return api.post('/onboarding/remove-detail', data)
     }
 
     saveFears(fear) {
         return api.post('/onboarding/fears', fear)
+    }
+
+    updateFear(id, fear) {
+        return api.put(`/onboarding/fears/${id}`, fear)
     }
 
     saveDesiredTraits(data) {
